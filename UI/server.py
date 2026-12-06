@@ -272,6 +272,30 @@ def scan(data):
     return doses_from_booklet(result, brands())
 
 
+# Optional add-on, only when the pharmacist chooses vaccination-record scanning (scanner/record_scan.py).
+# /api/scan above is not changed by it. data["image"]: one picture of an official certificate page as a
+# data URL. Returns {"vaccination_record_scan": {...}}: the table read cell by cell, for review
+def scan_record(data):
+    from PIL import Image
+
+    image = str(data["image"])
+    if not image.startswith("data:image/"):
+        raise ValueError("Not a picture")
+    try:
+        photo = io.BytesIO(base64.b64decode(image.split(",", 1)[1]))
+        Image.open(photo).verify()
+        photo.seek(0)
+    except Exception as error:
+        raise ValueError("Not a picture") from error
+    try:
+        import record_scan
+        with SCAN_LOCK:
+            return record_scan.scan_record(photo)
+    except ImportError as error:
+        raise ValueError("Vaccination-record scanning needs the OCR packages. Install them with: "
+                         "pip install rapidocr_onnxruntime opencv-python") from error
+
+
 # Printable patient handout, one page per language. data["patient"] = check()["patient"]
 # data["estimate"] (optional): estimated price of today's vaccinations (not an invoice), see
 # patient_explainer/estimate.py
@@ -375,7 +399,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/chat":
             return self.send_chat()
         actions = {"/api/check": check, "/api/handout": handout, "/api/info-sheet": information_sheet,
-                   "/api/scan": scan, "/api/risk-check": risk_check}
+                   "/api/scan": scan, "/api/scan-record": scan_record, "/api/risk-check": risk_check}
         if self.path not in actions:
             return self.send(404, {"error": "Not found"})
         try:

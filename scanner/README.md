@@ -155,3 +155,60 @@ Re-run the tests: `python tests/evaluate_all.py booklets booklets_new`
 | `LOW_CONF` | `0.80` | below this first-reader confidence, agreeing dates get a "please confirm" note |
 | `SHARP_MIN` / `DARK_MAX` | `60` / `100` | limits for the "blurry" / "too dark" warnings |
 | `SECOND_READER` | `paddle` | second reader (`glm` = fallback through a local Ollama model, slower) |
+
+## Optional add-on: vaccination-record scanning (`record_scan.py`)
+
+A separate, opt-in reader for one page of the official certificate (BAG form, *Basisimpfungen* /
+*Andere Impfungen*), read cell by cell. It runs **only when it is called**: `read()` above, its result
+format and the app's `/api/scan` are unchanged and never call it. The app offers it as its own endpoint,
+`POST /api/scan-record` (`{"image": "data:image/...;base64,..."}`).
+
+```python
+from record_scan import scan_record
+result = scan_record("photo.jpg")          # {"vaccination_record_scan": {...}}
+```
+```
+python record_scan.py photo.jpg            # the same as JSON
+```
+
+What it does, on a working copy (the photo file is never changed):
+
+1. Finds the page's four outer corners (two independent detections that must agree; a corner on the photo
+   border counts as not visible) and corrects perspective and rotation. **If the corners are not found with
+   confidence, it returns no rows and says why** (`document_rectified: false`).
+2. Finds the table and its template (`"Basic vaccinations"`, `"Other vaccinations"` or `"unknown"`), then
+   reads the slanted component headings from the page, left to right, along the measured slant of the
+   heading stripes. Handwritten headings (e.g. "Grippe") are kept as read. A column without a readable
+   heading gets no invented name: it is reported as `"column 8 (no heading read)"`.
+3. Splits the table into rows and cells along its printed lines. Printed lines, shading, written dates and
+   the stamp column are not taken for marks.
+4. Per row: vaccine name, manufacturer (only when a known manufacturer is written), lot number, date and the
+   components with an X. Components come only from X marks, never from the vaccine name.
+5. A faint mark, a mark across a cell border or a stamp reaching into a cell becomes an `uncertain_cells`
+   entry (`"faint mark"`, `"cell boundary"`, `"unreadable"`), never a guessed X.
+6. `date_original` is the date as written. `date_iso` is only filled when day, month and year are all clearly
+   readable **and** the independent second reader reads the same date; otherwise it is `null` and a warning
+   says why. Missing parts are never filled in. (A two-digit year is read like the rest of the scanner: not
+   later than today, e.g. `96` = 1996, `24` = 2024.)
+7. Nothing outside the table is reported: no names, addresses, birth dates, stamps or signatures. No medical
+   advice.
+
+`review_required` is `true` for every row with an uncertain cell or an uncertain or missing field; the
+`warnings` list says what to check per row ("Row 3: date '02.JUNI1996' not normalised: ...").
+
+Result (shape fixed):
+
+```json
+{"vaccination_record_scan": {
+   "template": "Basic vaccinations", "document_rectified": true,
+   "rows": [{"row": 1, "vaccine_name": "Infanrix hexa", "manufacturer": null, "lot_number": null,
+             "date_original": "4.4.96", "date_iso": "1996-04-04",
+             "components_marked": ["Diphtherie-Diphtheria", "Starrkrampf-Tetanus", "..."],
+             "uncertain_cells": [], "review_required": false}],
+   "warnings": []}}
+```
+
+Checked on the certificate photos (B8, R1, R2; B10 is blurry and is refused): every X reported as marked was
+correct. Doubtful cells and dates were flagged instead of guessed. A photo whose page runs off the edge
+(R1 page 2) is refused with a request to retake it. Tests: `python -m unittest tests.test_record_scan`
+(no OCR needed).
