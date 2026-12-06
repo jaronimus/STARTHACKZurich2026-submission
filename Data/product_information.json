@@ -1,0 +1,427 @@
+{
+ "_comment": "Product characteristics for the Copilot (UI/copilot.py). ONLY facts quoted from the official sources below; a field that is missing is 'not stated in verified sources' and must never be filled in from memory. Each fact: value, source id, verbatim quote. To add a product: quote the source. Composition (excipients, allergens) is NOT here: it comes from the allergy database (products/ingredients tables); unisante_names link to it. sl_name_prefix links to the SL packs in UI/vaccine-prices.json.",
+ "checked": "2026-12-05",
+ "sources": {
+  "BAG-BULLETIN-2026-T10": {
+   "title": "BAG Bulletin: Jahresbericht zu den respiratorischen Viren 2025/2026, Tabelle 10 (zugelassene Impfstoffe)",
+   "version": "Stand Juli 2026, published 06.10.2026",
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/NkJAvC6P2lxa/Bulletin-2026-Jahresbericht-respiratorische-viren.pdf",
+   "note": "Table 10 refers to www.swissmedicinfo.ch for the full product information"
+  },
+  "BAG-INFLUENZA": {
+   "title": "BAG: Saisonale Grippe (Influenza)",
+   "version": "page checked 05.12.2026 (no date on the page)",
+   "url": "https://www.bag.admin.ch/influenza"
+  },
+  "D01": {
+   "title": "Schweizerischer Impfplan 2026",
+   "version": "Stand Februar 2026",
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/Oj0BSN-w-Ggs/Schweizerischer%20Impfplan_2026_DE_Web_final%20(3).pdf"
+  }
+ },
+ "product_preferences": [
+  {
+   "vaccine": "Influenza",
+   "prefer": {
+    "fact": "dose_class",
+    "value": "high-dose"
+   },
+   "applies_if": {
+    "any": [
+     {
+      "min_age": 75
+     },
+     {
+      "min_age": 65,
+      "any_group": [
+       "Chronic condition (influenza list)",
+       "Immunodeficiency",
+       "Severe immunodeficiency",
+       "After stem cell transplant",
+       "Transplant (waiting list or received)"
+      ]
+     }
+    ]
+   },
+   "summary": "BAG: persons from 75, and from 65 with an additional risk factor, should preferably receive a high-dose influenza vaccine",
+   "source": "BAG-INFLUENZA",
+   "quote": "Deshalb sollen Personen im Alter ab 75 Jahren sowie Personen im Alter ab 65 Jahren mit einem zusätzlichen Risikofaktor für einen besseren Schutz vorzugsweise einen Hochdosis-Grippeimpfstoff erhalten."
+  }
+ ],
+ "sl_limitation_rules": {
+  "EFLUELDA": {
+   "text_sha256": "74b2854f3c2d0470d3972972f43bec7d6fe2b18b58e87c941cdbd5c4f4792123",
+   "met_if": {
+    "any": [
+     {
+      "min_age": 75
+     },
+     {
+      "min_age": 65,
+      "any_group": [
+       "Chronic condition (influenza list)",
+       "Immunodeficiency",
+       "Severe immunodeficiency",
+       "After stem cell transplant",
+       "Transplant (waiting list or received)"
+      ]
+     }
+    ]
+   },
+   "verify": "The chronic conditions named in the limitation must be documented (heart, lung, metabolic, neurological/musculoskeletal, liver, kidney disease, asplenia, immunodeficiency)."
+  },
+  "SHINGRIX": {
+   "text_sha256": "b059046c38ec7d187902bedf6003f8f27527953c219546e56dcc25bd21950e4c",
+   "met_if": {
+    "any": [
+     {
+      "min_age": 65
+     },
+     {
+      "min_age": 50,
+      "any_group": [
+       "Immunodeficiency",
+       "Severe immunodeficiency"
+      ]
+     },
+     {
+      "min_age": 18,
+      "any_group": [
+       "Severe immunodeficiency"
+      ]
+     }
+    ]
+   },
+   "verify": "An immunodeficiency or immunosuppressive treatment must be documented."
+  },
+  "ABRYSVO-01": {
+   "text_sha256": "e5e5e46863ffda92b81236d4244e6ee09c23e6ef46669a91e2cce68891ae216d",
+   "met_if": null,
+   "verify": "Only for pregnant persons in weeks 32 0/7 to 36 0/7 with due date October–March, once; the app cannot check this."
+  }
+ },
+ "products": [
+  {
+   "key": "efluelda",
+   "brand": "Efluelda",
+   "vaccine": "Influenza",
+   "component": "Influenza",
+   "unisante_names": [
+    "Efluelda"
+   ],
+   "unisante_formulation": "Efluelda (Unisanté composition table, Version 10, 2024; the 2026/27 product is trivalent)",
+   "sl_name_prefix": "Efluelda",
+   "facts": {
+    "technology": {
+     "value": "Split virion vaccine, inactivated",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Efluelda® Splitvakzine"
+    },
+    "dose_class": {
+     "value": "high-dose",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Efluelda® Splitvakzine, Hochdosis-Impfstoff"
+    },
+    "min_age_months": {
+     "value": 780,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Efluelda® Splitvakzine, Hochdosis-Impfstoff 65 Jahre"
+    },
+    "route": {
+     "value": "intramuscular (i.m.)",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    },
+    "valency": {
+     "value": "trivalent",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "für den Herbst 2026 ausschliesslich trivalente Impfstoffe (ohne den B/Yamagata-Stamm) zur Verfügung stehen"
+    },
+    "availability": {
+     "value": "Available in Switzerland for the 2026 season",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    },
+    "antigen_amount": {
+     "value": "Higher antigen amount than standard-dose vaccines (amount per strain not stated)",
+     "source": "BAG-INFLUENZA",
+     "quote": "Der Impfstoff Efluelda®, ebenfalls inaktiviert und zur i. m.-Anwendung, enthält eine höhere Antigenmenge, ist für ältere Menschen besser wirksam."
+    }
+   }
+  },
+  {
+   "key": "fluarix",
+   "brand": "Fluarix",
+   "vaccine": "Influenza",
+   "component": "Influenza",
+   "unisante_names": [
+    "Fluarix Tetra"
+   ],
+   "unisante_formulation": "Fluarix Tetra (quadrivalent; Unisanté composition table, Version 10, 2024). The 2026/27 product is trivalent: excipients may differ",
+   "sl_name_prefix": "Fluarix",
+   "facts": {
+    "technology": {
+     "value": "Split virion vaccine, inactivated",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Fluarix® Splitvakzine"
+    },
+    "dose_class": {
+     "value": "standard-dose",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Fluarix® Splitvakzine, Standarddosis"
+    },
+    "min_age_months": {
+     "value": 6,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Fluarix® Splitvakzine, Standarddosis 6 Monate"
+    },
+    "route": {
+     "value": "intramuscular (i.m.)",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    },
+    "valency": {
+     "value": "trivalent",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "für den Herbst 2026 ausschliesslich trivalente Impfstoffe (ohne den B/Yamagata-Stamm) zur Verfügung stehen"
+    },
+    "availability": {
+     "value": "Available in Switzerland for the 2026 season",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    }
+   }
+  },
+  {
+   "key": "influvac",
+   "brand": "Influvac",
+   "vaccine": "Influenza",
+   "component": "Influenza",
+   "unisante_names": [],
+   "unisante_formulation": null,
+   "sl_name_prefix": "Influvac",
+   "facts": {
+    "technology": {
+     "value": "Split virion vaccine, inactivated",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Influvac® Splitvakzine"
+    },
+    "dose_class": {
+     "value": "standard-dose",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Influvac® Splitvakzine, Standarddosis"
+    },
+    "min_age_months": {
+     "value": 6,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Influvac® Splitvakzine, Standarddosis 6 Monate"
+    },
+    "route": {
+     "value": "intramuscular (i.m.)",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    },
+    "valency": {
+     "value": "trivalent",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "für den Herbst 2026 ausschliesslich trivalente Impfstoffe (ohne den B/Yamagata-Stamm) zur Verfügung stehen"
+    },
+    "availability": {
+     "value": "Available in Switzerland for the 2026 season",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    }
+   }
+  },
+  {
+   "key": "vaxigrip",
+   "brand": "Vaxigrip",
+   "vaccine": "Influenza",
+   "component": "Influenza",
+   "unisante_names": [
+    "VaxigripTetra"
+   ],
+   "unisante_formulation": "VaxigripTetra (quadrivalent; Unisanté composition table, Version 10, 2024). The 2026/27 product is trivalent: excipients may differ",
+   "sl_name_prefix": "Vaxigrip",
+   "facts": {
+    "technology": {
+     "value": "Split virion vaccine, inactivated",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Vaxigrip® Splitvakzine"
+    },
+    "dose_class": {
+     "value": "standard-dose",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Vaxigrip® Splitvakzine, Standarddosis"
+    },
+    "min_age_months": {
+     "value": 6,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Vaxigrip® Splitvakzine, Standarddosis 6 Monate"
+    },
+    "route": {
+     "value": "intramuscular (i.m.)",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    },
+    "valency": {
+     "value": "trivalent",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "für den Herbst 2026 ausschliesslich trivalente Impfstoffe (ohne den B/Yamagata-Stamm) zur Verfügung stehen"
+    },
+    "availability": {
+     "value": "Available in Switzerland for the 2026 season",
+     "source": "BAG-INFLUENZA",
+     "quote": "Zur Verfügung stehen für 2026 vier inaktivierte Grippeimpfstoffe zur i.m.-Anwendung"
+    }
+   }
+  },
+  {
+   "key": "comirnaty",
+   "brand": "Comirnaty",
+   "vaccine": "COVID-19",
+   "component": "COVID-19",
+   "unisante_names": [
+    "Comirnaty Omicron XBB.1.5"
+   ],
+   "unisante_formulation": "Comirnaty Omicron XBB.1.5 (Unisanté, 2024). The current product is the XFG variant: excipients may differ",
+   "sl_name_prefix": "Comirnaty",
+   "facts": {
+    "technology": {
+     "value": "mRNA vaccine",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Comirnaty® mRNA-Impfstoff 12 Jahre"
+    },
+    "min_age_months": {
+     "value": 144,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Comirnaty® mRNA-Impfstoff 12 Jahre"
+    }
+   }
+  },
+  {
+   "key": "spikevax",
+   "brand": "Spikevax",
+   "vaccine": "COVID-19",
+   "component": "COVID-19",
+   "unisante_names": [
+    "Spikevax XBB.1.5"
+   ],
+   "unisante_formulation": "Spikevax XBB.1.5 (Unisanté, 2024). The current product is the XFG variant: excipients may differ",
+   "sl_name_prefix": "Spikevax",
+   "facts": {
+    "technology": {
+     "value": "mRNA vaccine",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Spikevax® mRNA-Impfstoff 12 Jahre"
+    },
+    "min_age_months": {
+     "value": 144,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Spikevax® mRNA-Impfstoff 12 Jahre"
+    }
+   }
+  },
+  {
+   "key": "abrysvo",
+   "brand": "Abrysvo",
+   "vaccine": "RSV",
+   "component": "RSV",
+   "unisante_names": [],
+   "unisante_formulation": null,
+   "sl_name_prefix": "Abrysvo",
+   "facts": {
+    "technology": {
+     "value": "Recombinant protein vaccine, bivalent",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Abrysvo® Protein-basierter rekombinanter, bivalenter Impfstoff"
+    },
+    "min_age_months": {
+     "value": 216,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "18 Jahre, inklusive für Schwangere"
+    },
+    "indication_note": {
+     "value": "Approved from 18 years, including pregnant women",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "18 Jahre, inklusive für Schwangere"
+    }
+   }
+  },
+  {
+   "key": "arexvy",
+   "brand": "Arexvy",
+   "vaccine": "RSV",
+   "component": "RSV",
+   "unisante_names": [],
+   "unisante_formulation": null,
+   "sl_name_prefix": "Arexvy",
+   "facts": {
+    "technology": {
+     "value": "Recombinant protein vaccine",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Arexvy® Protein-basierter rekombinanter und adjuvantierter Impfstoff"
+    },
+    "adjuvanted": {
+     "value": true,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Arexvy® Protein-basierter rekombinanter und adjuvantierter Impfstoff"
+    },
+    "min_age_months": {
+     "value": 216,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "Arexvy® ... 18 Jahre"
+    }
+   }
+  },
+  {
+   "key": "mresvia",
+   "brand": "mResvia",
+   "vaccine": "RSV",
+   "component": "RSV",
+   "unisante_names": [],
+   "unisante_formulation": null,
+   "sl_name_prefix": "mResvia",
+   "facts": {
+    "technology": {
+     "value": "mRNA vaccine",
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "mResvia® mRNA-Impfstoff 18 Jahre"
+    },
+    "min_age_months": {
+     "value": 216,
+     "source": "BAG-BULLETIN-2026-T10",
+     "quote": "mResvia® mRNA-Impfstoff 18 Jahre"
+    }
+   }
+  },
+  {
+   "key": "shingrix",
+   "brand": "Shingrix",
+   "vaccine": "Herpes zoster (shingles)",
+   "component": "Herpes zoster (shingles)",
+   "unisante_names": [
+    "Shingrix"
+   ],
+   "unisante_formulation": "Shingrix (Unisanté composition table, Version 10, 2024)",
+   "sl_name_prefix": "Shingrix",
+   "facts": {
+    "technology": {
+     "value": "Subunit vaccine, adjuvanted (non-live)",
+     "source": "D01",
+     "quote": "2 Dosen des adjuvantierten Subunit-Impfstoffs (Shingrix®) zu den Zeitpunkten 0 und 2 Monate"
+    },
+    "adjuvanted": {
+     "value": true,
+     "source": "D01",
+     "quote": "adjuvantierten Subunit-Impfstoffs (Shingrix®)"
+    },
+    "schedule": {
+     "value": "2 doses at 0 and 2 months",
+     "source": "D01",
+     "quote": "2 Dosen des adjuvantierten Subunit-Impfstoffs (Shingrix®) zu den Zeitpunkten 0 und 2 Monate"
+    }
+   }
+  }
+ ]
+}

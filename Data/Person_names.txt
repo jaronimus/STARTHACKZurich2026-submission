@@ -1,0 +1,60 @@
+# First names and surnames common in Switzerland. A chat question that contains one of them (capitalised,
+# or in capitals) is not sent to the language model (UI/chat.py, personal_in).
+# Left out on purpose: names that are also common words in German, French, Italian or English, or that
+# appear in vaccination questions, e.g. Will, May, Mark, Max, Jan, Can, Art, Uri, Elle, Ella, Rose, Rosa,
+# Grace, Hope, April, August, Ernst, Franco, Felice, Vera, Viola, Bianca, Celeste, Sole, Koch, Fuchs,
+# Vogel, Wolf, Frei, Schwarz, Christen, Schweizer, Costa, Conti, Blanc, Petit, Python, Gay, Milan.
+
+# First names: German-speaking Switzerland
+Aaron Adrian Albert Alex Alexander Alfred Alina Andrea Andreas Anja Anna Annemarie Anton Barbara Beat
+Beatrice Ben Benjamin Bernhard Bettina Brigitte Bruno Carmen Christa Christian Christina Christine Christoph
+Claudia Cornelia Corinne Daniel Daniela David Denise Dominik Doris Edith Elias Elin Elisabeth Elsbeth Emil
+Emilia Emma Erich Erika Esther Eva Fabian Felix Finn Florian Franz Franziska Frieda Fritz Gabriela Gabriel
+Gerda Gertrud Gian Gregor Hanna Hannah Hans Hansjörg Hanspeter Heidi Heinz Helen Helena Hugo Ida Ilse Iris
+Isabel Jakob Jana Jasmin Joel Johanna Jonas Josef Julia Julian Jürg Karin Karl Katharina Kathrin Kevin
+Klara Kurt Lara Lars Laura Lea Lena Leon Leonie Levin Lina Linus Lisa Livia Luca Lukas Luzia Manuel Manuela
+Marcel Margrit Margrith Maria Marianne Mario Markus Martha Martin Martina Matthias Melanie Mia Michael
+Michelle Mila Monika Moritz Nadine Nicole Nils Nina Noah Noemi Nora Olga Oskar Otto Pascal Patrick Paul
+Paula Peter Petra Philipp Rahel Regula Reto Remo René Rita Robin Roger Rolf Roland Rosmarie Ruth Sabine
+Samuel Sandra Sandro Sara Sarah Selina Silvan Silvia Simon Simone Sonja Sophie Stefan Stefanie Susanne Tanja
+Theo Thomas Tim Tobias Tom Toni Ueli Ursula Urs Vanessa Verena Vreni Walter Werner Yannick Yvonne
+Flurina Ladina Seraina Curdin Mirjam Ruedi Sepp Godi Kaspar Leandro Nathalie Jessica
+
+# First names: French-speaking Switzerland
+Alain Alexandre Alice André Antoine Arthur Benoît Bernard Camille Catherine Cédric Céline Charlotte Chloé
+Christophe Claude Clara Didier Élodie Elodie Françoise François Gérard Guillaume Hélène Inès Isabelle
+Jacqueline Jacques Jade Jean Jeanne Josiane Jules Julien Juliette Kilian Laurence Laurent Léa Léo Lou Louis
+Louise Luc Lucas Lucie Maëlle Manon Marc Margaux Marie Mathieu Mathilde Maxime Michel Michèle Monique
+Nathan Nicolas Noé Océane Olivier Patrice Philippe Pierre Raphaël Raphael Romain Sandrine Sébastien Sylvie
+Théo Thierry Valentin Valérie Victor Yves Zoé Ludovic Grégoire Anouk Coralie Gaëlle Loïc Mélanie
+
+# First names: Italian-speaking Switzerland
+Alberto Alessandra Alessandro Alessia Angela Antonella Antonio Aurora Carla Carlo Chiara Claudio Cristina
+Daniele Davide Diego Elena Elisa Enrico Fabio Federica Federico Francesca Francesco Gianluca Giorgio
+Giovanna Giovanni Giulia Giuseppe Ivo Leonardo Lorenzo Luigi Luisa Marco Mattia Matteo Massimo Monica Nino
+Paola Paolo Patrizia Pietro Riccardo Roberta Roberto Sergio Simona Stefano Valentina Martino Raffaele
+Tiziana Graziella Ornella Rocco Gino Mirko
+
+# First names: other languages common in Switzerland
+Ahmed Ali Aisha Albana Ardit Arben Arta Ayşe Besnik Blerim Burak Driton Dragan Elif Emre Fatima Goran Hassan
+Ilir Ivan Ivana Jelena Maja Marko Mehmet Merve Mirjana Mohamed Mohammed Muhammad Mustafa Nikola Omar
+Valon Zeynep Zoran Fatmir Shqipe Liridon Hüseyin Ahmet Fatma Emine Yusuf
+Carlos José Jose João Joana Manuel Mariana Miguel Pedro Raquel Rui Sónia Ana Luis Paulo
+James John Joseph Robert William Richard Charles Christopher Matthew Anthony Steven Andrew Joshua Brian
+George Edward Ryan Jacob Harry Oliver Jack Mary Patricia Jennifer Linda Elizabeth Susan Karen Nancy Betty
+Margaret Emily Olivia Amelia Sophia Ava Isla Liam
+
+# Surnames
+Müller Meier Meyer Schmid Keller Weber Huber Schneider Steiner Fischer Gerber Brunner Baumann Zimmermann
+Moser Widmer Wyss Graf Roth Suter Baumgartner Bachmann Studer Bucher Berger Kaufmann Hofmann Kälin Lehmann
+Marti Bühler Egli Frey Hess Lüthi Zürcher Wenger Kunz Arnold Sutter Schär Bieri Hug Kuhn Ammann Zaugg
+Blaser Hofer Stucki Rüegg Furrer Graber Gisler Bosshard Weibel Hunziker Iten Merz Kaiser Gasser Wüthrich
+Favre Rochat Bonvin Morel Mathey Jaquet Perrin Girard Dubois Pittet Chevalley Monnier Dupont Durand Moret
+Bovet Guex Rossier Rey
+Rossi Bianchi Ferrari Bernasconi Fontana Colombo Galli Gianini Pedrazzini Rusconi Lombardi Guidi Ferrara
+Romano Ricci Marino Gallo Greco Lepori Pellandini
+Silva Pereira Ferreira Santos Rodrigues Fernandes Gomes Oliveira Sousa
+Krasniqi Berisha Gashi Shala Hoxha Morina Kryeziu Hasani Bajrami
+Yilmaz Yılmaz Kaya Demir Şahin Çelik Öztürk
+Petrović Jovanović Nikolić Petrovic Jovanovic Nikolic
+Smith Johnson Williams Jones Garcia Davis Wilson Taylor

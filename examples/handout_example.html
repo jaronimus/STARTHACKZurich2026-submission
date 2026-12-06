@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ihre Impfungen auf einen Blick</title><style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1a1a1a;
+     margin:0;padding:24px;background:#f4f4f2;font-size:17px;line-height:1.45}
+.sheet{max-width:720px;margin:0 auto 32px;background:#fff;padding:32px 36px;border-radius:8px}
+h1{font-size:1.6em;margin:0 0 4px}
+.issued{color:#555;font-size:.9em;margin:0 0 16px}
+.summary{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px;padding:0;list-style:none}
+.summary li{padding:4px 10px;border-radius:999px;background:#eee;font-weight:600;font-size:.9em}
+h2{font-size:1.15em;margin:28px 0 8px;padding-bottom:4px;border-bottom:3px solid}
+h2 .icon{display:inline-block;width:1.4em}
+.cat-action h2{border-color:#1f5fa8}.cat-doctor h2{border-color:#b3261e}
+.cat-missing h2{border-color:#8a6d00}.cat-ok h2{border-color:#2e7d32}
+.vx{margin:12px 0 16px;padding:12px 16px;border-left:4px solid #ddd;background:#fafafa}
+.cat-action .vx{border-color:#1f5fa8}.cat-doctor .vx{border-color:#b3261e}
+.cat-missing .vx{border-color:#8a6d00}.cat-ok .vx{border-color:#2e7d32}
+.vx h3{margin:0 0 6px;font-size:1.05em}
+.vx dl{display:grid;grid-template-columns:max-content 1fr;gap:2px 12px;margin:0}
+.vx dt{font-weight:600;color:#444}.vx dd{margin:0}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid #ddd;font-size:.88em;color:#444}
+footer p{margin:2px 0}.sources{margin-top:10px}.sources ul{margin:4px 0 0;padding-left:18px}
+@media print{body{background:#fff;padding:0;font-size:12pt}
+  .sheet{max-width:none;padding:0;margin:0;border-radius:0;page-break-after:always}}
+</style></head><body>
+<article class="sheet" lang="de">
+<h1>Ihre Impfungen auf einen Blick</h1>
+<p class="issued">Erstellt am 05.12.2026</p>
+<p>Diese Übersicht zeigt, welche Impfungen für Sie laut dem Schweizerischen Impfplan aktuell empfohlen sind. Sie entscheiden zusammen mit Ihrer Apothekerin oder Ihrem Apotheker.</p>
+<ul class="summary"><li>Empfohlen: 3</li><li>Angaben fehlen: 1</li><li>Aktuell geschützt: 2</li></ul>
+<section class="cat-action">
+<h2><span class="icon" aria-hidden="true">→</span>Empfohlene Impfungen</h2>
+<div class="vx" data-vaccine="influenza" data-status="BOOSTER_DUE">
+<h3>Grippe (Influenza)</h3><dl>
+<dt>Worum geht es?</dt><dd>Eine Virusinfektion der Atemwege. Sie kann vor allem bei älteren Menschen schwer verlaufen.</dd>
+<dt>Ihr Stand</dt><dd>Eine Auffrischimpfung ist empfohlen.</dd>
+<dt>Wann?</dt><dd>Ab sofort.</dd>
+<dt>Wo?</dt><dd>Diese Impfung kann hier in der Apotheke gemacht werden.</dd>
+<dt>Kosten</dt><dd>Wird von der Grundversicherung übernommen. Franchise und Selbstbehalt können anfallen.</dd>
+</dl></div>
+<div class="vx" data-vaccine="shingles" data-status="CATCH_UP_NEEDED">
+<h3>Gürtelrose (Herpes zoster)</h3><dl>
+<dt>Worum geht es?</dt><dd>Ein schmerzhafter Hautausschlag. Er entsteht, wenn das Windpocken-Virus im Körper wieder aktiv wird.</dd>
+<dt>Ihr Stand</dt><dd>Es fehlen Impfungen. Ein Nachholen ist empfohlen.</dd>
+<dt>Wann?</dt><dd>Ab sofort.</dd>
+<dt>Wo?</dt><dd>Diese Impfung kann hier in der Apotheke gemacht werden.</dd>
+<dt>Kosten</dt><dd>Wird von der Grundversicherung übernommen. Franchise und Selbstbehalt können anfallen.</dd>
+</dl></div>
+<div class="vx" data-vaccine="dtp" data-status="BOOSTER_DUE">
+<h3>Diphtherie, Starrkrampf (Tetanus) und Keuchhusten (Pertussis)</h3><dl>
+<dt>Worum geht es?</dt><dd>Schwere bakterielle Erkrankungen. Der Schutz muss mit Auffrischimpfungen erhalten werden.</dd>
+<dt>Ihr Stand</dt><dd>Eine Auffrischimpfung ist empfohlen.</dd>
+<dt>Wann?</dt><dd>Ab 01.02.2027.</dd>
+<dt>Wo?</dt><dd>Ihre Apothekerin oder Ihr Apotheker klärt, ob die Impfung hier gemacht werden kann.</dd>
+<dt>Kosten</dt><dd>Fragen Sie Ihre Apothekerin oder Ihren Apotheker nach den Kosten.</dd>
+</dl></div>
+</section>
+<section class="cat-missing">
+<h2><span class="icon" aria-hidden="true">?</span>Hier fehlen uns Angaben</h2>
+<div class="vx" data-vaccine="pneumococcal" data-status="INFO_MISSING">
+<h3>Pneumokokken</h3><dl>
+<dt>Worum geht es?</dt><dd>Bakterien, die zum Beispiel eine Lungenentzündung oder eine Hirnhautentzündung verursachen können.</dd>
+<dt>Ihr Stand</dt><dd>Wir haben nicht genug Angaben, um das zu beurteilen.</dd>
+<dt></dt><dd>Bitte bringen Sie Ihr Impfbüchlein mit oder fragen Sie Ihre Hausarztpraxis nach Ihren Impfdaten.</dd>
+</dl></div>
+</section>
+<section class="cat-ok">
+<h2><span class="icon" aria-hidden="true">✓</span>Hier sind Sie auf dem aktuellen Stand</h2>
+<div class="vx" data-vaccine="covid19" data-status="UP_TO_DATE">
+<h3>COVID-19</h3><dl>
+<dt>Worum geht es?</dt><dd>Eine Virusinfektion der Atemwege. Sie kann vor allem bei älteren Menschen schwer verlaufen.</dd>
+<dt>Ihr Stand</dt><dd>Sie sind auf dem aktuellen Stand.</dd>
+<dt>Wann?</dt><dd>Die nächste Impfung ist ab 15.10.2027 empfohlen.</dd>
+</dl></div>
+<div class="vx" data-vaccine="tbe" data-status="UP_TO_DATE">
+<h3>Zeckenenzephalitis (FSME)</h3><dl>
+<dt>Worum geht es?</dt><dd>Eine Entzündung des Gehirns, die durch Zeckenstiche übertragen werden kann.</dd>
+<dt>Ihr Stand</dt><dd>Sie sind auf dem aktuellen Stand.</dd>
+<dt>Wann?</dt><dd>Die nächste Impfung ist ab 01.04.2031 empfohlen.</dd>
+</dl></div>
+</section>
+<footer><p>Diese Übersicht informiert. Sie ersetzt kein Beratungsgespräch.</p><p>Es werden keine persönlichen Daten gespeichert.</p><p>Mehr Informationen in einfacher Sprache: https://www.infovac.ch</p>
+<div class="sources"><strong>Grundlagen</strong><ul><li>Schweizerischer Impfplan 2026 (BAG/EKIF), Stand Februar 2026</li><li>Cantonal table (T01), Freeze date 02.12.2026</li><li>Referenzdokument Prophylaktische Impfungen (KLV Art. 12a), Version of 01.01.2027</li><li>Erlaubte Impfungen in der Apotheke nach Kantonen (pharmaSuisse), Stand 11.11.2026</li></ul></div>
+</footer></article>
+<article class="sheet" lang="fr">
+<h1>Vos vaccinations en un coup d&#x27;œil</h1>
+<p class="issued">Établi le 05.12.2026</p>
+<p>Cet aperçu indique quelles vaccinations sont actuellement recommandées pour vous selon le plan suisse de vaccination. Vous décidez avec votre pharmacienne ou votre pharmacien.</p>
+<ul class="summary"><li>Recommandé : 3</li><li>Informations manquantes : 1</li><li>Protection à jour : 2</li></ul>
+<section class="cat-action">
+<h2><span class="icon" aria-hidden="true">→</span>Vaccinations recommandées</h2>
+<div class="vx" data-vaccine="influenza" data-status="BOOSTER_DUE">
+<h3>Grippe (influenza)</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Une infection virale des voies respiratoires. Elle peut être grave, surtout chez les personnes âgées.</dd>
+<dt>Votre situation</dt><dd>Un rappel est recommandé.</dd>
+<dt>Quand ?</dt><dd>Dès maintenant.</dd>
+<dt>Où ?</dt><dd>Cette vaccination peut être faite ici, en pharmacie.</dd>
+<dt>Coûts</dt><dd>Prise en charge par l&#x27;assurance de base. La franchise et la quote-part peuvent s&#x27;appliquer.</dd>
+</dl></div>
+<div class="vx" data-vaccine="shingles" data-status="CATCH_UP_NEEDED">
+<h3>Zona (herpès zoster)</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Une éruption cutanée douloureuse. Elle apparaît quand le virus de la varicelle se réactive dans le corps.</dd>
+<dt>Votre situation</dt><dd>Il manque des vaccinations. Un rattrapage est recommandé.</dd>
+<dt>Quand ?</dt><dd>Dès maintenant.</dd>
+<dt>Où ?</dt><dd>Cette vaccination peut être faite ici, en pharmacie.</dd>
+<dt>Coûts</dt><dd>Prise en charge par l&#x27;assurance de base. La franchise et la quote-part peuvent s&#x27;appliquer.</dd>
+</dl></div>
+<div class="vx" data-vaccine="dtp" data-status="BOOSTER_DUE">
+<h3>Diphtérie, tétanos et coqueluche</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Des maladies bactériennes graves. La protection doit être maintenue par des rappels.</dd>
+<dt>Votre situation</dt><dd>Un rappel est recommandé.</dd>
+<dt>Quand ?</dt><dd>À partir du 01.02.2027.</dd>
+<dt>Où ?</dt><dd>Votre pharmacienne ou votre pharmacien vérifie si la vaccination peut être faite ici.</dd>
+<dt>Coûts</dt><dd>Demandez les coûts à votre pharmacienne ou votre pharmacien.</dd>
+</dl></div>
+</section>
+<section class="cat-missing">
+<h2><span class="icon" aria-hidden="true">?</span>Il nous manque des informations</h2>
+<div class="vx" data-vaccine="pneumococcal" data-status="INFO_MISSING">
+<h3>Pneumocoques</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Des bactéries qui peuvent provoquer par exemple une pneumonie ou une méningite.</dd>
+<dt>Votre situation</dt><dd>Nous n&#x27;avons pas assez d&#x27;informations pour l&#x27;évaluer.</dd>
+<dt></dt><dd>Veuillez apporter votre carnet de vaccination ou demander vos données de vaccination à votre cabinet médical.</dd>
+</dl></div>
+</section>
+<section class="cat-ok">
+<h2><span class="icon" aria-hidden="true">✓</span>Vous êtes à jour</h2>
+<div class="vx" data-vaccine="covid19" data-status="UP_TO_DATE">
+<h3>COVID-19</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Une infection virale des voies respiratoires. Elle peut être grave, surtout chez les personnes âgées.</dd>
+<dt>Votre situation</dt><dd>Vous êtes à jour.</dd>
+<dt>Quand ?</dt><dd>La prochaine vaccination est recommandée à partir du 15.10.2027.</dd>
+</dl></div>
+<div class="vx" data-vaccine="tbe" data-status="UP_TO_DATE">
+<h3>Encéphalite à tiques (FSME)</h3><dl>
+<dt>De quoi s&#x27;agit-il ?</dt><dd>Une inflammation du cerveau qui peut être transmise par des piqûres de tiques.</dd>
+<dt>Votre situation</dt><dd>Vous êtes à jour.</dd>
+<dt>Quand ?</dt><dd>La prochaine vaccination est recommandée à partir du 01.04.2031.</dd>
+</dl></div>
+</section>
+<footer><p>Cet aperçu informe. Il ne remplace pas un entretien de conseil.</p><p>Aucune donnée personnelle n&#x27;est enregistrée.</p><p>Plus d&#x27;informations en langage simple : https://www.infovac.ch</p>
+<div class="sources"><strong>Bases</strong><ul><li>Schweizerischer Impfplan 2026 (BAG/EKIF), Stand Februar 2026</li><li>Cantonal table (T01), Freeze date 02.12.2026</li><li>Referenzdokument Prophylaktische Impfungen (KLV Art. 12a), Version of 01.01.2027</li><li>Erlaubte Impfungen in der Apotheke nach Kantonen (pharmaSuisse), Stand 11.11.2026</li></ul></div>
+</footer></article>
+</body></html>

@@ -1,0 +1,41 @@
+/* "Red Clinical" look of the app (Design/red-clinical-design.md): white, black, one red, square corners */
+.slidev-layout { color: #111; background: #fff; padding: 40px 56px; }
+.slidev-layout::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: #c8102e; }
+.slidev-layout h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 22px; }
+.slidev-layout h3 { font-size: 17px; font-weight: 700; margin: 4px 0 8px; }
+.slidev-layout p, .slidev-layout li { line-height: 1.5; }
+.slidev-layout li { margin-bottom: 6px; }
+
+.cover { display: flex; flex-direction: column; justify-content: center; }
+.cover h1 { font-size: 44px; }
+.square { display: inline-block; width: 26px; height: 26px; margin-right: 16px; background: #c8102e; }
+.lead { font-size: 24px; }
+.fine { font-size: 13px; color: #666; margin-top: 32px; }
+.demo ol, .demo p { font-size: 20px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.cols.three { grid-template-columns: repeat(3, 1fr); }
+.cols.four { grid-template-columns: repeat(4, 1fr); }
+.card { border: 1px solid #e5e5e5; padding: 14px 18px; font-size: 15px; }
+.card.warn { border-left: 4px solid #8a5a00; }
+.big { font-size: 38px; font-weight: 700; line-height: 1.2; }
+.num { color: #c8102e; font-weight: 700; font-size: 20px; }
+.punch { font-size: 24px; font-weight: 700; margin-top: 28px; }
+
+.key { border-left: 4px solid; padding-left: 12px; font-weight: 600; }
+.key.ok { color: #2f6b4f; }
+.key.no { color: #b3122b; }
+.key.check { color: #8a5a00; }
+
+.two-cols-header { grid-template-rows: auto 1fr; column-gap: 28px; grid-template-columns: 1fr 1fr; }
+.two-cols-header .col-left { font-size: 17px; }
+.two-cols-header .col-right { min-height: 0; }
+.shot { display: block; margin: 0 auto; max-width: 100%; max-height: 410px; border: 1px solid #e5e5e5; }
+
+.demo-video, .demo-video video { display: block; margin: 0 auto; height: 400px; max-width: 100%; border: 1px solid #e5e5e5; }
+.slidev-layout h1 + .demo-video { margin-top: -8px; }
+.slidev-layout table { font-size: 14px; }
+.slidev-layout .slidev-code { font-size: 11.5px !important; line-height: 1.45 !important; }
+.slidev-layout td, .slidev-layout th { padding-top: 6px !important; padding-bottom: 6px !important; }
+.slidev-layout.opening { padding: 0; }
+.slidev-layout.opening::before { display: none; }

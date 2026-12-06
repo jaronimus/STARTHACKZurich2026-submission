@@ -1,0 +1,1390 @@
+{
+  "source": {
+    "title": "Composition des vaccins",
+    "publisher": "Unisanté",
+    "url": "https://www.unisante.ch/fr/media/1672/download",
+    "version": 10,
+    "last_validation": "2024-08-05",
+    "country": "CH",
+    "copyright": "Unisanté",
+    "usage_note": "Source permits noncommercial distribution with attribution and edition date. Commercial use requires clarification of permission. Historical snapshot; verify current product information before clinical use.",
+    "references": [
+      "https://www.swissmedicinfo.ch",
+      "https://www.infovac.ch",
+      "https://www.fass.se/LIF/product?userType=0&nplId=20220315000111"
+    ],
+    "reference_access_date_first_two": "2024-08-30",
+    "thiomersal_note_fr": "Selon le document, aucun vaccin en CH ne contient de thiomersal."
+  },
+  "schema_note": "Booleans reflect plus/minus in source, not independently verified absence. Empty arrays reflect dash in source. Product names grouped as in source; trademark marks omitted.",
+  "abbreviations_fr": {
+    "Alb": "albumine sérique bovine",
+    "AMP": "amphotéricine B",
+    "ATE": "anatoxine tétanique",
+    "Ba": "baryum",
+    "E": "éthanol",
+    "F": "formaldéhyde",
+    "CTAB": "bromure de cétyltriméthylammonium",
+    "G": "gentamicine",
+    "Glu": "glutaraldéhyde",
+    "H": "hydrocortisone",
+    "K": "kanamycine",
+    "LAC": "lactalbumine",
+    "N": "néomycine",
+    "P": "2-phénoxyéthanol",
+    "PGL": "polygéline",
+    "Ph": "phénol",
+    "Pol": "polymyxine",
+    "Polsb": "polysorbate",
+    "Pro": "sulfate de protamine",
+    "S": "streptomycine",
+    "SAC": "saccharose dose élevée (1073 mg)",
+    "T": "tétracycline",
+    "TH": "thiocyanate de potassium",
+    "Tro": "trométamol",
+    "MRC": "composants résiduels de cellules MRC-5 (traces de sérum de veau)"
+  },
+  "record_count": 48,
+  "vaccines": [
+    {
+      "id": 1,
+      "product_names": [
+        "Adacel"
+      ],
+      "manufacturer": "Sanofi-Aventis",
+      "disease_fr": "DTPa (Diphtérie, Tétanos, Coqueluche)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        },
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Glu",
+          "name_fr": "glutaraldéhyde"
+        },
+        {
+          "code": "P",
+          "name_fr": "2-phénoxyéthanol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 2,
+      "product_names": [
+        "Adacel Polio"
+      ],
+      "manufacturer": "Sanofi-Aventis",
+      "disease_fr": "DTPa-IPV",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        },
+        {
+          "code": "S",
+          "name_fr": "streptomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "Alb",
+          "name_fr": "albumine sérique bovine"
+        },
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        },
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Glu",
+          "name_fr": "glutaraldéhyde"
+        },
+        {
+          "code": "P",
+          "name_fr": "2-phénoxyéthanol"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 3,
+      "product_names": [
+        "Bexsero"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Méningocoques B",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": true,
+      "source_page": 1
+    },
+    {
+      "id": 4,
+      "product_names": [
+        "Boostrix"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "DTPa (Diphtérie, Tétanos, Coqueluche)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 5,
+      "product_names": [
+        "Boostrix Polio"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "DTPa-IPV",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 6,
+      "product_names": [
+        "Comirnaty Omicron XBB.1.5"
+      ],
+      "manufacturer": "Pfizer",
+      "disease_fr": "Covid-19",
+      "vaccine_type": "mrna",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Tro",
+          "name_fr": "trométamol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 7,
+      "product_names": [
+        "Dukoral"
+      ],
+      "manufacturer": "Bavarian Nordic",
+      "disease_fr": "Choléra",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 8,
+      "product_names": [
+        "Efluelda"
+      ],
+      "manufacturer": "Sanofi-Aventis",
+      "disease_fr": "Grippe",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 9,
+      "product_names": [
+        "Encepur N",
+        "Encepur N Enfants"
+      ],
+      "manufacturer": "Bavarian Nordic",
+      "disease_fr": "Encéphalite à tiques (TBE)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "T",
+          "name_fr": "tétracycline"
+        },
+        {
+          "code": "G",
+          "name_fr": "gentamicine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Tro",
+          "name_fr": "trométamol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": true,
+      "source_page": 1
+    },
+    {
+      "id": 10,
+      "product_names": [
+        "Engerix-B 20",
+        "Engerix-B 10"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Hépatite B",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 11,
+      "product_names": [
+        "Fluarix Tetra"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Grippe",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "G",
+          "name_fr": "gentamicine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "H",
+          "name_fr": "hydrocortisone"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 12,
+      "product_names": [
+        "FSME-Immun CC",
+        "FSME-Immun Junior"
+      ],
+      "manufacturer": "Pfizer",
+      "disease_fr": "Encéphalite à tiques (TBE)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "G",
+          "name_fr": "gentamicine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Pro",
+          "name_fr": "sulfate de protamine"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 13,
+      "product_names": [
+        "Gardasil 9"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "Papillomavirus humains (HPV)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 14,
+      "product_names": [
+        "Havrix 1440",
+        "Havrix 720"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Hépatite A",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        },
+        {
+          "code": "MRC",
+          "name_fr": "composants résiduels de cellules MRC-5 (traces de sérum de veau)"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 15,
+      "product_names": [
+        "HBVAXPRO 10",
+        "HBVAXPRO 40"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "Hépatite B",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": true,
+      "source_page": 1
+    },
+    {
+      "id": 16,
+      "product_names": [
+        "Hiberix"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Haemophilus influenzae type b (Hib)",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 17,
+      "product_names": [
+        "Infanrix DTPa-IPV"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "DTPa-IPV",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 1
+    },
+    {
+      "id": 18,
+      "product_names": [
+        "Infanrix DTPa-IPV+Hib"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "DTPa-IPV+Hib",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 19,
+      "product_names": [
+        "Infanrix Hexa"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "DTPa-HepB-IPV+Hib",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 20,
+      "product_names": [
+        "Ixiaro"
+      ],
+      "manufacturer": "Bavarian Nordic",
+      "disease_fr": "Encéphalite japonaise",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Pro",
+          "name_fr": "sulfate de protamine"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 21,
+      "product_names": [
+        "Measles Vaccine"
+      ],
+      "manufacturer": "Emergent Biosolution Berna",
+      "disease_fr": "Rougeole",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "LAC",
+          "name_fr": "lactalbumine"
+        }
+      ],
+      "gelatin": true,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 22,
+      "product_names": [
+        "Menveo"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Méningocoques A, C, W-135, Y",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "CTAB",
+          "name_fr": "bromure de cétyltriméthylammonium"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 23,
+      "product_names": [
+        "MenQuadfi"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "Méningocoques A, C, W-135, Y",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 24,
+      "product_names": [
+        "M-M-RVAXPRO"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "ROR (Rougeole, Oreillons, Rubéole)",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": true,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 25,
+      "product_names": [
+        "NeisVac-C"
+      ],
+      "manufacturer": "Pfizer",
+      "disease_fr": "Méningocoque C (MCV)",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 26,
+      "product_names": [
+        "Pentavac"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "DTPa-IPV+Hib",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "S",
+          "name_fr": "streptomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        },
+        {
+          "code": "E",
+          "name_fr": "éthanol"
+        },
+        {
+          "code": "Glu",
+          "name_fr": "glutaraldéhyde"
+        },
+        {
+          "code": "P",
+          "name_fr": "2-phénoxyéthanol"
+        },
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Tro",
+          "name_fr": "trométamol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 27,
+      "product_names": [
+        "Pneumovax 23 polysaccharidique (PPV)"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "Pneumocoques",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Ph",
+          "name_fr": "phénol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 28,
+      "product_names": [
+        "Prevenar 13",
+        "Prevenar 20"
+      ],
+      "manufacturer": "Pfizer",
+      "disease_fr": "Pneumocoques",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 29,
+      "product_names": [
+        "Priorix"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "ROR (Rougeole, Oreillons, Rubéole)",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 30,
+      "product_names": [
+        "Priorix Tetra"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "ROR + varicelle",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 31,
+      "product_names": [
+        "ProQuad"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "ROR + varicelle",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": true,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 32,
+      "product_names": [
+        "Qdenga"
+      ],
+      "manufacturer": "Takeda",
+      "disease_fr": "Dengue",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 33,
+      "product_names": [
+        "Rabipur"
+      ],
+      "manufacturer": "Bavarian Nordic",
+      "disease_fr": "Rage",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "T",
+          "name_fr": "tétracycline"
+        },
+        {
+          "code": "AMP",
+          "name_fr": "amphotéricine B"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "PGL",
+          "name_fr": "polygéline"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 34,
+      "product_names": [
+        "Revaxis"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "DT + IPV",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "S",
+          "name_fr": "streptomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        },
+        {
+          "code": "E",
+          "name_fr": "éthanol"
+        },
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "P",
+          "name_fr": "2-phénoxyéthanol"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 35,
+      "product_names": [
+        "Rotarix liquid"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Rotavirus",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "SAC",
+          "name_fr": "saccharose dose élevée (1073 mg)"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 36,
+      "product_names": [
+        "Shingrix"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Zona",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 37,
+      "product_names": [
+        "Spikevax XBB.1.5"
+      ],
+      "manufacturer": "Moderna",
+      "disease_fr": "Covid-19",
+      "vaccine_type": "mrna",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Tro",
+          "name_fr": "trométamol"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 38,
+      "product_names": [
+        "Stamaril"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "Fièvre jaune",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": true,
+      "latex_syringe_cap": true,
+      "source_page": 2
+    },
+    {
+      "id": 39,
+      "product_names": [
+        "Tetravac"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "DTPa-IPV",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "S",
+          "name_fr": "streptomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "P",
+          "name_fr": "2-phénoxyéthanol"
+        },
+        {
+          "code": "E",
+          "name_fr": "éthanol"
+        },
+        {
+          "code": "Glu",
+          "name_fr": "glutaraldéhyde"
+        },
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 40,
+      "product_names": [
+        "Twinrix 720/20"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Hépatite A + B",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        },
+        {
+          "code": "MRC",
+          "name_fr": "composants résiduels de cellules MRC-5 (traces de sérum de veau)"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 41,
+      "product_names": [
+        "Vaccin rabique Mérieux"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "Rage",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": true,
+      "source_page": 2
+    },
+    {
+      "id": 42,
+      "product_names": [
+        "Varilrix"
+      ],
+      "manufacturer": "GSK",
+      "disease_fr": "Varicelle",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 43,
+      "product_names": [
+        "Varivax"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "Varicelle",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "MRC",
+          "name_fr": "composants résiduels de cellules MRC-5 (traces de sérum de veau)"
+        }
+      ],
+      "gelatin": true,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 2
+    },
+    {
+      "id": 44,
+      "product_names": [
+        "Vaxelis"
+      ],
+      "manufacturer": "Future Health Pharma",
+      "disease_fr": "DTPa-HepB-IPV+Hib",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        },
+        {
+          "code": "Pol",
+          "name_fr": "polymyxine"
+        },
+        {
+          "code": "S",
+          "name_fr": "streptomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        },
+        {
+          "code": "Glu",
+          "name_fr": "glutaraldéhyde"
+        },
+        {
+          "code": "ATE",
+          "name_fr": "anatoxine tétanique"
+        },
+        {
+          "code": "Alb",
+          "name_fr": "albumine sérique bovine"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 3
+    },
+    {
+      "id": 45,
+      "product_names": [
+        "VaxigripTetra"
+      ],
+      "manufacturer": "Sanofi Aventis",
+      "disease_fr": "Grippe",
+      "vaccine_type": "inactivated",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "F",
+          "name_fr": "formaldéhyde"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": true,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 3
+    },
+    {
+      "id": 46,
+      "product_names": [
+        "Vaxneuvance"
+      ],
+      "manufacturer": "Merck Sharp & Dohme",
+      "disease_fr": "Pneumocoques",
+      "vaccine_type": "inactivated",
+      "aluminium": true,
+      "antibiotics": [],
+      "excipients": [
+        {
+          "code": "Polsb",
+          "name_fr": "polysorbate"
+        }
+      ],
+      "gelatin": false,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 3
+    },
+    {
+      "id": 47,
+      "product_names": [
+        "Vivotif"
+      ],
+      "manufacturer": "Emergent Biosolution Berna",
+      "disease_fr": "Fièvre typhoïde",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [],
+      "excipients": [],
+      "gelatin": true,
+      "avian_protein": false,
+      "lactose": true,
+      "latex_syringe_cap": false,
+      "source_page": 3
+    },
+    {
+      "id": 48,
+      "product_names": [
+        "Zostavax"
+      ],
+      "manufacturer": "MSD",
+      "disease_fr": "Zona",
+      "vaccine_type": "live",
+      "aluminium": false,
+      "antibiotics": [
+        {
+          "code": "N",
+          "name_fr": "néomycine"
+        }
+      ],
+      "excipients": [
+        {
+          "code": "MRC",
+          "name_fr": "composants résiduels de cellules MRC-5 (traces de sérum de veau)"
+        }
+      ],
+      "gelatin": true,
+      "avian_protein": false,
+      "lactose": false,
+      "latex_syringe_cap": false,
+      "source_page": 3
+    }
+  ]
+}

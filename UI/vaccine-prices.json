@@ -1,0 +1,1729 @@
+{
+ "schemaVersion": 1,
+ "source": "BAG Spezialitätenliste",
+ "sourceUrl": "https://epl.bag.admin.ch/static/sl/publication/fhir/foph-sl-publication-20261202-de.ndjson",
+ "releaseDate": "2026-12-02",
+ "downloadedAt": "2026-12-05T23:28:27+01:00",
+ "sha256": "a91e755bd1d3465c1645a8d8263f7dfd7c95e6aa69e6507b3605a7a9d2588a88",
+ "fileBytes": 94551824,
+ "j07Packs": 61,
+ "vaccines": {
+  "influenza": [
+   {
+    "name": "Efluelda TIV Inj Susp 2026/2027",
+    "names": {
+     "de": "Efluelda TIV Inj Susp 2026/2027",
+     "fr": "Efluelda TIV susp inj 2026/2027",
+     "it": "Efluelda TIV Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680698630050",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 40.85,
+    "exFactoryCHF": 23.24,
+    "priceValidFrom": "2026-10-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "21936",
+     "status": "Reimbursed",
+     "statusDate": "2026-10-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-10-01",
+     "listedUntil": "2027-12-31",
+     "firstListed": "2026-10-01",
+     "reimbursementUntil": "2028-03-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "EFLUELDA",
+       "code": "21936.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-10-01",
+       "validUntil": "2027-12-31",
+       "reimbursementUntil": "2028-03-31",
+       "text": "Kostenübernahme für Personen ≥ 75 Jahre Kostenübernahme für Personen ≥ 65 Jahre mit einem erhöhten Komplikationsrisiko bei einer Grippeerkrankung mit einer oder mehreren chronischen Erkrankungen entsprechend dem Schweizerischen Impfplan: - Herzerkrankung, - Lungenerkrankung (insbesondere Asthma bronchiale), - Stoffwechselstörungen mit Auswirkung auf die Funktion von Herz, Lungen oder Nieren (wie zum Beispiel Diabetes oder morbide Adipositas BMI ≥40), - Neurologische (wie zum Beispiel M. Parkinson, zerebrovaskuläre Erkrankungen) oder muskuloskelettale Erkrankung mit Auswirkung auf die Funktion von Herz, Lungen oder Nieren, - Hepatopathie, - Niereninsuffizienz, - Asplenie oder Funktionsstörung der Milz (inklusive Hämoglobinopathien), - Immundefizienz (wie zum Beispiel HIV-Infektion, Krebs, immunsuppressive Therapie)."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml",
+    "names": {
+     "de": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml",
+     "fr": "Fluarix susp inj av aig sép 2026/2027 ser pré 0.5 ml",
+     "it": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680700420037",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.6,
+    "exFactoryCHF": 9.37,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "20932",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "firstListed": "2026-09-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Influvac Inj Susp 2026/2027",
+    "names": {
+     "de": "Influvac Inj Susp 2026/2027",
+     "fr": "Influvac susp inj 2026/2027",
+     "it": "Influvac Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680699920037",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.85,
+    "exFactoryCHF": 9.58,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Viatris Pharma GmbH",
+     "dossier": "22036",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "firstListed": "2026-09-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Vaxigrip Inj Susp 2026/2027",
+    "names": {
+     "de": "Vaxigrip Inj Susp 2026/2027",
+     "fr": "Vaxigrip susp inj 2026/2027",
+     "it": "Vaxigrip Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680700510059",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.85,
+    "exFactoryCHF": 9.58,
+    "priceValidFrom": "2026-10-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "22010",
+     "status": "Reimbursed",
+     "statusDate": "2026-10-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-10-01",
+     "firstListed": "2026-10-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   }
+  ],
+  "covid19": [
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680708930019",
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 89.9,
+    "exFactoryCHF": 68.36,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "22193",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "COMIRNATY1",
+       "code": "22193.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 16 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680708470010",
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 94.75,
+    "exFactoryCHF": 73.09,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Moderna Switzerland GmbH",
+     "dossier": "22194",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "SPIKEVAX1",
+       "code": "22194.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 18 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 75.15,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "22193",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "COMIRNATY1",
+       "code": "22193.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 16 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      },
+      {
+       "id": "TEILPACKUNG",
+       "code": "22193.03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Zur Verrechnung der Teilpackung aus der 10er Packung."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 80.0,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Moderna Switzerland GmbH",
+     "dossier": "22194",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "SPIKEVAX1",
+       "code": "22194.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 18 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      },
+      {
+       "id": "TEILPACKUNG",
+       "code": "22194.03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Zur Verrechnung der Teilpackung aus der 10er Packung."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "10 Stk",
+    "gtin": "7680708930026",
+    "atc": "J07BN01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 751.3,
+    "exFactoryCHF": 683.6,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "22193",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "COMIRNATY1",
+       "code": "22193.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 16 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      },
+      {
+       "id": "GRANDFR.Impf",
+       "code": "22193.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "10 Stk",
+    "gtin": "7680708470027",
+    "atc": "J07BN01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 799.8,
+    "exFactoryCHF": 730.9,
+    "priceValidFrom": "2026-09-01",
+    "sl": {
+     "holder": "Moderna Switzerland GmbH",
+     "dossier": "22194",
+     "status": "Reimbursed",
+     "statusDate": "2026-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-09-01",
+     "listedUntil": "2028-06-30",
+     "firstListed": "2026-09-01",
+     "reimbursementUntil": "2028-09-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "SPIKEVAX1",
+       "code": "22194.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Kostenübernahme für eine Impfdosis pro Saison (Auffrischimpfung) für Personen ab 18 Jahren gemäss Referenzdokument Prophylaktische Impfungen vom 1. Januar 2026."
+      },
+      {
+       "id": "SPIKEVAX.GF",
+       "code": "22194.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-09-01",
+       "validUntil": "2028-06-30",
+       "reimbursementUntil": "2028-09-30",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen."
+      }
+     ]
+    }
+   }
+  ],
+  "tbe": [
+   {
+    "name": "Encepur N Inj Susp",
+    "names": {
+     "de": "Encepur N Inj Susp",
+     "fr": "Encepur N susp inj",
+     "it": "Encepur N Inj Susp"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006270015",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.8,
+    "exFactoryCHF": 27.0,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Bavarian Nordic Berna GmbH",
+     "dossier": "17906",
+     "status": "Reimbursed",
+     "statusDate": "2005-05-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2005-05-01",
+     "firstListed": "2005-05-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Encepur N Inj Susp Kind mit Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind mit Nadel",
+     "fr": "Encepur N susp inj enf avec aiguille",
+     "it": "Encepur N Inj Susp Kind mit Nadel"
+    },
+    "pack": "Fertspr 0.25 ml",
+    "gtin": "7680006280014",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.55,
+    "exFactoryCHF": 26.79,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Bavarian Nordic Berna GmbH",
+     "dossier": "17906",
+     "status": "Reimbursed",
+     "statusDate": "2005-05-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2005-05-01",
+     "firstListed": "2005-05-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "ENCEPURab-3J",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-07-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "FSME Immun CC Inj Susp mit Nadel",
+    "names": {
+     "de": "FSME Immun CC Inj Susp mit Nadel",
+     "fr": "FSME Immun CC susp inj avec aiguille",
+     "it": "FSME Immun CC Inj Susp mit Nadel"
+    },
+    "pack": "0.5 ml",
+    "gtin": "7680004500039",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.8,
+    "exFactoryCHF": 27.0,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "18206",
+     "status": "Reimbursed",
+     "statusDate": "2017-01-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2017-01-01",
+     "firstListed": "2017-01-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp mit Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp mit Nadel",
+     "fr": "FSME Immun Junior susp inj avec aiguille",
+     "it": "FSME Immun Junior Inj Susp mit Nadel"
+    },
+    "pack": "0.25 ml",
+    "gtin": "7680006830035",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.55,
+    "exFactoryCHF": 26.79,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "18207",
+     "status": "Reimbursed",
+     "statusDate": "2017-01-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2017-01-01",
+     "firstListed": "2017-01-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "FSME-ab-3J.",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-07-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Encepur N Inj Susp Kind ohne Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind ohne Nadel",
+     "fr": "Encepur N susp inj enf sans aiguille",
+     "it": "Encepur N Inj Susp Kind ohne Nadel"
+    },
+    "pack": "Fertspr 0.25 ml (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 30.8,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2024-11-01",
+    "sl": {
+     "holder": "Bavarian Nordic Berna GmbH",
+     "dossier": "17906",
+     "status": "Reimbursed",
+     "statusDate": "2024-11-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-11-01",
+     "firstListed": "2024-11-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "ENCEPURab-3J",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      },
+      {
+       "id": "Impfung.TP",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Zur Verrechnung der Teilpackung der 10er Packung."
+      }
+     ]
+    }
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp ohne Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp ohne Nadel",
+     "fr": "FSME Immun Junior susp inj sans aiguille",
+     "it": "FSME Immun Junior Inj Susp ohne Nadel"
+    },
+    "pack": "Fertspr 0.25 ml (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 30.8,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2024-11-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "18207",
+     "status": "Reimbursed",
+     "statusDate": "2024-11-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-11-01",
+     "firstListed": "2024-11-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "FSME-ab-3J.",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      },
+      {
+       "id": "Impfung.TP",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Zur Verrechnung der Teilpackung der 10er Packung."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Encepur N Inj Susp Kind ohne Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind ohne Nadel",
+     "fr": "Encepur N susp inj enf sans aiguille",
+     "it": "Encepur N Inj Susp Kind ohne Nadel"
+    },
+    "pack": "10 Fertspr 0.25 ml",
+    "gtin": "7680006280045",
+    "atc": "J07BA01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 307.75,
+    "exFactoryCHF": 267.9,
+    "priceValidFrom": "2024-11-01",
+    "sl": {
+     "holder": "Bavarian Nordic Berna GmbH",
+     "dossier": "17906",
+     "status": "Reimbursed",
+     "statusDate": "2024-11-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-11-01",
+     "firstListed": "2024-11-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "ENCEPURab-3J",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      },
+      {
+       "id": "GRANDFR.I.TP",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen. Siehe Inj. Susp. ohne Nadel, 0.25 ml, 1 Stk (Teilpackung)."
+      }
+     ]
+    }
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp ohne Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp ohne Nadel",
+     "fr": "FSME Immun Junior susp inj sans aiguille",
+     "it": "FSME Immun Junior Inj Susp ohne Nadel"
+    },
+    "pack": "10 Fertspr 0.25 ml",
+    "gtin": "7680006830042",
+    "atc": "J07BA01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 307.75,
+    "exFactoryCHF": 267.9,
+    "priceValidFrom": "2024-11-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "18207",
+     "status": "Reimbursed",
+     "statusDate": "2024-11-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-11-01",
+     "firstListed": "2024-11-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "FSME-ab-3J.",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Kostenübernahme ab 3 Jahren. Kostenübernahme ab 1 Jahr in individuellen Fällen."
+      },
+      {
+       "id": "GRANDFR.I.TP",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-11-01",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen. Siehe Inj. Susp. ohne Nadel, 0.25 ml, 1 Stk (Teilpackung)."
+      }
+     ]
+    }
+   }
+  ],
+  "shingles": [
+   {
+    "name": "Shingrix Trockensub c Solv (Susp)",
+    "names": {
+     "de": "Shingrix Trockensub c Solv (Susp)",
+     "fr": "Shingrix subst sèche c solv (susp)",
+     "it": "Shingrix Trockensub c Solv (Susp)"
+    },
+    "pack": "Durchstf 0.5 ml",
+    "gtin": "7680679870017",
+    "atc": "J07BK03",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 166.2,
+    "exFactoryCHF": 137.71,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "21281",
+     "status": "Reimbursed",
+     "statusDate": "2022-02-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2022-02-01",
+     "firstListed": "2022-02-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "SHINGRIX",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-02-01",
+       "text": "Kostenübernahme bei Personen ab 65 Jahren. Kostenübernahme bei Personen ab 50 Jahren mit einer aktuellen oder zukünftigen (insbesondere zellulären) Immunschwäche. Kostenübernahme bei Personen ab 18 Jahren, die derzeit an einer schweren Immunschwäche leiden oder die aktuelle bzw. in absehbarer Zeit eine stark immunsuppressive Behandlung erhalten."
+      }
+     ]
+    }
+   }
+  ],
+  "dtpa": [
+   {
+    "name": "Adacel Inj Susp m Nadel",
+    "names": {
+     "de": "Adacel Inj Susp m Nadel",
+     "fr": "Adacel susp inj a aiguille",
+     "it": "Adacel Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680683170011",
+    "atc": "J07AJ52",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 36.75,
+    "exFactoryCHF": 18.7,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "21407",
+     "status": "Reimbursed",
+     "statusDate": "2023-06-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2023-06-01",
+     "firstListed": "2023-06-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Adacel-Polio Inj Susp m Nadel",
+    "names": {
+     "de": "Adacel-Polio Inj Susp m Nadel",
+     "fr": "Adacel-Polio susp inj a aiguille",
+     "it": "Adacel-Polio Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680681100010",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 42.1,
+    "exFactoryCHF": 23.6,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "21408",
+     "status": "Reimbursed",
+     "statusDate": "2023-06-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2023-06-01",
+     "firstListed": "2023-06-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Boostrix Inj Susp 0.5 ml",
+    "names": {
+     "de": "Boostrix Inj Susp 0.5 ml",
+     "fr": "Boostrix susp inj 0.5 ml",
+     "it": "Boostrix Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006370036",
+    "atc": "J07AJ52",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 35.25,
+    "exFactoryCHF": 17.3,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "17606",
+     "status": "Reimbursed",
+     "statusDate": "2024-07-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-07-01",
+     "firstListed": "2001-04-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Boostrix Polio Inj Susp 0.5 ml",
+    "names": {
+     "de": "Boostrix Polio Inj Susp 0.5 ml",
+     "fr": "Boostrix Polio susp inj 0.5 ml",
+     "it": "Boostrix Polio Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006810037",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 41.3,
+    "exFactoryCHF": 22.86,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "18073",
+     "status": "Reimbursed",
+     "statusDate": "2025-03-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2025-03-01",
+     "firstListed": "2004-09-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Infanrix DTPa-IPV Inj Susp 0.5 ml",
+    "names": {
+     "de": "Infanrix DTPa-IPV Inj Susp 0.5 ml",
+     "fr": "Infanrix DTPa-IPV susp inj 0.5 ml",
+     "it": "Infanrix DTPa-IPV Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006380035",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 38.25,
+    "exFactoryCHF": 20.06,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "17425",
+     "status": "Reimbursed",
+     "statusDate": "2024-12-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-12-01",
+     "firstListed": "2000-04-15",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Tetravac Inj Susp m Nadel",
+    "names": {
+     "de": "Tetravac Inj Susp m Nadel",
+     "fr": "Tetravac susp inj av aiguille",
+     "it": "Tetravac Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006120037",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 35.0,
+    "exFactoryCHF": 17.07,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "17427",
+     "status": "Reimbursed",
+     "statusDate": "2024-11-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-11-01",
+     "firstListed": "2000-04-15",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   }
+  ],
+  "dt": [
+   {
+    "name": "Revaxis Inj Susp m Nadel",
+    "names": {
+     "de": "Revaxis Inj Susp m Nadel",
+     "fr": "Revaxis susp inj a aiguille",
+     "it": "Revaxis Inj Susp m 1 Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006460034",
+    "atc": "J07CA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 27.95,
+    "exFactoryCHF": 10.6,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "17608",
+     "status": "Reimbursed",
+     "statusDate": "2025-03-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2025-03-01",
+     "firstListed": "2001-04-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      }
+     ]
+    }
+   }
+  ],
+  "pneumococcal": [
+   {
+    "name": "Capvaxive Inj Lös mit Nadel Fertspr",
+    "names": {
+     "de": "Capvaxive Inj Lös mit Nadel Fertspr",
+     "fr": "Capvaxive sol inj avec aiguille ser pré",
+     "it": "Capvaxive Inj Lös mit Nadel Fertspr"
+    },
+    "pack": "0.5 ml",
+    "gtin": "7680697810019",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 85.85,
+    "exFactoryCHF": 63.84,
+    "priceValidFrom": "2026-03-01",
+    "sl": {
+     "holder": "MSD Merck Sharp & Dohme AG",
+     "dossier": "21969",
+     "status": "Reimbursed",
+     "statusDate": "2026-03-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-03-01",
+     "listedUntil": "2028-02-29",
+     "firstListed": "2026-03-01",
+     "reimbursementUntil": "2028-05-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "CAPVAXIVE.XX",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Für CAPVAXIVE wurde ein einheitlicher Abrechnungspreis festgelegt. Sind in spezifischen Fällen (z.B. Einzelfallvergütung) die wirtschaftlichen Preise in den jeweiligen Indikationen zu berücksichtigen, gibt die Zulassungsinhaberin auf Aufforderung der Krankenversicherung die Preise bekannt."
+      },
+      {
+       "id": "CAPVAXIVE.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme der Erstimpfung bei Personen ab 65 Jahren."
+      },
+      {
+       "id": "CAPVAXIVE.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme bei Personen ab 65 Jahren für eine einmalige ergänzende Impfdosis, die sich seit dem 01.01.2023 bis 31.12.2025 mit einem 13- oder 15-valenten PCV-Impfstoff impfen liessen."
+      },
+      {
+       "id": "CAPVAXIVE.03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme bei Personen ab 18 Jahren mit erhöhtem Risiko für eine invasive Pneumokokken-Erkrankung (IPE). Die Indikationen für ein erhöhtes Risiko richten sich nach dem «Referenzdokument Prophylaktische Impfungen»."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Prevenar 13 Inj Susp mit Nadeln",
+    "names": {
+     "de": "Prevenar 13 Inj Susp mit Nadeln",
+     "fr": "Prevenar 13 susp inj av aiguilles",
+     "it": "Prevenar 13 Inj Susp mit Nadeln"
+    },
+    "pack": "Fertigspr 0.5 ml",
+    "gtin": "7680601290012",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 77.7,
+    "exFactoryCHF": 56.34,
+    "priceValidFrom": "2026-02-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "19306",
+     "status": "Reimbursed",
+     "statusDate": "2011-01-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2011-01-01",
+     "firstListed": "2011-01-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "PREVENAR13-3",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2019-12-01",
+       "text": "Kostenübernahme bei Säuglingen und Kindern im Alter von 6 Wochen bis 5 Jahren."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Prevenar 20 Inj Susp mit Nadel",
+    "names": {
+     "de": "Prevenar 20 Inj Susp mit Nadel",
+     "fr": "Prevenar 20 susp inj av aiguilles",
+     "it": "Prevenar 20 Inj Susp mit Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680692220011",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 80.8,
+    "exFactoryCHF": 59.21,
+    "priceValidFrom": "2024-10-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "21729",
+     "status": "Reimbursed",
+     "statusDate": "2024-10-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-10-01",
+     "listedUntil": "2027-09-30",
+     "firstListed": "2024-10-01",
+     "reimbursementUntil": "2027-12-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "PREVENA20.02",
+       "code": "21729.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2027-09-30",
+       "reimbursementUntil": "2027-12-31",
+       "text": "Kostenübernahme der Erstimpfung bei Personen ab 65 Jahren. Kostenübernahme bei Personen ab 65 Jahren für eine einmalige ergänzende Impfdosis, die sich seit dem 01.01.2023 bis 31.12.2025 mit einem 13- oder 15-valenten PCV-Impfstoff impfen liessen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Vaxneuvance Inj Susp",
+    "names": {
+     "de": "Vaxneuvance Inj Susp",
+     "fr": "Vaxneuvance susp inj",
+     "it": "Vaxneuvance Inj Susp"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680687520010",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 77.95,
+    "exFactoryCHF": 56.56,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "MSD Merck Sharp & Dohme AG",
+     "dossier": "21514",
+     "status": "Reimbursed",
+     "statusDate": "2023-04-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2023-04-01",
+     "listedUntil": "2026-12-31",
+     "firstListed": "2023-04-01",
+     "reimbursementUntil": "2027-03-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "VAXNEUVANCE",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-04-01",
+       "validUntil": "2026-12-31",
+       "reimbursementUntil": "2027-03-31",
+       "text": "Kostenübernahme bei Säuglingen und Kindern im Alter von 6 Wochen bis 5 Jahren. Kostenübernahme bei Personen ab 65 Jahren."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Capvaxive Inj Lös mit Nadel Fertspr",
+    "names": {
+     "de": "Capvaxive Inj Lös mit Nadel Fertspr",
+     "fr": "Capvaxive sol inj avec aiguille ser pré",
+     "it": "Capvaxive Inj Lös mit Nadel Fertspr"
+    },
+    "pack": "10 x 0.5 ml",
+    "gtin": "7680697810026",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 710.7,
+    "exFactoryCHF": 638.4,
+    "priceValidFrom": "2026-08-01",
+    "sl": {
+     "holder": "MSD Merck Sharp & Dohme AG",
+     "dossier": "21969",
+     "status": "Reimbursed",
+     "statusDate": "2026-08-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-08-01",
+     "listedUntil": "2028-02-29",
+     "firstListed": "2026-08-01",
+     "reimbursementUntil": "2028-05-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "CAPVAXIVE.XX",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Für CAPVAXIVE wurde ein einheitlicher Abrechnungspreis festgelegt. Sind in spezifischen Fällen (z.B. Einzelfallvergütung) die wirtschaftlichen Preise in den jeweiligen Indikationen zu berücksichtigen, gibt die Zulassungsinhaberin auf Aufforderung der Krankenversicherung die Preise bekannt."
+      },
+      {
+       "id": "CAPVAXIVE.01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme der Erstimpfung bei Personen ab 65 Jahren."
+      },
+      {
+       "id": "CAPVAXIVE.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme bei Personen ab 65 Jahren für eine einmalige ergänzende Impfdosis, die sich seit dem 01.01.2023 bis 31.12.2025 mit einem 13- oder 15-valenten PCV-Impfstoff impfen liessen."
+      },
+      {
+       "id": "CAPVAXIVE.03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Kostenübernahme bei Personen ab 18 Jahren mit erhöhtem Risiko für eine invasive Pneumokokken-Erkrankung (IPE). Die Indikationen für ein erhöhtes Risiko richten sich nach dem «Referenzdokument Prophylaktische Impfungen»."
+      },
+      {
+       "id": "GRANDFR.Impf",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-08-01",
+       "validUntil": "2028-02-29",
+       "reimbursementUntil": "2028-05-31",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Prevenar 20 Inj Susp mit Nadel",
+    "names": {
+     "de": "Prevenar 20 Inj Susp mit Nadel",
+     "fr": "Prevenar 20 susp inj av aiguilles",
+     "it": "Prevenar 20 Inj Susp mit Nadel"
+    },
+    "pack": "10 Fertspr 0.5 ml",
+    "gtin": "7680692220028",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 660.35,
+    "exFactoryCHF": 592.1,
+    "priceValidFrom": "2024-10-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "21729",
+     "status": "Reimbursed",
+     "statusDate": "2024-10-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-10-01",
+     "listedUntil": "2027-09-30",
+     "firstListed": "2024-10-01",
+     "reimbursementUntil": "2027-12-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "PREVENA20.02",
+       "code": "21729.02",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-07-01",
+       "validUntil": "2027-09-30",
+       "reimbursementUntil": "2027-12-31",
+       "text": "Kostenübernahme der Erstimpfung bei Personen ab 65 Jahren. Kostenübernahme bei Personen ab 65 Jahren für eine einmalige ergänzende Impfdosis, die sich seit dem 01.01.2023 bis 31.12.2025 mit einem 13- oder 15-valenten PCV-Impfstoff impfen liessen."
+      },
+      {
+       "id": "PREVENAR20-2",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-10-01",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Vaxneuvance Inj Susp",
+    "names": {
+     "de": "Vaxneuvance Inj Susp",
+     "fr": "Vaxneuvance susp inj",
+     "it": "Vaxneuvance Inj Susp"
+    },
+    "pack": "10 Fertspr 0.5 ml",
+    "gtin": "7680687520027",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 631.55,
+    "exFactoryCHF": 565.61,
+    "priceValidFrom": "2025-12-01",
+    "sl": {
+     "holder": "MSD Merck Sharp & Dohme AG",
+     "dossier": "21514",
+     "status": "Reimbursed",
+     "statusDate": "2024-05-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2024-05-01",
+     "listedUntil": "2026-12-31",
+     "firstListed": "2024-05-01",
+     "reimbursementUntil": "2027-03-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "VAXNEUVANCE",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-04-01",
+       "validUntil": "2026-12-31",
+       "reimbursementUntil": "2027-03-31",
+       "text": "Kostenübernahme bei Säuglingen und Kindern im Alter von 6 Wochen bis 5 Jahren. Kostenübernahme bei Personen ab 65 Jahren."
+      },
+      {
+       "id": "GFIMPFUNG",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-05-01",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen."
+      }
+     ]
+    }
+   }
+  ],
+  "menacwy": [
+   {
+    "name": "MenQuadfi Inj Lös",
+    "names": {
+     "de": "MenQuadfi Inj Lös",
+     "fr": "MenQuadfi sol inj",
+     "it": "MenQuadfi Inj Lös"
+    },
+    "pack": "Durchstf 0.5 ml",
+    "gtin": "7680682210015",
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 61.15,
+    "exFactoryCHF": 41.15,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "Sanofi-Aventis (Suisse) SA",
+     "dossier": "21441",
+     "status": "Reimbursed",
+     "statusDate": "2023-06-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2023-06-01",
+     "firstListed": "2023-06-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "MENQUADFI2",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-01-01",
+       "text": "Kostenübernahme bei Kindern ab 1 Jahr."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 1 Stk",
+    "gtin": "7680625020015",
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 50.9,
+    "exFactoryCHF": 31.69,
+    "priceValidFrom": "2024-07-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "19973",
+     "status": "Reimbursed",
+     "statusDate": "2012-09-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2012-09-01",
+     "firstListed": "2012-09-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "MENVEO03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-01-01",
+       "text": "Kostenübernahme bei Personen ab 1 Jahr als empfohlene ergänzende Impfung. Kostenübernahme bei Personen ab 2 Monaten als empfohlene Impfung für Risikogruppen (Personen mit einem erhöhten Risiko für eine invasive Erkrankung oder Exposition)."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 37.75,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2025-01-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "19973",
+     "status": "Reimbursed",
+     "statusDate": "2025-01-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2025-01-01",
+     "firstListed": "2025-01-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "MENVEO03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-01-01",
+       "text": "Kostenübernahme bei Personen ab 1 Jahr als empfohlene ergänzende Impfung. Kostenübernahme bei Personen ab 2 Monaten als empfohlene Impfung für Risikogruppen (Personen mit einem erhöhten Risiko für eine invasive Erkrankung oder Exposition)."
+      },
+      {
+       "id": "MENVEO-TP",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2025-01-01",
+       "text": "Zur Verrechnung der Teilpackung der 5er Packung."
+      }
+     ]
+    }
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 5 Stk",
+    "gtin": "7680625020022",
+    "atc": "J07AH08",
+    "doses": 5,
+    "partialPack": false,
+    "publicPriceCHF": 188.75,
+    "exFactoryCHF": 158.45,
+    "priceValidFrom": "2025-01-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "19973",
+     "status": "Reimbursed",
+     "statusDate": "2025-01-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2025-01-01",
+     "firstListed": "2025-01-01",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "MENVEO03",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2024-01-01",
+       "text": "Kostenübernahme bei Personen ab 1 Jahr als empfohlene ergänzende Impfung. Kostenübernahme bei Personen ab 2 Monaten als empfohlene Impfung für Risikogruppen (Personen mit einem erhöhten Risiko für eine invasive Erkrankung oder Exposition)."
+      },
+      {
+       "id": "MENVEO5er",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2025-01-01",
+       "text": "Die Gesamtmenge der Packung darf nicht direkt an eine versicherte Person abgegeben werden. Es wird lediglich die abgegebene Teilpackung, die zur Impfung notwendig ist, vergütet. Der Preis für die verabreichte Teilpackung ist proportional zum Publikumspreis der verwendeten Packung zu berechnen. Siehe Trockensub. c. Solv., Durchstf. 1 Stk (Teilpackung)."
+      }
+     ]
+    }
+   }
+  ],
+  "menb": [
+   {
+    "name": "Bexsero Inj Susp 0.5 ml",
+    "names": {
+     "de": "Bexsero Inj Susp 0.5 ml",
+     "fr": "Bexsero susp inj 0.5 ml",
+     "it": "Bexsero Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680657300031",
+    "atc": "J07AH09",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 98.7,
+    "exFactoryCHF": 75.68,
+    "priceValidFrom": "2026-02-01",
+    "sl": {
+     "holder": "GlaxoSmithKline AG",
+     "dossier": "21469",
+     "status": "Reimbursed",
+     "statusDate": "2026-02-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2026-02-01",
+     "listedUntil": "2029-01-31",
+     "firstListed": "2023-01-01",
+     "reimbursementUntil": "2029-04-30",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "BEXSERO",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-02-01",
+       "validUntil": "2029-01-31",
+       "reimbursementUntil": "2029-04-30",
+       "text": "Kostenübernahme bei Säuglingen und Kleinkindern ab 2 Monaten bis 5 Jahren als empfohlene ergänzende Impfung. Kostenübernahme bei Kindern und Jugendlichen ab 11 Jahren bis 20 Jahren als empfohlene ergänzende Impfung. Kostenübernahme bei Personen ab 2 Monaten bis 24 Jahren als empfohlene Impfung für Risikogruppen (Personen mit einem erhöhten Risiko für eine invasive Erkrankung oder Exposition)."
+      }
+     ]
+    }
+   }
+  ],
+  "rsv": [
+   {
+    "name": "Abrysvo Trockensub 120 mcg c Solv mit Nadel",
+    "names": {
+     "de": "Abrysvo Trockensub 120 mcg c Solv mit Nadel",
+     "fr": "Abrysvo subst sèche 120 mcg c solv avec aiguilles",
+     "it": "Abrysvo Trockensub 120 mcg c Solv mit Nadel"
+    },
+    "pack": "Fertspr 1 Stk",
+    "gtin": "7680696910017",
+    "atc": "J07BX05",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 185.1,
+    "exFactoryCHF": 155.12,
+    "priceValidFrom": "2025-08-01",
+    "sl": {
+     "holder": "Pfizer AG",
+     "dossier": "21821",
+     "status": "Reimbursed",
+     "statusDate": "2025-08-01",
+     "listingStatus": "Listed",
+     "listedFrom": "2025-08-01",
+     "listedUntil": "2028-05-31",
+     "firstListed": "2025-08-01",
+     "reimbursementUntil": "2028-08-31",
+     "costSharePercent": 10,
+     "limitations": [
+      {
+       "id": "0808-NEU",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2022-12-01",
+       "text": "Die Kostenübernahme der Impfstoffe als Teil einer präventiven Massnahme im Rahmen der obligatorischen Krankenpflegeversicherung richtet sich nach den in Artikel 12a KLV für die jeweiligen Impfungen abschliessend festgelegten Voraussetzungen und erfolgt nur innerhalb der Zulassung durch Swissmedic. Bei beruflicher und reisemedizinischer Indikation erfolgt keine Kostenübernahme durch die obligatorische Krankenpflegeversicherung. Die Preise der Impfstoffe sind Höchstpreise (Art. 52 Abs. 3 KVG) und kommen bei Reihenimpfungen (z.B. im schulärztlichen Dienst) nicht zur Anwendung. In diesen Fällen gelten die von den Krankenversicherern mit den zuständigen Behörden ausgehandelten bzw. die allenfalls von den Behörden festgesetzten Tarife. Wenn der Impfstoff zu einem günstigeren Preis bezogen wird (z.B. im Rahmen von Reihenimpfungen), darf der Arzt oder die Ärztin nicht den Publikumspreis der SL verrechnen. Die Vergünstigung muss gemäss Artikel 56 Absatz 3 KVG weitergegeben werden, ausser es bestehen Vereinbarungen nach Artikel 56 Absatz 3bis KVG."
+      },
+      {
+       "id": "ABRYSVO-01",
+       "status": "Limitation Reimbursed",
+       "validFrom": "2026-02-01",
+       "validUntil": "2028-05-31",
+       "reimbursementUntil": "2028-08-31",
+       "text": "Maternale Impfung zum passiven Schutz von Säuglingen Mit Verschreibung von ABRYSVO berücksichtigt die/der behandelnde Ärztin/Arzt bei der Wahl der prophylaktischen Massnahme (Impfung, monoklonaler Antikörper) gegen RSV-Infektionen umfassend und patientenindividuell den Nutzen und die Kosten. Die Voraussetzungen für eine Vergütung sind damit ohne weitere Dokumentationspflicht erfüllt. Eine Kostengutsprache ist nicht erforderlich. Kostenübernahme für eine Einzeldosis einmalig bei schwangeren Personen im Gestationsalter von 32 0/7 bis und mit 36 0/7 Schwangerschaftswochen mit Geburtstermin Oktober – März. Keine Kostenübernahme bei weiteren Schwangerschaften."
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

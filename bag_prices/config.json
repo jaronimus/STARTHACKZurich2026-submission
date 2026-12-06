@@ -1,0 +1,32 @@
+{
+  "_comment": "Settings for the monthly BAG price job (python -m bag_prices run). Paths are relative to the project folder.",
+  "source": {
+    "name": "BAG Spezialitätenliste",
+    "resourcesUrl": "https://epl.bag.admin.ch/api/sl/public/resources/current",
+    "staticBaseUrl": "https://epl.bag.admin.ch/static/",
+    "language": "de",
+    "timeoutSeconds": 120,
+    "minBytes": 10000000,
+    "maxBytes": 600000000
+  },
+  "schedule": {
+    "timezone": "Europe/Zurich",
+    "workingDayOfMonth": 2,
+    "time": "06:00",
+    "retryUntilDay": 10
+  },
+  "checks": {
+    "minBundles": 1000,
+    "minProfiledShare": 0.95,
+    "minPricedVaccineShare": 0.9,
+    "maxPackCountChange": 0.30,
+    "maxPriceChange": 0.20
+  },
+  "paths": {
+    "output": "UI/vaccine-prices.json",
+    "archive": "Data/bag_prices/archive",
+    "report": "Data/bag_prices/last-run.json",
+    "alert": "Data/bag_prices/ALERT.json"
+  },
+  "alertWebhookUrl": null
+}

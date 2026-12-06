@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaccine Navigator</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
+<style>
+  /* "Red Clinical" v2 (restrained Swiss): see Design/red-clinical-design.md
+     Black, white and grey. Red only for the top band, the title square, step numbers,
+     the source link underline and the "refer to a doctor" state. */
+  :root {
+    color-scheme: light;
+    --page-bg: #F7F7F7; --paper: #FFFFFF; --ink: #111111;
+    --text-secondary: #555555; --muted: #666666; --faint: #888888;
+    --line: #E5E5E5; --line-soft: #EEEEEE; --control-border: #CFCFCF;
+    --hover: #F4F4F4; --empty-bg: #FAFAFA;
+    --swiss-red: #C8102E;
+    --ok: #2F6B4F; --no: #B3122B; --check: #8A5A00; --waiting: #BDBDBD;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page-bg); color: var(--ink); border-top: 4px solid var(--swiss-red);
+         font: 15px/1.5 Archivo, "IBM Plex Sans", system-ui, sans-serif; }
+  h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  a { color: var(--ink); }
+
+  /* Header: white, 1 px black rule, red square before the title */
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 24px; flex-wrap: wrap;
+           padding: 20px max(4vw, 16px); background: var(--paper); border-bottom: 1px solid var(--ink); }
+  header h1 { font-size: clamp(22px, 2.2vw + 10px, 28px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+              display: flex; align-items: center; gap: 12px; }
+  header h1::before { content: ""; flex: none; width: 14px; height: 14px; background: var(--swiss-red); }
+  header .subtitle { font-size: 14px; color: var(--muted); max-width: 62ch; margin-top: 4px; padding-left: 26px; }
+  header .tools { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  header .tools .row-tools { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  header .fine { font-size: 12px; color: var(--faint); text-align: right; max-width: 46ch; }
+  #language { display: flex; flex-wrap: wrap; border: 1px solid var(--control-border); }
+  #language button { min-height: 36px; padding: 6px 12px; background: var(--paper); color: #444; border: 0; }
+  #language button + button { border-left: 1px solid var(--control-border); }
+  #language button:not([aria-pressed=true]):hover { background: var(--hover); }
+  #language button[aria-pressed=true] { background: var(--ink); color: #fff; font-weight: 600; }
+
+  /* Layout: two cards */
+  main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; align-items: start;
+         max-width: 1240px; margin: 20px auto; padding: 0 max(4vw, 16px); }
+  #intake, #output { background: var(--paper); border: 1px solid var(--line); }
+  #intake { padding: 6px 22px 10px; }
+  #intake > section, #output > section, #output > #empty, #output > #error { padding: 18px 0 22px; }
+  #intake > section + section { border-top: 1px solid var(--line); }
+  #output { padding: 6px 22px 10px; }
+  #output > :not([hidden]) ~ section:not([hidden]) { border-top: 1px solid var(--line); }
+  #output > #empty, #output > #error { margin: 18px 0; padding: 14px; }
+  #intake section > * + * { margin-top: 16px; }
+
+  /* Section title: plain red step number, no box */
+  h2 { font-size: 16px; font-weight: 700; display: flex; align-items: baseline; gap: 10px; }
+  .num { flex: none; color: var(--swiss-red); font-size: 16px; font-weight: 700; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+
+  /* Fields */
+  label, legend { display: block; font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; padding: 0; }
+  .date-text, .text-field, select { width: 100%; height: 42px; padding: 8px 11px; background: var(--paper); font-size: 16px;
+                       border: 1px solid var(--control-border); }
+  .date-text:focus, .text-field:focus, select:focus { outline: none; border-color: var(--ink); }
+  .date-text:focus-visible, .text-field:focus-visible, select:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .text-field[aria-invalid=true] { border-color: var(--no); }
+
+  /* Date field: Swiss DD.MM.YYYY text field with an own calendar (same in every browser) */
+  .datefield { position: relative; }
+  .date-text { padding-right: 46px; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .date-text::placeholder { color: var(--faint); opacity: 1; }
+  .date-text[aria-invalid=true] { border-color: var(--no); }
+  .cal-btn { position: absolute; top: 1px; right: 1px; bottom: 1px; width: 40px; border: 0; background: transparent center / 18px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23111' stroke-width='1.5'%3E%3Crect x='2.75' y='3.75' width='12.5' height='11.5'/%3E%3Cpath d='M2.75 7.25h12.5M6 1.75v3.5M12 1.75v3.5'/%3E%3C/svg%3E"); }
+  .cal-btn:hover, .cal-btn[aria-expanded=true] { background-color: var(--hover); }
+  #calendar { position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; width: 300px; max-width: calc(100vw - 32px);
+              padding: 12px; background: var(--paper); border: 1px solid var(--ink); }
+  #calendar.right { left: auto; right: 0; }
+  .cal-head { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+  .cal-head select { height: 36px; padding: 4px 6px; font-size: 14px; min-width: 0; }
+  .cal-head select:first-of-type { flex: 1.4; }
+  .cal-head select:last-of-type { flex: 1; }
+  .cal-nav { flex: none; width: 36px; height: 36px; padding: 0; background: var(--paper); border: 1px solid var(--control-border);
+             font-size: 18px; line-height: 1; }
+  .cal-nav:not(:disabled):hover { background: var(--hover); }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  .cal-wd { padding: 4px 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .cal-day { height: 36px; padding: 0; background: var(--paper); border: 1px solid transparent; font-size: 14px;
+             font-variant-numeric: tabular-nums; }
+  .cal-day:not(:disabled):hover { background: var(--hover); }
+  .cal-day[aria-current=date] { border-color: var(--ink); }
+  .cal-day[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+  .cal-day:disabled { opacity: .3; }
+  .cal-day:focus-visible { position: relative; z-index: 1; }
+  .cal-foot { display: flex; justify-content: flex-end; margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--line-soft); }
+  input[type=checkbox] { accent-color: var(--ink); width: 16px; height: 16px; flex: none; }
+
+  /* Segmented buttons: selected is black, never red */
+  .choice { display: flex; }
+  .choice button { flex: 1; min-height: 42px; padding: 8px 16px; font-weight: 500; background: var(--paper); color: var(--ink);
+                   border: 1px solid var(--control-border); }
+  .choice button + button { margin-left: -1px; }
+  .choice button:not([aria-pressed=true]):not(:disabled):hover { background: var(--hover); }
+  .choice button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; position: relative; }
+
+  .tick { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 400; color: var(--ink);
+          margin: 0; padding: 6px 0; min-height: 36px; }
+  .dose { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  .dose .wide { grid-column: 1 / -1; }
+  .dose .read { margin: 0; color: var(--swiss-red); }
+  #scan { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  #scan-thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+  #scan-thumbs img { width: 64px; height: 64px; object-fit: cover; border: 1px solid var(--line); }
+  #scan-skipped { margin: 0; padding-left: 18px; }
+  .plain { background: none; border: 0; padding: 8px 4px; color: var(--ink); font-weight: 600;
+           text-decoration: underline; text-underline-offset: 3px; }
+  .plain:hover { background: var(--hover); }
+
+  /* Buttons: white, black outline; hover solid black */
+  .primary, button.given, button.approve, #questions .head button, #reset {
+    min-height: 42px; padding: 8px 18px; background: var(--paper); color: var(--ink);
+    border: 1px solid var(--ink); font-weight: 600; }
+  #reset { min-height: 36px; padding: 6px 14px; }
+  .primary:not(:disabled):hover, button.given:hover, button.approve:hover, #questions .head button:hover, #reset:hover { background: var(--ink); color: #fff; }
+  #check { width: 100%; }
+  /* Fields still missing after pressing "Check vaccinations" */
+  select.missing, input.missing { border-color: var(--no); box-shadow: inset 0 0 0 1px var(--no); }
+  #record.missing button { border-color: var(--no); }
+  #vaccines.missing { outline: 2px solid var(--no); outline-offset: 4px; }
+  #check-missing { color: var(--no); font-weight: 600; }
+  .small { font-size: 13px; color: var(--muted); }
+
+  /* Empty state, error */
+  #empty, #error { background: var(--empty-bg); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  #error { color: var(--ink); font-weight: 600; background: var(--paper); border-left: 4px solid var(--no); }
+
+  /* Questions */
+  #questions .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  #question-list { margin-top: 10px; }
+  .question { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 10px 16px; align-items: center;
+              padding: 14px 0; border-top: 1px solid var(--line-soft); font-size: 15px; font-weight: 600; }
+  .question:first-child { border-top: 0; }
+  .question.moot { opacity: .45; }
+  .question details { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+  #answered { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  #answered button { font-size: 13px; background: var(--paper); border: 1px solid var(--control-border); padding: 6px 10px; min-height: 36px; }
+  #answered button:hover { background: var(--hover); }
+
+  /* Results: one verdict card per vaccine; the state shows only as a 4 px left edge,
+     the kicker colour and the icon. Nothing is tinted. */
+  #answers { margin-top: 14px; display: flex; flex-direction: column; gap: 12px; }
+  /* Several vaccinations due today: may they be given at the same visit? */
+  #together { margin-top: 14px; padding: 14px 22px 10px; border: 1px solid var(--line);
+              border-left: 4px solid var(--edge, var(--ok)); display: flex; flex-direction: column; gap: 6px; }
+  #together.state-UNKNOWN { --edge: var(--check); }
+  #together h3 { font-size: 16px; font-weight: 700; }
+  #together ul { margin: 0; padding-left: 18px; }
+  .answer { --edge: var(--waiting);
+            border: 1px solid var(--line); border-left: 4px solid var(--edge); padding-bottom: 12px; }
+  .answer.state-YES, .answer.state-GIVEN { --edge: var(--ok); }
+  .answer.state-NO_DOCTOR_NEEDED { --edge: var(--no); }
+  .answer.state-UNKNOWN { --edge: var(--check); }
+  .answer > .row { padding: 18px 22px 14px; border-bottom: 1px solid var(--line); }
+  .answer > :not(.row) { margin: 10px 22px 0; }
+  .row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+  .row h3 { font-size: 16px; font-weight: 700; }
+  .verdict { font-weight: 600; }
+  .tag { display: inline-flex; gap: 6px; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .tag::before { display: inline-block; width: 14px; font-weight: 700; }
+  .YES, .GIVEN { color: var(--ok); }
+  .YES::before, .GIVEN::before { content: "✓"; }
+  .NO_DOCTOR_NEEDED { color: var(--no); }
+  .NO_DOCTOR_NEEDED::before { content: "✕"; }
+  .UNKNOWN { color: var(--check); }
+  .UNKNOWN::before { content: "!"; }
+  button.given, button.approve { display: block; margin-top: 8px; }
+  .insurance { margin-top: 4px; }
+  .insurance.ins-COVERED { color: var(--ink); }
+  .quiet .verdict { color: var(--muted); }
+  .conflict { padding: 8px 12px; background: var(--paper); color: var(--ink); border: 1px solid var(--line);
+              border-left: 4px solid var(--check); font-size: 14px; }
+  .more { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; }
+  .more details[open] { flex-basis: 100%; }
+  summary { cursor: pointer; color: var(--ink); font-weight: 600; padding: 4px 0; }
+  details[data-key=sources] > summary { text-decoration: underline; text-decoration-color: var(--swiss-red);
+                                        text-underline-offset: 3px; }
+  details > :not(summary) { color: var(--muted); }
+  details a { color: var(--ink); }
+  .more details { min-width: 0; max-width: 100%; }
+  .calc { display: grid; grid-template-columns: fit-content(40%) minmax(0, 60ch); gap: 2px 0; padding: 6px 0;
+          font-variant-numeric: tabular-nums; }
+  .calc dt { color: var(--muted); padding-right: 24px; overflow-wrap: anywhere; }
+  .calc dd { margin: 0; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
+  .calc dd details > summary { font-weight: 400; padding: 0; }
+  .calc dd .cite { padding: 4px 0 6px; }
+  .calc .sum { border-top: 1px solid var(--ink); font-weight: 700; color: var(--ink); padding-top: 3px; }
+  .cite { padding: 8px 0; max-width: 75ch; }
+  .cite q { display: block; margin-top: 3px; }
+  .question li, .more li { margin-left: 18px; }
+
+  /* Handout */
+  .handout-row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; margin-top: 14px; }
+  .handout-row > div { flex: 1 1 160px; }
+  .handout-row > .pharmacist { flex: 1 1 240px; }
+  .handout-row > .break { flex-basis: 100%; height: 0; }
+  .handout-row > .print-birth { display: flex; align-items: center; gap: 8px; height: 42px; margin: 0; }
+  .handout-row .primary:disabled { cursor: progress; }
+  #handout > .small { margin-top: 8px; font-size: 12px; }
+  #handout-note { white-space: pre-line; margin-top: 10px; }
+  #print-frame { position: fixed; width: 0; height: 0; border: 0; }
+  /* Estimated price: only when a vaccination was given today. Not an invoice */
+  #estimate { margin-top: 16px; }
+  #estimate > .small { margin-bottom: 6px; }
+  #estimate-note { font-weight: 600; color: var(--ink); }
+  .price { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 12px; align-items: center;
+           padding: 6px 0; border-top: 1px solid var(--line-soft); }
+  .price label, .price .what { margin: 0; font-size: 15px; font-weight: 400; color: var(--ink); }
+  .price .small { display: block; }
+  .estimate-line, .estimate-head { grid-template-columns: minmax(0, 1fr) 120px 120px; }
+  .estimate-head { border-top: 0; padding-bottom: 0; font-size: 12px; color: var(--muted); text-align: right; }
+  .own { display: inline-block; margin-left: 6px; padding: 0 6px; font-size: 12px; font-weight: 600;
+         color: var(--check); border: 1px solid var(--check); }
+  .stale { color: var(--check); font-weight: 600; }
+
+  /* Price list (pharmacy setting, kept in this browser) */
+  #open-prices, #open-pharmacy { min-height: 36px; padding: 6px 14px; background: var(--paper); border: 1px solid var(--ink); font-weight: 600; }
+  #open-prices:hover, #open-pharmacy:hover { background: var(--ink); color: #fff; }
+  #pharmacy-dialog { width: min(520px, calc(100vw - 32px)); }
+  #pharmacy-dialog > div + div { margin-top: 12px; }
+  #price-dialog, #pharmacy-dialog { width: min(820px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 20px 24px;
+                  border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  #price-dialog::backdrop, #pharmacy-dialog::backdrop { background: rgba(0, 0, 0, .35); }
+  #price-dialog > * + *, #pharmacy-dialog > * + * { margin-top: 12px; }
+  #price-dialog .head, #pharmacy-dialog .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .price-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 120px; }
+  .price-row select { height: 42px; font-size: 14px; }
+  #price-import-area { padding-top: 12px; border-top: 1px solid var(--line); }
+
+  /* Choosing the vaccine for this person: allergies and live vaccines shown with each product */
+  .pick { margin-top: 10px; }
+  .pick label { margin-bottom: 4px; }
+  .pick select { height: 40px; font-size: 14px; max-width: 520px; }
+  .pick .facts { margin: 6px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  .pick .warn { color: var(--ink); border-left: 4px solid var(--check); padding: 4px 8px; margin-top: 6px;
+                font-size: 13px; list-style: none; margin-left: -18px; }
+  .pick .stop { border-left-color: var(--no); }
+  .estimate-line .pack { display: block; height: 36px; margin-top: 4px; font-size: 13px; width: 100%; }
+  .money { width: 100%; height: 42px; padding: 8px 11px; background: var(--paper); font-size: 16px; text-align: right;
+           border: 1px solid var(--control-border); font-variant-numeric: tabular-nums; }
+  .money:focus { outline: none; border-color: var(--ink); }
+  .money[aria-invalid=true] { border-color: var(--no); }
+
+  /* Assistant: a chat panel at the bottom right. Answers only from the rule database (UI/chat.py) */
+  /* Pamii, the assistant's mascot, opens the chat (pamiiMascot below). Pixel art, inline SVG, CSS animations */
+  #chat-open { position: fixed; right: 20px; bottom: 20px; z-index: 20; width: 76px; height: 88px; padding: 0;
+               background: none; border: 0; color: inherit; }
+  #chat-open:focus-visible { outline: 2px solid #17b3a3; outline-offset: 3px; }
+  #chat-open .pamii { display: block; width: 100%; height: 100%; overflow: visible; }
+  /* The page can always scroll its last controls above Pamii */
+  body:has(#chat-open:not([hidden])) { padding-bottom: 116px; }
+  .pamii-tip { position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap;
+               padding: 4px 10px; font-size: 13px; font-weight: 600; color: #fff; background: var(--ink);
+               opacity: 0; pointer-events: none; transition: opacity .15s; }
+  #chat-open:focus-visible .pamii-tip { opacity: 1; }
+  @media (hover: hover) { #chat-open:hover .pamii-tip { opacity: 1; } }
+  .pamii .f, .pamii .think { display: none; }
+  .pamii[data-face=idle] :is(.eyes-open, .mouth-smile, .cheeks),
+  .pamii[data-face=happy] :is(.eyes-happy, .mouth-open, .cheeks),
+  .pamii[data-face=think] :is(.eyes-think, .mouth-flat, .think) { display: inline; }
+  .pamii[data-face=idle][data-blink] .eyes-open { display: none; }
+  .pamii[data-face=idle][data-blink] .eyes-blink { display: inline; }
+  .pamii .bob { animation: pamii-bob 2.8s ease-in-out infinite; }
+  .pamii .body { animation: pamii-br 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  .pamii .shadow { animation: pamii-sh 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+  .pamii .arm-r { transform-box: view-box; transform-origin: 16.6px 15px; }   /* the shoulder, in the arm's own coordinates */
+  .pamii.wave .arm-r { animation: pamii-wave 1.1s ease-in-out; }
+  .pamii.hop .bob { animation: pamii-hop .6s cubic-bezier(.3,1.6,.5,1); }
+  .pamii .head { transform-box: fill-box; transform-origin: 50% 100%; }
+  .pamii[data-face=think] .head { animation: pamii-tilt 2.2s ease-in-out infinite; }
+  .pamii .think rect { animation: pamii-dot 1.1s ease-in-out infinite; }
+  .pamii .think rect:nth-child(2) { animation-delay: .18s; }
+  .pamii .think rect:nth-child(3) { animation-delay: .36s; }
+  @keyframes pamii-bob  { 50% { transform: translateY(-1.1px); } }
+  @keyframes pamii-br   { 50% { transform: scaleY(1.025); } }
+  @keyframes pamii-sh   { 50% { transform: scale(.88); opacity: .12; } }
+  @keyframes pamii-wave { 0% { transform: rotate(0); } 25% { transform: rotate(-150deg); } 45% { transform: rotate(-118deg); }
+                          65% { transform: rotate(-155deg); } 85% { transform: rotate(-125deg); } 100% { transform: rotate(0); } }
+  @keyframes pamii-hop  { 30% { transform: translateY(-4px); } 60% { transform: translateY(.4px); } }
+  @keyframes pamii-tilt { 50% { transform: rotate(-4deg); } }
+  @keyframes pamii-dot  { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .pamii, .pamii * { animation: none !important; } }
+  /* Pamii's head next to the title and every answer (pamiiAvatar). User messages get none */
+  #chat h2 { display: flex; align-items: center; gap: 8px; }
+  #chat h2 .pamii-avatar { width: 30px; height: 22px; flex: none; }
+  .msg.bot { position: relative; margin-left: 34px; max-width: calc(92% - 34px); }
+  .msg.bot::before { content: ""; position: absolute; left: -38px; top: 3px; width: 26px; height: 18px;
+                     background: var(--pamii-avatar) no-repeat center / contain; }
+  #chat { position: fixed; right: 20px; bottom: 20px; z-index: 21; width: min(420px, calc(100vw - 40px));
+          height: min(620px, calc(100vh - 40px)); display: flex; flex-direction: column;
+          background: var(--paper); border: 1px solid var(--ink); }
+  #chat .head { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+                padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  #chat h2 { font-size: 16px; }
+  #chat-log { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+  #chat-log .intro { font-size: 13px; color: var(--muted); }
+  .msg { max-width: 92%; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg.user { align-self: flex-end; padding: 8px 12px; background: var(--hover); border: 1px solid var(--line); }
+  .msg.bot { align-self: flex-start; padding: 2px 0 2px 12px; border-left: 4px solid var(--ok); }
+  .msg.bot.plain-answer { border-left-color: var(--waiting); }
+  .msg.bot.failed { border-left-color: var(--no); }
+  .msg.waiting { color: var(--muted); border-left-color: var(--waiting); }
+  /* Answers are Markdown (renderMarkdown): paragraphs and lists instead of pre-wrapped text */
+  .msg.md { white-space: normal; }
+  .msg.md p { margin: 0 0 6px; white-space: pre-line; }
+  .msg.md ul, .msg.md ol { margin: 0 0 6px; padding-left: 20px; }
+  .msg.md li { margin: 2px 0; }
+  .msg.md code { font-size: 13px; background: var(--hover); padding: 0 3px; }
+  .msg.md > :last-child { margin-bottom: 0; }
+  .msg.bot.contra, .msg.bot.doctor { border-left-color: var(--no); }
+  .msg .flag { display: inline-block; margin: 0 6px 4px 0; padding: 1px 6px; font-size: 12px; font-weight: 700;
+               text-transform: uppercase; letter-spacing: .03em; color: #fff; background: var(--no); }
+  .chat-note { font-size: 12px; color: var(--muted); padding: 8px 10px; border: 1px dashed var(--line); }
+  .chat-note strong { color: var(--ink); }
+  .chat-note.blocked { color: var(--ink); border: 1px solid var(--no); border-left-width: 4px; }
+  .chat-note.blocked strong { color: var(--no); }
+  .chat-ended { font-size: 13px; font-weight: 600; padding: 10px 12px; color: var(--no); border: 2px solid var(--no); }
+  .msg .basis { margin-top: 6px; font-size: 12px; color: var(--faint); white-space: normal; }
+  .msg .basis ul { margin: 2px 0 0; padding-left: 16px; }
+  .msg .basis a { color: var(--faint); }
+  #chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 16px;
+               border-top: 1px solid var(--line); }
+  #chat-form .tick { grid-column: 1 / -1; font-size: 13px; min-height: 0; padding: 0; }
+  #chat-input { width: 100%; min-height: 42px; max-height: 120px; padding: 8px 11px; resize: vertical; font: inherit;
+                font-size: 15px; border: 1px solid var(--control-border); }
+  #chat-input:focus { outline: none; border-color: var(--ink); }
+  #chat-send { align-self: end; min-height: 42px; padding: 8px 16px; background: var(--paper);
+               border: 1px solid var(--ink); font-weight: 600; }
+  #chat-send:not(:disabled):hover { background: var(--ink); color: #fff; }
+  #chat .small { grid-column: 1 / -1; font-size: 12px; color: var(--faint); }
+  @media print { #chat, #chat-open { display: none !important; } }
+  /* Copilot cards (UI/copilot.py): drawn from the tool data, never from the model's text */
+  #chat.wide { width: min(760px, calc(100vw - 40px)); height: min(820px, calc(100vh - 40px)); }
+  .cp-card { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--line); background: var(--paper); font-size: 13px;
+             overflow-wrap: normal; word-break: normal; }
+  .cp-card h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  .cp-card ul { margin: 2px 0 6px; padding-left: 18px; }
+  .cp-card p { margin: 0 0 6px; }
+  .cp-badge { display: inline-block; padding: 1px 8px; font-weight: 700; color: #fff; background: var(--ok); }
+  .cp-badge.ELIGIBLE_WITH_PRECAUTIONS, .cp-badge.verify { background: var(--check); }
+  .cp-badge.CONTRAINDICATED, .cp-badge.unsuitable { background: var(--no); }
+  .cp-badge.INSUFFICIENT_INFORMATION { background: #5f5f5f; }
+  .cp-dims { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 6px 0; }
+  .cp-dims dt { font-weight: 600; } .cp-dims dd { margin: 0; }
+  .cp-ask { border-left: 4px solid var(--check); padding: 4px 8px; margin: 6px 0; }
+  .cp-conflict { border-left: 4px solid var(--no); padding: 4px 8px; margin: 6px 0; }
+  .cp-table-wrap { overflow-x: auto; margin: 6px 0; }
+  .cp-table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .cp-table th, .cp-table td { border: 1px solid var(--line); padding: 3px 6px; text-align: left; vertical-align: top; }
+  .cp-table th { background: var(--hover); white-space: nowrap; }
+  .cp-table td.num { text-align: right; white-space: nowrap; color: inherit; font-size: 12px; font-weight: 400; }
+  .cp-table td:first-child, .cp-table .cp-badge { white-space: nowrap; }
+  .cp-table .cp-badge { font-size: 11px; padding: 0 5px; }
+  .cp-card details { border-top: 1px solid var(--line); padding: 4px 0; }
+  .cp-card summary { cursor: pointer; font-weight: 600; }
+  .cp-card .cp-src { color: var(--faint); font-size: 11px; }
+  .cp-card a { color: inherit; }
+  .cp-warn { color: var(--no); font-weight: 600; }
+
+  /* Health questionnaire (Core/RiskQuestionnaire.py): a pop-up, one question at a time. Preliminary only */
+  #risk-dialog { width: min(900px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 20px 24px;
+                 border: 1px solid var(--ink); background: var(--paper); color: var(--ink); }
+  #questions .head .row-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  #risk-dialog::backdrop { background: rgba(0, 0, 0, .35); }
+  #risk-dialog > * + * { margin-top: 14px; }
+  #risk-dialog .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  #risk-progress { font-weight: 600; }
+  .risk-bar { height: 4px; background: var(--line); }
+  .risk-bar > span { display: block; height: 100%; background: var(--ink); }
+  .risk-nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .risk-nav .primary { margin-left: auto; }
+  .risk-q { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 8px 16px; align-items: start; padding: 6px 0; }
+  .risk-q .title { font-size: 18px; font-weight: 700; }
+  .risk-q .ask { font-size: 14px; color: var(--text-secondary); }
+  .risk-q ul { margin: 4px 0 0; padding-left: 18px; }
+  .risk-q .wide { grid-column: 1 / -1; }
+  .risk-q .options { display: grid; gap: 2px; padding: 4px 0 0 12px; border-left: 4px solid var(--line); }
+  .risk-q .options .tick { align-items: flex-start; }
+  .risk-q .options .tick input { margin-top: 3px; }
+  .risk-flag { font-size: 13px; font-weight: 600; color: var(--check); }
+  .risk-group { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+  #risk-other { width: 100%; min-height: 60px; padding: 8px 11px; font: inherit; font-size: 15px; resize: vertical;
+                border: 1px solid var(--control-border); }
+  #risk-other:focus { outline: none; border-color: var(--ink); }
+  #risk-result h3 { font-size: 16px; font-weight: 700; margin-top: 8px; }
+  #risk-result > * + * { margin-top: 12px; }
+  .risk-review { padding: 10px 14px; border: 1px solid var(--line); border-left: 4px solid var(--check); }
+  .risk-review ul { margin: 4px 0 0; padding-left: 18px; }
+  .risk-recs { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .risk-rec { padding: 14px 18px; border: 1px solid var(--line); border-left: 4px solid var(--check); }
+  .risk-rec h4 { font-size: 16px; font-weight: 700; margin: 0 0 6px; }
+  .risk-rec dt { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+  .risk-rec dd { margin: 2px 0 0; font-size: 14px; }
+  .risk-rec ul { margin: 0; padding-left: 18px; }
+
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    header .tools { align-items: flex-start; }
+    header .fine { text-align: left; }
+  }
+  @media (max-width: 520px) {
+    .fields, .row, .question, .price-row, .risk-q { grid-template-columns: minmax(0, 1fr); }
+    .row { gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-t>Vaccine Navigator</h1>
+    <p class="subtitle" data-t>Vaccination check for pharmacies in Switzerland</p>
+  </div>
+  <div class="tools">
+    <div class="row-tools">
+      <div id="language" role="group" data-label="Language">
+        <button type="button" lang="de" title="Deutsch">DE</button><button type="button" lang="fr" title="Français">FR</button><button type="button" lang="it" title="Italiano">IT</button><button type="button" lang="en" title="English">EN</button>
+      </div>
+      <button id="open-pharmacy" type="button" data-t>Pharmacy</button>
+      <button id="open-prices" type="button" data-t>Price list</button>
+      <button id="reset" type="button" data-t>New person</button>
+    </div>
+    <p class="fine" data-t>Nothing is stored. Insurance rules apply from 1 January 2027.</p>
+  </div>
+</header>
+<main>
+  <form id="intake" autocomplete="off">
+   <section>
+    <h2><span class="num">1</span><span data-t>Person and record</span></h2>
+    <div class="fields">
+      <div><label for="canton" data-t>Canton of the pharmacy</label><select id="canton" required></select></div>
+      <div><label for="birth" data-t>Date of birth</label><input id="birth" type="text" min="1900-01-01" required></div>
+    </div>
+    <fieldset>
+      <legend data-t>Vaccination record available?</legend>
+      <div class="choice" id="record">
+        <button type="button" id="record-yes" data-t aria-pressed="false">Yes</button><button type="button" id="record-no" data-t aria-pressed="false">No</button>
+      </div>
+    </fieldset>
+    <fieldset id="dose-area" hidden>
+      <legend data-t>Earlier doses</legend>
+      <p class="small" data-t>Enter every dose in the record. A vaccine you leave out counts as never given. Leave unreadable dates empty.</p>
+      <div id="scan">
+        <label for="scan-files" data-t>Photos of the record (optional)</label>
+        <input id="scan-files" type="file" accept="image/*" multiple>
+        <div id="scan-thumbs"></div>
+        <button type="button" class="primary" id="scan-start" data-t disabled>Read doses from the photos</button>
+        <p id="scan-status" class="small" role="status" aria-live="polite"></p>
+        <ul id="scan-skipped" class="small" hidden></ul>
+      </div>
+      <div id="doses"></div>
+      <button type="button" class="plain" id="add-dose" data-t>Add a dose</button>
+    </fieldset>
+    <fieldset><legend data-t>Vaccines to check</legend><div id="vaccines"></div></fieldset>
+    <fieldset>
+      <legend data-t>Known allergies to vaccine ingredients</legend>
+      <details id="allergy-area"><summary data-t>Choose allergies</summary><div id="allergies"></div></details>
+    </fieldset>
+    <button class="primary" id="check" data-t>Check vaccinations</button>
+    <p id="check-missing" class="small" role="alert" data-t hidden>Fill in the fields marked in red</p>
+   </section>
+  </form>
+
+  <div id="output">
+    <p id="error" role="alert" hidden></p>
+    <p id="empty" data-t>Fill in the person's details, then check. Any follow-up questions appear here.</p>
+    <section id="questions" hidden>
+      <div class="head"><h2><span class="num">2</span><span data-t>Does any of this apply?</span></h2><div class="row-tools"><button type="button" id="risk-open" data-t>Health questions</button> <button type="button" id="none" data-t>None of the rest apply</button></div></div>
+      <div id="question-list"></div>
+    </section>
+    <section id="results" hidden><h2><span class="num">3</span><span data-t>Results</span></h2><div id="together" aria-live="polite" hidden></div><div id="answers" aria-live="polite"></div></section>
+    <section id="handout" hidden>
+      <h2><span class="num">4</span><span data-t>Patient handout</span></h2>
+      <fieldset id="estimate" hidden>
+        <legend data-t>Estimated price of today's vaccinations</legend>
+        <p id="estimate-note" class="small" data-t>Estimated price – final amount at the till. Not an invoice.</p>
+        <div class="price estimate-head" aria-hidden="true"><span></span><span data-t>Vaccine price</span><span data-t>Service fee</span></div>
+        <div id="estimate-lines"></div>
+        <div class="price"><label for="price-consultation" data-t>Consultation (optional)</label>
+          <input id="price-consultation" class="money" type="text" inputmode="decimal" placeholder="0.00"></div>
+        <p class="small price-source"></p>
+      </fieldset>
+      <div class="handout-row">
+        <div class="pharmacist"><label for="pharmacy" data-t>Name of the pharmacy</label>
+          <input id="pharmacy" class="text-field" type="text" autocomplete="organization" maxlength="120" required aria-required="true"></div>
+        <div class="pharmacist"><label for="pharmacist" data-t>Your name (pharmacist)</label>
+          <input id="pharmacist" class="text-field" type="text" autocomplete="name" maxlength="80" required aria-required="true"></div>
+        <div class="break" aria-hidden="true"></div>
+        <div class="pharmacist"><label for="patient-name" data-t>Name of the patient (optional)</label>
+          <input id="patient-name" class="text-field" type="text" autocomplete="off" maxlength="80"></div>
+        <label class="print-birth"><input id="print-birth" type="checkbox"><span data-t>Print date of birth</span></label>
+        <div class="break" aria-hidden="true"></div>
+        <div><label for="handout-lang" data-t>Language</label>
+          <select id="handout-lang"><option value="de">Deutsch</option><option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option></select></div>
+        <div><label for="handout-lang2" data-t>Second language</label>
+          <select id="handout-lang2"><option value="" data-t>None</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option></select></div>
+        <button type="button" class="primary" id="pdf" data-t>Save as PDF</button>
+        <button type="button" id="info-pdf" hidden data-t>Information sheet: possible, not given</button>
+      </div>
+      <p class="small" data-t>Opens the print window. Choose Save as PDF there.</p>
+      <p id="info-pdf-note" class="small" hidden data-t>The information sheet is for the patient to take home for vaccinations that are possible here but were not given today: the disease and its possible consequences, side effects, and what declining means.</p>
+      <p id="handout-note" class="conflict" role="alert" hidden></p>
+      <iframe id="print-frame" title="Patient handout" tabindex="-1" aria-hidden="true"></iframe>
+    </section>
+    <section id="answered-area" hidden>
+      <p class="small" data-t>Answers given. Select one to change it.</p>
+      <div id="answered"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="price-dialog" aria-labelledby="price-title">
+  <div class="head"><h2 id="price-title" data-t>Vaccine price list</h2>
+    <button type="button" class="plain" id="close-prices" data-t>Close</button></div>
+  <p class="small price-source"></p>
+  <p class="small" data-t>Used for the estimated price on the handout. Your choices stay in this browser.</p>
+  <div class="price"><label for="service-fee" data-t>Pharmacy service fee per vaccination</label>
+    <input id="service-fee" class="money" type="text" inputmode="decimal" placeholder="0.00"></div>
+  <div id="price-rows"></div>
+  <div id="price-import-area">
+    <label for="price-import" data-t>Import a price file (if the monthly update failed)</label>
+    <input id="price-import" type="file" accept=".json,application/json">
+    <button type="button" class="plain" id="price-import-clear" data-t hidden>Remove the imported file</button>
+    <p id="price-import-status" class="small" role="status" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<dialog id="pharmacy-dialog" aria-labelledby="pharmacy-title">
+  <div class="head"><h2 id="pharmacy-title" data-t>Pharmacy details</h2>
+    <button type="button" class="plain" id="close-pharmacy" data-t>Close</button></div>
+  <p class="small" data-t>Printed on the handout and filled in for every new person. Kept in this browser.</p>
+  <div><label for="set-pharmacy" data-t>Name of the pharmacy</label>
+    <input id="set-pharmacy" class="text-field" type="text" autocomplete="organization" maxlength="120"></div>
+  <div><label for="set-canton" data-t>Canton of the pharmacy</label><select id="set-canton"></select></div>
+  <div><label for="set-pharmacist" data-t>Your name (pharmacist)</label>
+    <input id="set-pharmacist" class="text-field" type="text" autocomplete="name" maxlength="80"></div>
+</dialog>
+
+<dialog id="risk-dialog" aria-labelledby="risk-title">
+  <div class="head"><h2 id="risk-title" data-t>Health questions: vaccinations for risk groups</h2>
+    <button type="button" class="plain" id="risk-close" data-t>Close</button></div>
+  <p class="conflict" data-t>Preliminary. The answers show which vaccinations may be recommended because of an illness or a special situation. The pharmacist must confirm every recommendation.</p>
+  <div><p id="risk-progress" class="small"></p><div class="risk-bar" aria-hidden="true"><span id="risk-bar"></span></div></div>
+  <div id="risk-questions"></div>
+  <div id="risk-other-area" hidden>
+    <label for="risk-other" data-t>Any other illness or condition not asked about? (optional, for the pharmacist)</label>
+    <textarea id="risk-other" maxlength="500"></textarea>
+  </div>
+  <div id="risk-result" aria-live="polite"></div>
+  <div class="risk-nav">
+    <button type="button" class="plain" id="risk-back" data-t>Back</button>
+    <button type="button" class="primary" id="risk-next" data-t>Next</button>
+  </div>
+</dialog>
+
+<button type="button" id="chat-open" data-label="Ask Pamii" aria-label="Ask Pamii" hidden><span class="pamii-tip" aria-hidden="true" data-t>Ask Pamii</span></button>
+<section id="chat" aria-labelledby="chat-title" hidden>
+  <div class="head"><h2 id="chat-title"><span data-t>Pamii</span></h2>
+    <div><button type="button" class="plain" id="chat-clear" data-t>Clear</button><button type="button" class="plain" id="chat-close" data-t>Close</button></div></div>
+  <div id="chat-log" aria-live="polite">
+    <p class="intro" data-t>Ask about vaccination schedules, cantonal rules, insurance, products or the person in the form. Every answer comes from the rule database and names its sources. You decide.</p>
+  </div>
+  <form id="chat-form">
+    <textarea id="chat-input" rows="2" data-placeholder="Your question" data-label="Your question"></textarea>
+    <button type="submit" id="chat-send" data-t>Send</button>
+    <label class="tick"><input type="checkbox" id="chat-share"><span data-t>Share this person's details with the assistant</span></label>
+    <p class="small" data-t>Questions are sent to the language model service set up for this pharmacy.</p>
+  </form>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const OPTIONAL_VACCINES = ["Meningococcal", "RSV"];   // not in the six core vaccines, so not ticked
+const QUESTION_TEXT = {
+  "Not healthy": "Not healthy (this canton only allows healthy persons)",
+  "Particular vaccination risk": "Particular risk with this vaccination",
+  "Contraindication": "Contraindication to one of these vaccines",
+};
+let setup = { texts: {} }, groups, round, hasRecord, checked, result, latest = 0;
+let prices = {};   // estimate line -> {vaccine, fee} typed for this person, kept while the answer is checked again
+// Vaccines a doctor approved after a consultation: the pharmacy may then give them
+let doctorApproved = new Set();
+// Vaccine chosen for this person: component -> product name (from the answer's products)
+let chosenVaccine = {};
+let language = "de";
+
+// English text -> chosen language (translations.csv). {} is replaced by the values
+function t(text, ...values) {
+  const translated = setup.texts[text]?.[language] || text;
+  return translated.replace(/\{\}/g, () => values.shift());
+}
+// Text that stays on the page and is translated again by setLanguage
+function label(node, text) {
+  node.dataset.t = text;
+  node.textContent = t(text);
+  return node;
+}
+// Only changes the words: the result is not calculated again
+function setLanguage(chosen) {
+  language = document.documentElement.lang = chosen;
+  for (const node of document.querySelectorAll("[data-t]")) label(node, node.dataset.t || node.textContent);
+  for (const node of document.querySelectorAll("[data-label]")) node.ariaLabel = t(node.dataset.label);
+  for (const node of document.querySelectorAll("[data-placeholder]")) node.placeholder = t(node.dataset.placeholder);
+  closeCalendar();
+  for (const button of $("language").children) button.setAttribute("aria-pressed", button.lang === language);
+  document.title = t("Vaccine Navigator");
+  showPriceSource();
+  if ($("price-dialog").open) showPriceList();
+  if (result) show();
+  showRisk();
+  showRiskResult();
+}
+
+// Small DOM helpers. Text is never read as HTML
+// The DOM would show a missing child as the text "null", so those are left out
+const present = children => children.filter(child => child !== null && child !== undefined);
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...present(children));
+  return node;
+}
+const fill = (node, ...children) => node.replaceChildren(...present(children));
+const day = iso => iso.split("-").reverse().join(".");
+const today = () => new Date().toLocaleDateString("sv");   // YYYY-MM-DD, local time
+const questionText = group => t(QUESTION_TEXT[group] || group);
+
+// --- Date fields: typed as DD.MM.YYYY (Swiss), with an own calendar so every browser looks the same ---
+const pad = n => String(n).padStart(2, "0");
+const isoOf = date => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const dateOf = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
+
+// "1.2.1990", "01.02.90", "01021990" -> "1990-02-01". Anything else -> ""
+function parseDay(text) {
+  let parts = text.trim().split(/[.\/\-\s]+/).filter(Boolean);
+  if (parts.length === 1 && /^(\d{6}|\d{8})$/.test(parts[0]))
+    parts = [parts[0].slice(0, 2), parts[0].slice(2, 4), parts[0].slice(4)];
+  if (parts.length !== 3 || !parts.every(p => /^\d+$/.test(p)) || ![2, 4].includes(parts[2].length)) return "";
+  let [d, m, y] = parts.map(Number);
+  if (parts[2].length === 2) y += y + 2000 > new Date().getFullYear() ? 1900 : 2000;
+  if (y < 1000) return "";
+  const date = new Date(y, m - 1, d);
+  return date.getDate() === d && date.getMonth() === m - 1 ? isoOf(date) : "";
+}
+const clampDay = (iso, input) => input.min && iso < input.min ? input.min : input.max && iso > input.max ? input.max : iso;
+// The date as YYYY-MM-DD, or "" when empty, unreadable or outside min/max
+function dateValue(input) {
+  const iso = parseDay(input.value);
+  return iso && clampDay(iso, input) === iso ? iso : "";
+}
+
+// Wraps a text input: dots are typed for you, the button opens the calendar
+function dateField(input) {
+  input.classList.add("date-text");
+  Object.assign(input, { inputMode: "numeric", autocomplete: "off", maxLength: 10, placeholder: t("DD.MM.YYYY") });
+  input.dataset.placeholder = "DD.MM.YYYY";
+  const button = el("button", { type: "button", className: "cal-btn",
+    onclick: () => cal.input === input ? closeCalendar(true) : openCalendar(input, button) });
+  button.dataset.label = "Choose date";
+  button.ariaLabel = t("Choose date");
+  button.setAttribute("aria-haspopup", "dialog");
+  button.setAttribute("aria-expanded", "false");
+  input.addEventListener("input", event => {
+    const atEnd = input.selectionStart === input.value.length;
+    if (event.inputType === "insertText" && atEnd && /^(\d{2}|\d{1,2}\.\d{2})$/.test(input.value)) input.value += ".";
+    input.removeAttribute("aria-invalid");
+  });
+  input.addEventListener("change", () => {   // runs before the form's change event
+    const iso = dateValue(input);
+    if (iso) input.value = day(iso);
+    if (input.value && !iso) input.setAttribute("aria-invalid", "true");
+  });
+  const wrap = el("div", { className: "datefield" });
+  if (input.parentNode) input.replaceWith(wrap);
+  wrap.append(input, button);
+  return wrap;
+}
+
+// One calendar, moved next to the field it belongs to (so Tab reaches it right after the button)
+const cal = { input: null, button: null, focus: "" };
+const calendar = el("div", { id: "calendar", role: "dialog", hidden: true });
+// Its month/year selects must not count as changes to the form
+for (const type of ["input", "change"]) calendar.addEventListener(type, event => event.stopPropagation());
+calendar.addEventListener("keydown", event => {
+  if (event.key === "Escape") { event.preventDefault(); closeCalendar(true); }
+});
+calendar.addEventListener("focusout", event => {
+  const to = event.relatedTarget;
+  if (to && !calendar.contains(to) && to !== cal.button) closeCalendar();
+});
+document.addEventListener("pointerdown", event => {
+  if (cal.input && !cal.input.parentNode.contains(event.target)) closeCalendar();
+});
+
+function openCalendar(input, button) {
+  closeCalendar();
+  Object.assign(cal, { input, button, focus: dateValue(input) || clampDay(today(), input) });
+  button.setAttribute("aria-expanded", "true");
+  calendar.ariaLabel = t("Choose date");
+  calendar.classList.remove("right");
+  input.parentNode.append(calendar);
+  calendar.hidden = false;
+  drawCalendar(true);
+  if (calendar.getBoundingClientRect().right > document.documentElement.clientWidth - 8) calendar.classList.add("right");
+}
+
+function closeCalendar(returnFocus) {
+  if (!cal.input) return;
+  cal.button.setAttribute("aria-expanded", "false");
+  if (returnFocus) cal.button.focus();
+  calendar.hidden = true;
+  cal.input = cal.button = null;
+}
+
+function pickDay(iso) {
+  const input = cal.input;
+  input.value = day(iso);
+  input.removeAttribute("aria-invalid");
+  closeCalendar();
+  input.focus();
+  for (const type of ["input", "change"]) input.dispatchEvent(new Event(type, { bubbles: true }));
+}
+
+// Same day of the month in another month, kept inside min/max
+function goTo(year, month, focusDays) {
+  const last = new Date(year, month + 1, 0).getDate();
+  cal.focus = clampDay(isoOf(new Date(year, month, Math.min(dateOf(cal.focus).getDate(), last))), cal.input);
+  drawCalendar(focusDays);
+}
+
+function drawCalendar(focusDays) {
+  const input = cal.input, locale = `${language}-CH`;
+  const min = input.min || "1900-01-01", max = input.max || "2100-12-31";
+  const shown = dateOf(cal.focus), year = shown.getFullYear(), month = shown.getMonth();
+  const kept = document.activeElement?.dataset.cal;   // the control in use keeps the focus
+
+  const control = (node, key, text) => {
+    node.dataset.cal = key;
+    if (text) node.ariaLabel = t(text);
+    return node;
+  };
+  const monthName = new Intl.DateTimeFormat(locale, { month: "long" });
+  const months = control(el("select", { onchange: () => goTo(year, Number(months.value), false) },
+    ...Array.from({ length: 12 }, (_, m) => el("option", { value: m }, monthName.format(new Date(2024, m, 1))))), "month", "Month");
+  months.value = month;
+  const years = control(el("select", { onchange: () => goTo(Number(years.value), month, false) }), "year", "Year");
+  for (let y = Number(max.slice(0, 4)); y >= Number(min.slice(0, 4)); y--) years.append(el("option", { value: y }, String(y)));
+  years.value = year;
+  const prev = control(el("button", { type: "button", className: "cal-nav", onclick: () => goTo(year, month - 1, false),
+    disabled: isoOf(new Date(year, month, 0)) < min }, "‹"), "prev", "Previous month");
+  const next = control(el("button", { type: "button", className: "cal-nav", onclick: () => goTo(year, month + 1, false),
+    disabled: isoOf(new Date(year, month + 1, 1)) > max }, "›"), "next", "Next month");
+
+  // Weeks start on Monday
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: "short" });
+  const fullDate = new Intl.DateTimeFormat(locale, { dateStyle: "full" });
+  const chosen = dateValue(input), now = today();
+  const cells = Array.from({ length: 7 }, (_, i) =>
+    el("span", { className: "cal-wd", ariaHidden: "true" }, weekday.format(new Date(2024, 0, 1 + i)).replace(".", "")));
+  for (let i = (new Date(year, month, 1).getDay() + 6) % 7; i > 0; i--) cells.push(el("span"));
+  for (let d = 1; d <= new Date(year, month + 1, 0).getDate(); d++) {
+    const iso = isoOf(new Date(year, month, d));
+    const button = el("button", { type: "button", className: "cal-day", tabIndex: iso === cal.focus ? 0 : -1,
+      disabled: iso < min || iso > max, onclick: () => pickDay(iso), ariaLabel: fullDate.format(new Date(year, month, d)) }, String(d));
+    button.dataset.day = iso;
+    button.setAttribute("aria-pressed", iso === chosen);
+    if (iso === now) button.setAttribute("aria-current", "date");
+    cells.push(button);
+  }
+  const grid = el("div", { className: "cal-grid" }, ...cells);
+  grid.onkeydown = event => {
+    const d = dateOf(cal.focus), y = d.getFullYear(), m = d.getMonth(), dd = d.getDate();
+    const weekPos = (d.getDay() + 6) % 7;
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7, Home: -weekPos, End: 6 - weekPos }[event.key];
+    if (step !== undefined) { cal.focus = clampDay(isoOf(new Date(y, m, dd + step)), input); drawCalendar(true); }
+    else if (event.key === "PageUp") goTo(event.shiftKey ? y - 1 : y, event.shiftKey ? m : m - 1, true);
+    else if (event.key === "PageDown") goTo(event.shiftKey ? y + 1 : y, event.shiftKey ? m : m + 1, true);
+    else return;
+    event.preventDefault();
+  };
+  const canToday = clampDay(now, input) === now;
+  fill(calendar,
+    el("div", { className: "cal-head" }, prev, months, years, next),
+    grid,
+    canToday ? el("div", { className: "cal-foot" },
+      control(el("button", { type: "button", className: "plain", onclick: () => pickDay(now) }, t("Today")), "today")) : null);
+
+  const again = !focusDays && kept && calendar.querySelector(`[data-cal=${kept}]:not(:disabled)`);
+  (again || grid.querySelector(`[data-day="${cal.focus}"]`))?.focus();
+}
+
+function reset() {
+  groups = {}; round = []; hasRecord = null; checked = false; result = null; latest++;
+  showMissing = false;
+  closeCalendar();
+  $("intake").reset();
+  $("canton").value = localStorage.getItem("pharmacyCanton") || "";
+  $("allergy-area").open = false;
+  $("birth").removeAttribute("aria-invalid");
+  $("doses").replaceChildren();
+  resetScan();
+  $("birth").max = today();
+  for (const id of ["questions", "results", "answered-area", "error", "handout", "handout-note"]) $(id).hidden = true;
+  $("empty").hidden = false;
+  $("handout-lang").value = language;
+  $("handout-lang2").value = "";
+  $("patient-name").value = "";
+  $("print-birth").checked = false;
+  prices = {};
+  doctorApproved = new Set();
+  chosenVaccine = {};
+  $("price-consultation").value = "";
+  showRecord();
+  resetChat();   // the conversation may be about this person
+  resetRisk();
+}
+
+function showRecord() {
+  $("record-yes").setAttribute("aria-pressed", hasRecord === true);
+  $("record-no").setAttribute("aria-pressed", hasRecord === false);
+  $("dose-area").hidden = hasRecord !== true;
+  ready();
+}
+
+// Fields still needed before a check. Every earlier dose needs its vaccine: a dose read from a photo
+// without a readable name has none
+function missingFields() {
+  const missing = [];
+  if (!$("canton").value) missing.push($("canton"));
+  if (!dateValue($("birth"))) missing.push($("birth"));
+  if (hasRecord === null) missing.push($("record"));
+  if (!$("vaccines").querySelector(":checked")) missing.push($("vaccines"));
+  if (hasRecord) missing.push(...[...$("doses").querySelectorAll(".type")].filter(type => !type.value));
+  return missing;
+}
+const complete = () => !missingFields().length;
+
+// The check button always works; pressed too early, it marks what is missing. The marks then
+// follow the form, so each one goes away as soon as its field is filled in
+let showMissing = false;
+function markMissing() {
+  const missing = showMissing ? missingFields() : [];
+  for (const node of $("intake").querySelectorAll(".missing")) node.classList.remove("missing");
+  for (const node of missing) node.classList.add("missing");
+  $("check-missing").hidden = !missing.length;
+  if (!missing.length) showMissing = false;
+  return missing;
+}
+function ready() { markMissing(); }
+
+// Prefilled by 'Vaccinated today', empty when added by hand
+function addDose(typeName, date) {
+  const type = el("select", { className: "type" }, label(el("option", { value: "" }), "Choose the vaccine"),
+    ...setup.dose_types.map(name => label(el("option", { value: name }), name)));
+  if (typeName) type.value = typeName;
+  const when = el("input", { type: "text", className: "date", min: "1900-01-01", max: today(), value: date ? day(date) : "" });
+  const product = el("select", { className: "product wide" });
+  for (const [node, text] of [[type, "Vaccine"], [when, "Date of the dose"], [product, "Type of vaccine"]]) {
+    node.dataset.label = text;
+    node.ariaLabel = t(text);
+  }
+  const remove = label(el("button", { type: "button", className: "plain", onclick: () => { row.remove(); changed(); } }), "Remove");
+  const showProducts = () => {
+    const names = setup.products[type.value] || [];
+    product.hidden = !names.length;
+    product.replaceChildren(label(el("option", { value: "" }), "Type of vaccine unknown"),
+      ...names.map(name => label(el("option", { value: name }), name)));
+  };
+  type.onchange = showProducts;   // runs before the form's change event
+  const row = el("div", { className: "dose" }, el("div", { className: "wide" }, type), product, dateField(when), remove);
+  showProducts();
+  $("doses").append(row);
+  if (!typeName) type.focus();
+  return row;
+}
+
+// --- 'Vaccinated today': adds a dose dated today, then the rules give the next date ---
+const rowParts = row => setup.dose_components[row.querySelector(".type").value] || [];
+const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
+const typeFor = parts => setup.dose_types.find(name => sameSet(setup.dose_components[name], parts));
+const todayRows = () => [...$("doses").children].filter(row => dateValue(row.querySelector(".date")) === today());
+
+function setType(row, name) {
+  const type = row.querySelector(".type");
+  type.value = name;
+  type.onchange();   // new product list, without starting a check
+}
+
+function vaccinatedToday(component) {
+  if (!hasRecord) return;
+  // A dT given today plus pertussis = one dTpa, not a second dose
+  for (const row of todayRows()) {
+    const wider = typeFor([...new Set([...rowParts(row), component])]);
+    if (wider) { setType(row, wider); return changed(); }
+  }
+  const name = typeFor([component]) || setup.dose_types.find(n => setup.dose_components[n].includes(component));
+  const row = addDose(name, today());
+  const product = row.querySelector(".product");
+  // The chosen vaccine says which type it is (e.g. PCV20), so the next date is right
+  const type = setup.schedule_product?.[chosenVaccine[component]];
+  if (type && [...product.options].some(o => o.value === type)) product.value = type;
+  else if (!product.hidden) {   // the next date depends on the product: the pharmacist picks it
+    product.focus();
+    product.scrollIntoView({ block: "center" });
+  }
+  changed();
+}
+
+function undoToday(component) {
+  for (const row of todayRows().filter(row => rowParts(row).includes(component))) {
+    const rest = rowParts(row).filter(part => part !== component);
+    const name = rest.length && typeFor(rest);
+    if (name) setType(row, name); else row.remove();
+  }
+  changed();
+}
+
+// --- Photos of the record: read one by one with OCR on this computer (see scanner/booklet_scanner.py) ---
+let scanRun = 0;   // a new person or new photos make a running read out of date
+
+function resetScan(keepFiles) {
+  scanRun++;
+  if (!keepFiles) $("scan-files").value = "";
+  $("scan-files").disabled = false;
+  for (const img of $("scan-thumbs").children) URL.revokeObjectURL(img.src);
+  $("scan-thumbs").replaceChildren();
+  $("scan-start").disabled = true;
+  label($("scan-status"), "");
+  $("scan-skipped").replaceChildren();
+  $("scan-skipped").hidden = true;
+}
+
+// Phone photos are large: at most 2400 px on the long side keeps sticker text readable for the OCR
+async function shrink(file) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+  const canvas = el("canvas", { width: Math.round(bitmap.width * scale), height: Math.round(bitmap.height * scale) });
+  canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", 0.9);
+}
+
+function pickPhotos(event) {
+  event.stopPropagation();   // choosing photos is not a change of the details
+  const files = [...$("scan-files").files];
+  resetScan(true);
+  $("scan-thumbs").append(...files.map(file => el("img", { src: URL.createObjectURL(file), alt: file.name })));
+  $("scan-start").disabled = !files.length;
+}
+
+const sameDose = (row, dose) => row.querySelector(".type").value === dose.type
+  && dateValue(row.querySelector(".date")) === (dose.date || "")
+  && row.querySelector(".product").value === (dose.product || "");
+
+async function readPhotos() {
+  const run = ++scanRun;
+  const files = [...$("scan-files").files];
+  $("scan-start").disabled = $("scan-files").disabled = true;
+  // One photo at a time: the scanner has one shared OCR engine, so photos sent together only
+  // slow each other down. Results are kept per photo, so the doses come out in the order of the photos
+  const results = files.map(() => ({ found: [], skipped: [], warnings: [], failed: null }));
+  let next = 0, done = 0;
+  label($("scan-status"), t("Reading photo {} of {} …", 1, files.length));
+  async function worker() {
+    while (next < files.length) {
+      const i = next++, file = files[i];
+      try {
+        const response = await fetch("/api/scan", { method: "POST", body: JSON.stringify({ image: await shrink(file) }) });
+        const answer = await response.json();
+        if (answer.error) throw new Error(answer.error);
+        results[i].found = answer.doses;
+        results[i].skipped = answer.skipped;
+        results[i].warnings = answer.warnings.map(text => `${file.name}: ${t(text)}`);
+      } catch (error) {
+        // TypeError: fetch got no answer at all
+        results[i].failed = `${file.name}: ${error instanceof TypeError ? t("No connection to the server.") : t(error.message)}`;
+      }
+      if (run !== scanRun) return;   // new person or new photos
+      done++;
+      if (done < files.length) label($("scan-status"), t("Reading photo {} of {} …", done + 1, files.length));
+    }
+  }
+  await worker();
+  if (run !== scanRun) return;
+  const found = results.flatMap(r => r.found), skipped = results.flatMap(r => r.skipped);
+  const failed = results.filter(r => r.failed).map(r => r.failed);
+  const warnings = results.flatMap(r => r.warnings);
+  $("scan-start").disabled = $("scan-files").disabled = false;
+  // The same dose on two photos is added once
+  let added = 0;
+  for (const dose of found) {
+    if ([...$("doses").children].some(row => sameDose(row, dose))) continue;
+    const row = addDose(dose.type, dose.date);
+    const product = row.querySelector(".product");
+    if (dose.product && [...product.options].some(o => o.value === dose.product)) product.value = dose.product;
+    row.append(el("p", { className: "small wide read" }, t("Read from the photo: {}. Please check.", dose.brand || "?")
+      + (dose.note ? ` (${t(dose.note)})` : "")));
+    added++;
+  }
+  label($("scan-status"), t("{} doses added from {} photos. Check them against the record.", added, files.length));
+  $("scan-skipped").replaceChildren(
+    ...failed.map(text => el("li", {}, text)),
+    ...warnings.map(text => el("li", {}, text)),
+    ...skipped.map(s => el("li", {}, `${s.brand || "?"}${s.date ? ", " + day(s.date) : ""}: ${t(s.reason)}`)));
+  $("scan-skipped").hidden = !failed.length && !skipped.length && !warnings.length;
+  if (added) changed();
+}
+
+// null = none ticked: then the products are listed without a verdict
+const readAllergies = () => {
+  const codes = [...$("allergies").querySelectorAll(":checked")].map(box => box.value);
+  return codes.length ? codes : null;
+};
+
+const readDoses = () => [...$("doses").children].map(row => {
+  return { type: row.querySelector(".type").value, product: row.querySelector(".product").value,
+           date: dateValue(row.querySelector(".date")) };
+});
+
+// After the first check, every change updates the answer
+function changed() {
+  ready();
+  if (!checked) return;
+  if (complete()) return run();
+  result = null;
+  latest++;   // an old answer must not stay next to new details
+  for (const id of ["questions", "results", "answered-area", "handout"]) $(id).hidden = true;
+  $("empty").hidden = false;
+}
+
+// The person in the form, as /api/check needs it
+const checkData = () => ({
+  canton: $("canton").value, birth_date: dateValue($("birth")), has_record: hasRecord, groups,
+  allergies: readAllergies(),
+  doses: readDoses(), vaccines: [...$("vaccines").querySelectorAll(":checked")].map(box => box.value),
+});
+
+async function run() {
+  const request = ++latest;
+  let answer, error;
+  try {
+    const response = await fetch("/api/check", { method: "POST", body: JSON.stringify(checkData()) });
+    answer = await response.json();
+    error = answer.error;
+  } catch { error = "No connection to the server. Start UI/server.py and try again."; }
+  if (request !== latest) return;   // a newer check is running
+  $("error").hidden = !error;
+  label($("error"), error || "");
+  $("results").hidden = $("handout").hidden = Boolean(error);
+  $("handout-note").hidden = true;   // belongs to the previous answer
+  $("empty").hidden = true;
+  result = error ? null : answer;
+  if (error) { $("questions").hidden = $("answered-area").hidden = true; return; }
+  checked = true;
+  show();
+}
+
+function show() {
+  const focused = document.activeElement.id;
+  showQuestions(result.questions.filter(q => !setup.entry_questions.includes(q)));
+  showTogether(result.together);
+  showAnswers(result.answers);
+  showEstimate();
+  // Information sheet only when a vaccination is possible here and was not given today
+  $("info-pdf").hidden = $("info-pdf-note").hidden = !result.answers.some(a => canGive(a) && !a.given_today);
+  if (focused && $(focused)) $(focused).focus();
+}
+
+// --- Price list: BAG Spezialitätenliste prices from vaccine-prices.json (bag_prices job) ---
+// Price group (vaccine-prices.json) -> label. Product names are shown here, never on the handout
+const PRICE_GROUPS = {
+  influenza: "Influenza", covid19: "COVID-19", tbe: "TBE (FSME)", shingles: "Herpes zoster (shingles)",
+  dtpa: "Diphtheria-tetanus-pertussis booster (± polio)", dt: "Diphtheria-tetanus (dT)",
+  pneumococcal: "Pneumococcal", menacwy: "Meningococci A, C, W, Y", menb: "Meningococci B", rsv: "RSV",
+};
+const STALE_DAYS = 45;   // BAG publishes monthly: older means the monthly job is not running
+let serverPrices = null, priceFile = null, priceProblem = "";
+
+// The pharmacy's settings, kept in this browser (no patient data)
+const stored = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const store = (key, value) => localStorage.setItem(key, JSON.stringify(value));
+const productId = p => p.gtin || `${p.name}|${p.pack}`;
+const chf = n => Number(n).toFixed(2);
+const isMoney = text => /^\d{1,5}(\.\d{1,2})?$/.test(text.trim().replace(/'/g, ""));
+const sameAmount = (typed, price) => isMoney(typed) && Number(typed.trim().replace(/'/g, "")) === Number(price);
+
+// Same rules as bag_prices/schema.json. Throws with the reason
+function checkPriceFile(doc) {
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) throw new Error("not a JSON object");
+  if (doc.schemaVersion !== 1) throw new Error("unknown schemaVersion");
+  if (typeof doc.source !== "string" || !doc.source.trim()) throw new Error("no source");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(doc.releaseDate || "")) throw new Error("no releaseDate");
+  if (!doc.vaccines || typeof doc.vaccines !== "object") throw new Error("no vaccines");
+  let count = 0;
+  for (const [group, packs] of Object.entries(doc.vaccines)) {
+    if (!Array.isArray(packs)) throw new Error(`${group} is not a list`);
+    for (const p of packs) {
+      if (typeof p.name !== "string" || typeof p.pack !== "string" || !Number.isInteger(p.doses)
+          || typeof p.publicPriceCHF !== "number" || !(p.publicPriceCHF >= 0)) throw new Error(`bad product in ${group}`);
+      count++;
+    }
+  }
+  if (!count) throw new Error("the list is empty");
+  return doc;
+}
+
+// The newer of the server's file and an imported one; the server's when both are the same release
+function choosePriceFile() {
+  const imported = stored("importedPrices", null);
+  priceFile = imported && (!serverPrices || imported.releaseDate > serverPrices.releaseDate) ? imported : serverPrices;
+  $("price-import-clear").hidden = !imported;
+  showPriceSource();
+  showPriceList();
+  if (result) showEstimate();
+}
+
+async function loadPrices() {
+  try {
+    const response = await fetch("/vaccine-prices.json", { cache: "no-store" });
+    serverPrices = response.ok ? checkPriceFile(await response.json()) : null;   // 404: no file yet
+  } catch (error) {
+    serverPrices = null;
+    priceProblem = String(error.message || error);
+  }
+  choosePriceFile();
+}
+
+function showPriceSource() {
+  for (const node of document.querySelectorAll(".price-source")) {
+    delete node.dataset.t;   // translated here, also when the language changes
+    if (!priceFile) {
+      node.textContent = t("No BAG price file loaded. Own prices are used.")
+        + (priceProblem ? " " + t("The price file on the server could not be read: {}", priceProblem) : "");
+      continue;
+    }
+    const age = (Date.now() - dateOf(priceFile.releaseDate)) / 864e5;
+    node.replaceChildren(t("Prices: {}, release {}", priceFile.source, day(priceFile.releaseDate))
+      + (priceFile === serverPrices ? "" : " " + t("(imported file)")),
+      ...age > STALE_DAYS ? [el("span", { className: "stale" }, " " + t("This price list is older than {} days. Check the monthly price job.", STALE_DAYS))] : []);
+  }
+}
+
+// Single-dose packs: what one vaccination uses (multi-packs stay in the file, not in the choice)
+const singleDosePacks = group => (priceFile?.vaccines?.[group] || []).filter(p => p.doses === 1);
+
+// The pharmacy's price for one dose of a group: the SL product it chose, or its own price.
+// Brand neutral: no product is ever picked for the pharmacy. Nothing chosen = no price
+// (product: null) until the pharmacy chooses in the price list or types a price
+function listPrice(group) {
+  const list = singleDosePacks(group), choice = stored("priceChoice", {})[group];
+  if (!list.length || choice === "own")
+    return { own: true, price: stored("ownPrice", {})[group] || "", product: null, none: !list.length };
+  const product = list.find(p => productId(p) === choice) || null;
+  return { own: false, price: product ? chf(product.publicPriceCHF) : "", product,
+           gone: Boolean(choice) && !product };
+}
+
+function showPriceList() {
+  $("service-fee").value = stored("serviceFee", "");
+  $("price-rows").replaceChildren(...Object.entries(PRICE_GROUPS).map(([group, name]) => {
+    const list = singleDosePacks(group), now = listPrice(group);
+    // Alphabetical, as in the SL, all alike: no product is marked or preselected
+    const select = el("select", { id: `choice-${group}` },
+      label(el("option", { value: "" }), "Choose a product"),
+      ...list.map(p => el("option", { value: productId(p) },
+        `CHF ${chf(p.publicPriceCHF)} – ${p.name} – ${p.pack}${p.partialPack ? " (" + t("partial pack") + ")" : ""}`)),
+      label(el("option", { value: "own" }), "Own price"));
+    select.value = now.own ? "own" : now.product ? productId(now.product) : "";
+    const own = el("input", { className: "money", type: "text", inputMode: "decimal", placeholder: "0.00",
+                              value: now.own ? now.price : "", hidden: !now.own });
+    own.ariaLabel = t("{}: own price", t(name));
+    select.ariaLabel = t("{}: product", t(name));
+    select.onchange = () => {
+      store("priceChoice", { ...stored("priceChoice", {}), [group]: select.value });
+      showPriceList();
+      if (result) showEstimate();
+      $(`choice-${group}`).focus();
+    };
+    own.oninput = () => {
+      store("ownPrice", { ...stored("ownPrice", {}), [group]: own.value.trim() });
+      own.toggleAttribute("aria-invalid", Boolean(own.value.trim()) && !isMoney(own.value));
+      if (result) showEstimate();
+    };
+    const note = now.none ? t("No product on the Specialties List.")
+      : now.gone ? t("Your chosen product is no longer on the list. Choose again.") : "";
+    return el("div", { className: "price price-row" },
+      el("div", { className: "what" }, t(name), now.own ? label(el("span", { className: "own" }), "own price") : null,
+         note ? el("span", { className: "small" }, note) : null),
+      list.length ? select : el("span"), own);
+  }));
+}
+
+function importPrices() {
+  const file = $("price-import").files[0];
+  if (!file) return;
+  const status = $("price-import-status");
+  file.text().then(text => {
+    const doc = checkPriceFile(JSON.parse(text));
+    store("importedPrices", doc);
+    status.textContent = t("Imported: {}, release {}.", doc.source, day(doc.releaseDate))
+      + (serverPrices && doc.releaseDate <= serverPrices.releaseDate ? " " + t("The server's list is the same or newer, so it stays in use.") : "");
+    choosePriceFile();
+  }).catch(error => { status.textContent = t("This is not a valid price file: {}", error.message); })
+    .finally(() => { $("price-import").value = ""; });
+}
+
+// --- Estimated price: vaccine price + service fee per vaccination given today. Not an invoice ---
+// answers and patient.results are in the same order (VaccineTree.for_patient_explainer)
+const givenToday = () => result.answers.map((a, i) => [a, result.patient.results[i].vaccine])
+  .filter(([a]) => a.given_today);
+
+// One line per shot: diphtheria-tetanus + pertussis given today are one dTpa shot
+function estimateLines() {
+  const given = givenToday(), keys = given.map(([, key]) => key);
+  const component = Object.fromEntries(given.map(([a, key]) => [key, a.component]));
+  return keys.flatMap(key => {
+    if (key === "dt" && keys.includes("pertussis")) return [];
+    if (key === "pertussis") return [{ group: "dtpa", vaccines: keys.includes("dt") ? ["dt", "pertussis"] : ["pertussis"] }];
+    return [{ group: key, vaccines: [key] }];
+  }).map(line => ({ ...line, id: line.vaccines.join("+"),
+                    // The vaccine chosen for this person in the results, if any
+                    chosen: line.vaccines.map(key => chosenVaccine[component[key]]).find(Boolean) || null }));
+}
+
+// SL packs of the vaccine chosen for this person: same brand word ("FSME-Immun CC" ~ "FSME Immun
+// CC Inj Susp", "VaxigripTetra" ~ "Vaxigrip Inj Susp"). The pharmacist sees and confirms the pack
+const brandWord = name => name.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, " ").trim().split(" ")[0] || "";
+function slPacksFor(group, name) {
+  const word = brandWord(name);
+  return word.length < 4 ? [] : singleDosePacks(group).filter(p => {
+    const other = brandWord(p.name);
+    return other.length >= 4 && (other.startsWith(word) || word.startsWith(other));
+  });
+}
+
+// The price of one line: from the vaccine chosen for this person, else from the price list.
+// basis: what the price is based on; a price typed for another basis no longer counts
+function linePrice(line) {
+  if (!line.chosen) return { ...listPrice(line.group), basis: "list" };
+  const packs = slPacksFor(line.group, line.chosen), basis = `vaccine:${line.chosen}`;
+  if (!packs.length) return { own: true, price: "", product: null, basis, notListed: true };
+  const listed = stored("priceChoice", {})[line.group], picked = prices[line.id]?.pack;
+  const product = packs.length === 1 ? packs[0]
+    : packs.find(p => productId(p) === picked) || packs.find(p => productId(p) === listed) || null;
+  return { own: false, price: product ? chf(product.publicPriceCHF) : "", product, packs,
+           basis: `${basis}:${product ? productId(product) : ""}` };
+}
+
+function showEstimate() {
+  const lines = estimateLines();
+  $("estimate").hidden = !lines.length;
+  const fee = stored("serviceFee", "");
+  $("estimate-lines").replaceChildren(...lines.map(line => {
+    const list = linePrice(line);
+    if (prices[line.id] && prices[line.id].basis !== list.basis) delete prices[line.id].vaccine;
+    const typed = prices[line.id] || {};
+    const name = t(PRICE_GROUPS[line.group]);
+    const vaccine = el("input", { id: `price-${line.id}`, className: "money", type: "text", inputMode: "decimal",
+                                  placeholder: "0.00", value: typed.vaccine ?? list.price });
+    const service = el("input", { id: `fee-${line.id}`, className: "money", type: "text", inputMode: "decimal",
+                                  placeholder: "0.00", value: typed.fee ?? fee });
+    vaccine.ariaLabel = t("{}: vaccine price", name);
+    service.ariaLabel = t("{}: service fee", name);
+    // Several SL packs for the chosen vaccine (e.g. adult and child): the pharmacist picks one
+    const packs = list.packs?.length > 1 ? el("select", { id: `pack-${line.id}`, className: "pack" },
+      label(el("option", { value: "" }), "Choose the pack"),
+      ...list.packs.map(p => el("option", { value: productId(p) }, `CHF ${chf(p.publicPriceCHF)} – ${p.name} – ${p.pack}`))) : null;
+    if (packs) {
+      packs.value = list.product ? productId(list.product) : "";
+      packs.ariaLabel = t("{}: pack", name);
+      packs.onchange = () => { prices[line.id] = { ...prices[line.id], pack: packs.value }; showEstimate(); $(`pack-${line.id}`)?.focus(); };
+    }
+    const info = el("span", { className: "small" });
+    const describe = () => {
+      const current = prices[line.id]?.vaccine ?? list.price;
+      const own = list.own || !list.product || !sameAmount(current, list.price);
+      info.replaceChildren(own && current.trim() ? label(el("span", { className: "own" }), "own price") : "",
+        " ", line.chosen ? `${line.chosen}: ` : "",
+        list.notListed ? t("not on the Specialties List, enter the price.")
+          : list.product && !own ? `${list.product.name} – ${list.product.pack}`
+          : list.product ? t("Changed for this person (list price CHF {})", list.price)
+          : line.chosen ? (current.trim() ? "" : t("choose the pack."))
+          : !list.own && !current.trim() ? t("No product chosen in the price list.") : "");
+    };
+    vaccine.oninput = () => {
+      prices[line.id] = { ...prices[line.id], vaccine: vaccine.value, basis: list.basis };
+      vaccine.removeAttribute("aria-invalid");
+      describe();
+    };
+    service.oninput = () => { prices[line.id] = { ...prices[line.id], fee: service.value }; service.removeAttribute("aria-invalid"); };
+    describe();
+    return el("div", { className: "price estimate-line" }, el("div", { className: "what" }, name, info, packs), vaccine, service);
+  }));
+}
+
+// null = nothing given today. Throws when a price is missing
+function readEstimate() {
+  const lines = estimateLines();
+  if (!lines.length) return null;
+  const inputs = lines.flatMap(line => [$(`price-${line.id}`), $(`fee-${line.id}`)]);
+  const empty = inputs.filter(input => !input.value.trim());
+  for (const input of empty) input.setAttribute("aria-invalid", "true");
+  if (empty.length) { empty[0].focus(); throw new Error("Enter the vaccine price and the service fee of every vaccination given today."); }
+  const estimate = { lines: lines.map(line => {
+    const list = linePrice(line), price = $(`price-${line.id}`).value.trim();
+    return { vaccines: line.vaccines, vaccine_price: price, service_fee: $(`fee-${line.id}`).value.trim(),
+             own_price: list.own || !list.product || !sameAmount(price, list.price) };
+  }), consultation: $("price-consultation").value.trim() || null, source: null };
+  if (estimate.lines.some(line => !line.own_price))
+    estimate.source = { name: priceFile.source, release: priceFile.releaseDate };
+  return estimate;
+}
+
+// Is 'Pregnant, 2nd trimester' part of 'Pregnant'?
+function isPart(narrow, group) {
+  for (let wide = setup.part_of[narrow]; wide; wide = setup.part_of[wide]) if (wide === group) return true;
+  return false;
+}
+
+function answer(group, value) {
+  groups[group] = value;
+  if (!value) for (const narrow in setup.part_of) if (isPart(narrow, group)) delete groups[narrow];
+}
+
+// Questions keep their place until all are answered, so nothing moves under the cursor
+function showQuestions(open) {
+  for (const q of open) if (!round.includes(q)) round.push(q);
+  if (!open.length) round = [];
+  $("questions").hidden = !round.length;
+  $("none").onclick = () => { open.forEach(q => answer(q, false)); run(); };
+
+  $("question-list").replaceChildren(...round.map(group => {
+    // A 'no' to a wider group also answers the narrower ones, so it stays active
+    const moot = !(group in groups) && !open.some(q => q === group || isPart(q, group));
+    const option = (text, value) => {   // text is English, so the id stays the same
+      const button = el("button", { type: "button", id: `q-${group}-${text}`, disabled: moot,
+        onclick: () => { answer(group, value); run(); if (value && RISK_TRIGGERS.includes(group)) openRisk(); } }, t(text));
+      button.setAttribute("aria-pressed", groups[group] === value);
+      button.setAttribute("aria-label", `${questionText(group)}: ${t(text)}`);
+      return button;
+    };
+    const canton = setup.cantons.find(c => c.code === $("canton").value);
+    const help = setup.canton_groups.includes(group) ? [canton.general_conditions] : setup.help[group];
+    return el("div", { className: "question" + (moot ? " moot" : "") },
+      el("div", {}, questionText(group), help ? el("details", {}, el("summary", {}, t("What counts?")),
+        el("ul", {}, ...help.map(line => el("li", {}, t(line))))) : null),
+      el("div", { className: "choice" }, option("Yes", true), option("No", false)));
+  }));
+
+  const done = Object.keys(groups).filter(group => !round.includes(group));
+  $("answered-area").hidden = !done.length;
+  $("answered").replaceChildren(...done.map(group => el("button", { type: "button",
+    onclick: () => { delete groups[group]; run(); } }, `${questionText(group)}: ${t(groups[group] ? "Yes" : "No")}`)));
+}
+
+function headline(a) {
+  if (a.status === "BOOSTER_DUE") return t("Booster due");
+  if (a.status === "CATCH_UP_NEEDED") return t("Vaccination due");
+  if (a.status === "UP_TO_DATE") return t("Not due");
+  if (a.questions.length) return t("Information missing");
+  return t(a.reason === "A doctor decides on the schedule" ? "Doctor decides" : "I don't know");
+}
+
+function detail(a) {
+  const next = a.next_dose_date;
+  if (a.due) return next < today() ? t("Since {}", day(next)) : t("Now");
+  if (next) return t("Next dose {}", day(next));
+  const entry = a.questions.filter(q => setup.entry_questions.includes(q));
+  if (entry.length) return t("Please enter: {}", entry.map(q => t(q)).join(", "));
+  return t(a.questions.length && a.status === "INFO_MISSING" ? "Answer the questions above" : a.reason);
+}
+
+function setApproved(component, approved) {
+  if (approved) doctorApproved.add(component); else doctorApproved.delete(component);
+  show();
+  $(approved ? `given-${component}` : `approved-${component}`)?.focus();
+}
+
+// Does insurance pay, and from or until when (KLV age limits, see VaccineTree.insurance_dates)
+function insuranceLine(a) {
+  const from = a.insurance_from, until = a.insurance_until;
+  const text = {
+    COVERED: until ? t("Insurance pays until {}", day(until)) : t("Insurance pays"),
+    NOT_COVERED: from ? t("Insurance pays from {}", day(from)) : t("Insurance does not pay"),
+    UNKNOWN: from ? t("Insurance: depends on the answers, by age from {}", day(from))
+                  : t("Insurance: depends on the answers"),
+  }[a.insurance_status];
+  return el("div", { className: `small insurance ins-${a.insurance_status}` }, text);
+}
+
+// Needs the vaccine chosen first, so allergies and the product type are looked at
+function givenButton(a) {
+  const missing = needsChoice(a);
+  return el("button", { type: "button", className: "given", id: `given-${a.component}`, disabled: missing,
+    title: missing ? t("Choose the vaccine first") : "", onclick: () => vaccinatedToday(a.component) }, t("Vaccinated today"));
+}
+
+// The dose is due, or there is no vaccination record so it cannot be known whether it is due
+const doctorCanApprove = a => a.pharmacy_allowed === "NO_DOCTOR_NEEDED" && (a.due || hasRecord === false);
+
+function pharmacy(a) {
+  const approved = doctorApproved.has(a.component);
+  // Ids stay the same after a new check, so the focus stays on the button
+  if (a.given_today) return el("div", {}, el("span", { className: "tag GIVEN" }, t("Vaccinated today")),
+    " ", el("button", { type: "button", className: "plain", id: `undo-${a.component}`,
+      onclick: () => undoToday(a.component) }, t("Undo")),
+    approved ? el("div", { className: "small" }, t("Approved by a doctor")) : null);
+  if (!a.pharmacy_allowed) return el("div", { className: "small" }, t("Nothing to give now"));
+  // A doctor needed: once a doctor has approved it, the pharmacy may give it (if due)
+  const needsDoctor = doctorCanApprove(a);
+  if (needsDoctor && approved) return el("div", {},
+    el("span", { className: "tag YES" }, t("Approved by a doctor")),
+    " ", el("button", { type: "button", className: "plain", id: `unapprove-${a.component}`,
+      onclick: () => setApproved(a.component, false) }, t("Undo")),
+    el("div", { className: "small" }, a.doctor_reasons.map(reason => t(reason)).join(" · ")),
+    a.due ? givenButton(a) : null);
+  const text = { YES: "Allowed in this pharmacy", NO_DOCTOR_NEEDED: "Doctor needed", UNKNOWN: "Not clear yet" };
+  return el("div", {}, el("span", { className: `tag ${a.pharmacy_allowed}` }, t(text[a.pharmacy_allowed])),
+    el("div", { className: "small" }, a.doctor_reasons.map(reason => t(reason)).join(" · ")),
+    elsewhere(a),
+    a.due && a.pharmacy_allowed === "YES" ? givenButton(a) : null,
+    needsDoctor ? el("button", { type: "button", className: "approve", id: `approved-${a.component}`,
+      title: t("The consultation with a doctor took place and the doctor approved this vaccination"),
+      onclick: () => setApproved(a.component, true) }, t("Doctor approved")) : null);
+}
+
+// Only set when this canton needs a doctor. [] = a doctor is needed in every canton
+function elsewhere(a) {
+  if (!a.other_cantons) return null;
+  const names = allowed => a.other_cantons.filter(c => c.allowed === allowed)
+    .map(c => `${c.canton_name} (${c.canton})`).join(", ");
+  const yes = names("YES"), maybe = names("UNKNOWN");
+  return el("div", { className: "small" },
+    !yes && !maybe ? t("Not possible in any other canton without a doctor") : null,
+    yes ? el("div", {}, t("Possible in a pharmacy in: {}", yes)) : null,
+    maybe ? el("div", {}, t("Maybe possible, depending on the answers, in: {}", maybe)) : null);
+}
+
+// Foldable part of an answer. The key remembers what was open
+function fold(key, title, ...children) {
+  const node = el("details", {}, el("summary", {}, title), ...children);
+  node.dataset.key = key;
+  return node;
+}
+
+// The core sends explanations as [[English template, values...], ...]
+const parts = list => list.map(([text, ...values]) =>
+  t(text, ...values.map(v => typeof v === "string" ? t(v) : v))).join(" · ");
+
+function calculation(a) {
+  if (!a.next_dose_date) return null;
+  const rows = a.calculation.flatMap(([name, value]) => {
+    if (Array.isArray(value)) value = parts(value);
+    else if (name === "Plus months") {
+      const [unit, count] = value % 12 ? ["month", value] : ["year", value / 12];
+      name = "Interval";
+      value = t(`+ {} ${unit}${count > 1 ? "s" : ""}`, count);
+    } else if (name === "Rule" && a.rule_source) value = fold("rule-text", value, cite(a.rule_source));
+    else if (/^\d{4}-\d\d-\d\d$/.test(value)) value = day(value);
+    const className = name === "Next dose" ? "sum" : "";
+    return [el("dt", { className }, t(name)), el("dd", { className }, value)];
+  });
+  return fold("calculation", t("Show calculation"), el("dl", { className: "calc" }, ...rows));
+}
+
+const page = s => s.page ? `, ${t("p. {}", s.page)}` : "";
+const link = s => el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title);
+
+// Passages are quoted word for word, so they stay in the language of the document
+const ORIGINAL = { de: "Original text in German", fr: "Original text in French", it: "Original text in Italian" };
+
+function cite(s) {
+  const written = s.passage_language || "de";
+  return el("div", { className: "cite" }, link(s), `, ${t(s.version)}${page(s)}`,
+    s.passage && language !== written ? ` (${t(ORIGINAL[written])})` : null,
+    s.passage ? el("q", { lang: written }, s.passage) : null,
+    s.summary ? el("div", {}, t(s.passage ? "Summary: {}" : "Summary, not the original text: {}", t(s.summary))) : null);
+}
+
+function insurance(a) {
+  const line = r => el("li", {},
+    `${t(r.vaccine)}: ${t(r.applies_to)}. ${t(r.rule_or_schedule)} (${t("KLV {}", r.section)}${page(r)})`);
+  const { matching, limits } = a.insurance;
+  return fold("insurance", t("Insurance"),
+    el("p", {}, t(matching.length ? "Can be paid if the dose is due under one of these rules:" : "No insured indication fits.")),
+    el("ul", {}, ...matching.map(line)),
+    limits.length ? el("p", {}, t("Limits:")) : null, el("ul", {}, ...limits.map(line)));
+}
+
+// What is in each product. With allergies: which ones the person must not get
+function products(a) {
+  if (!a.products.length) return null;
+  const item = p => el("li", { className: p.suitable === false ? "conflict" : "" },
+    el("strong", {}, p.names.join(", ")), ` (${p.manufacturer}). `,
+    p.suitable === false ? t("Not suitable, contains: {}", p.allergens.map(n => t(n)).join(", "))
+      : t("Contains: {}", p.ingredients.map(n => t(n)).join(", ") || "-"));
+  return fold("products", t("Products"), el("ul", {}, ...a.products.map(item)),
+    el("p", { className: "small" }, t("Source: {}", `${a.products[0].source.title}, ${a.products[0].source.version}`)),
+    el("p", { className: "small" }, t("Product information (side effects, contraindications): {}", ""),
+      link({ url: "https://www.swissmedicinfo.ch", title: "Swissmedicinfo (Swissmedic)" })));
+}
+
+// Several vaccinations due today: may they be given at the same visit? (VaccineTree.check_together)
+function showTogether(together) {
+  const box = $("together");
+  box.hidden = !together;
+  if (!together) return box.replaceChildren();
+  const pair = ([a, b]) => t("{} and {}", t(a), t(b));
+  box.className = `state-${together.same_day}`;
+  fill(box,
+    el("h3", {}, t("Given together today")),
+    el("p", { className: "small" }, t("Due today: {}", together.components.map(c => t(c)).join(", "))),
+    together.same_day === "YES" ? el("p", { className: "verdict" }, t("Can be given at the same visit.")) : null,
+    together.unclear.length ? el("p", { className: "conflict" },
+      t("Not covered by the sources for: {}. Check the product information.", together.unclear.map(pair).join("; "))) : null,
+    together.combined.length ? el("p", { className: "small" },
+      t("One combination vaccine covers: {}", together.combined.map(pair).join("; "))) : null,
+    together.notes.length ? el("ul", { className: "small" }, ...together.notes.map(n => el("li", {}, t(n)))) : null,
+    together.sources.length ? fold("together-sources", together.sources.length > 1
+      ? t("{} and {} more", t("Source: {}", together.sources[0].title + page(together.sources[0])), together.sources.length - 1)
+      : t("Source: {}", together.sources[0].title + page(together.sources[0])), ...together.sources.map(cite)) : null);
+}
+
+// --- Which vaccine for this person: one choice per vaccination that can be given here ---
+// Each product name is its own option (e.g. Prevenar 13 and Prevenar 20 share one composition
+// row but change the schedule differently). Brand neutral: alphabetical, nothing preselected.
+const LIVE_RISK = ["Pregnant", "Pregnant or gave birth in the last 4 weeks", "Immunodeficiency"];
+const inGroup = wide => Object.entries(groups).some(([g, yes]) => yes && (g === wide || isPart(g, wide)));
+
+function vaccineOptions(a) {
+  return a.products.flatMap(p => p.names.map(name => ({ name, product: p })))
+    .sort((x, y) => x.name.localeCompare(y.name));
+}
+
+// What the pharmacist must know about one product for this person. stop: must not be given
+function productFacts(product) {
+  const facts = [];
+  if (product.suitable === false)
+    facts.push({ stop: true, text: t("Not suitable, contains: {}", product.allergens.map(n => t(n)).join(", ")) });
+  if (product.vaccine_type === "live")
+    facts.push({ stop: LIVE_RISK.some(inGroup),
+                 text: LIVE_RISK.some(inGroup) ? t("Live vaccine: not during pregnancy or with a weakened immune system.")
+                   : t("Live vaccine: check pregnancy and the immune system before giving it.") });
+  return facts;
+}
+
+const canGive = a => a.given_today || (a.due && (a.pharmacy_allowed === "YES"
+  || (a.pharmacy_allowed === "NO_DOCTOR_NEEDED" && doctorApproved.has(a.component))));
+// The chosen product, if it can still be given (allergies or groups may have changed since)
+function chosenFor(a) {
+  const option = vaccineOptions(a).find(o => o.name === chosenVaccine[a.component]);
+  return option && !productFacts(option.product).some(f => f.stop) ? option : null;
+}
+// "Vaccinated today" needs a suitable vaccine chosen, unless the composition table lists none
+const needsChoice = a => a.products.length > 0 && !chosenFor(a);
+
+function vaccinePicker(a) {
+  const options = vaccineOptions(a);
+  if (!options.length) return el("p", { className: "small pick" },
+    t("The composition table lists no product for this vaccine. Check allergies with the product information."));
+  const select = el("select", { id: `vaccine-${a.component}` },
+    label(el("option", { value: "" }), "Choose the vaccine"),
+    ...options.map(({ name, product }) => {
+      const stop = productFacts(product).find(f => f.stop);
+      return el("option", { value: name, disabled: Boolean(stop) },
+        `${name} (${product.manufacturer})` + (stop ? ` – ${t("not suitable")}` : product.vaccine_type === "live" ? ` – ${t("live vaccine")}` : ""));
+    }));
+  const chosen = chosenFor(a);
+  select.value = chosen ? chosen.name : "";
+  select.onchange = () => choose(a, select.value);
+  const facts = el("ul", { className: "facts" });
+  if (a.products.some(p => p.suitable === null))
+    facts.append(el("li", { className: "warn" }, t("Allergies not asked yet: ask the person and tick them under Known allergies.")));
+  const blocked = options.filter(o => productFacts(o.product).some(f => f.stop)).map(o => o.name);
+  if (blocked.length) facts.append(el("li", { className: "warn stop" }, t("Not suitable for this person: {}", blocked.join(", "))));
+  if (chosenVaccine[a.component] && !chosen)
+    facts.append(el("li", { className: "warn stop" }, t("The chosen vaccine is no longer suitable. Choose again.")));
+  if (chosen) {
+    for (const f of productFacts(chosen.product).filter(f => !f.stop)) facts.append(el("li", { className: "warn" }, f.text));
+    facts.append(el("li", {}, t("Contains: {}", chosen.product.ingredients.map(n => t(n)).join(", ") || "-")));
+    const type = setup.schedule_product?.[chosen.name];
+    if (type) facts.append(el("li", {}, t("Counts as {} for the next dates.", t(type))));
+    facts.append(el("li", {}, t("Source: {}", `${chosen.product.source.title}, ${chosen.product.source.version}`)));
+  }
+  select.ariaLabel = t("Vaccine for {}", t(a.component));
+  return el("div", { className: "pick" }, label(el("label", { htmlFor: select.id }), "Vaccine to give"), select, facts);
+}
+
+// One shot can cover several vaccinations (dTpa): the same product is chosen for all of them
+function choose(a, name) {
+  for (const other of result.answers) {
+    if (other.component === a.component || (name && canGive(other) && vaccineOptions(other).some(o => o.name === name)))
+      chosenVaccine[other.component] = name;
+  }
+  if (!name) delete chosenVaccine[a.component];
+  // Already given today: the dose in the record gets the chosen vaccine's type (next dates)
+  const type = setup.schedule_product?.[name];
+  let recorded = false;
+  for (const row of a.given_today ? todayRows().filter(row => rowParts(row).includes(a.component)) : []) {
+    const product = row.querySelector(".product");
+    const value = type && [...product.options].some(o => o.value === type) ? type : "";
+    if (!product.hidden && product.value !== value) { product.value = value; recorded = true; }
+  }
+  if (recorded) changed(); else show();
+  $(`vaccine-${a.component}`)?.focus();
+}
+
+function showAnswers(answers) {
+  const id = node => `${node.closest("article").dataset.component} ${node.dataset.key}`;
+  const opened = new Set([...document.querySelectorAll("#answers details[open]")].map(id));
+  const rank = a => a.given_today || a.due ? 0 : a.status === "INFO_MISSING" ? 1 : 2;
+  $("answers").replaceChildren(...[...answers].sort((a, b) => rank(a) - rank(b)).map(a => {
+    const source = t("Source: {}", a.sources[0].title + page(a.sources[0]));
+    const check = a.where_to_check[0];
+    const approved = doctorCanApprove(a) && doctorApproved.has(a.component);
+    const state = a.given_today ? "GIVEN" : approved ? "YES" : a.pharmacy_allowed || "NONE";   // colour of the left edge
+    const article = el("article", { className: `answer state-${state}` + (rank(a) === 2 ? " quiet" : "") },
+      el("div", { className: "row" },
+        el("h3", {}, t(a.component)),
+        el("div", {}, el("div", { className: "verdict" }, headline(a)), el("div", { className: "small" }, detail(a)),
+          insuranceLine(a)),
+        pharmacy(a)),
+      canGive(a) ? vaccinePicker(a) : null,
+      check ? el("p", { className: "small" }, t("Where to check: {}", ""), link(check), page(check)) : null,
+      ...a.conflicts.map(text => el("p", { className: "conflict" }, t("Sources disagree. {}", t(text)))),
+      el("div", { className: "more" }, ...[
+        calculation(a),
+        fold("sources", a.sources.length > 1 ? t("{} and {} more", source, a.sources.length - 1) : source, ...a.sources.map(cite)),
+        insurance(a),
+        products(a),
+        a.notes.length ? fold("notes", t("Notes"), el("ul", {}, ...a.notes.map(n => el("li", {}, t(n))))) : null,
+      ].filter(Boolean)));
+    article.dataset.component = a.component;
+    for (const node of article.querySelectorAll("details")) node.open = opened.has(id(node));
+    return article;
+  }));
+}
+
+// The handout is made by the patient explainer from the same answer, then printed.
+// The browser's print window saves it as PDF, so no PDF library is needed
+// answers and patient.results are in the same order (VaccineTree.for_patient_explainer)
+const withApprovals = patient => ({ ...patient, results: patient.results.map((r, i) =>
+  ({ ...r, doctor_approved: doctorApproved.has(result.answers[i].component) })) });
+
+// info: the information sheet on vaccinations possible here but not given today (no price estimate)
+async function saveHandout(info = false) {
+  if (!result) return;
+  const button = $(info ? "info-pdf" : "pdf");
+  const note = $("handout-note");
+  const langs = [$("handout-lang").value, $("handout-lang2").value].filter(Boolean);
+  const pharmacy = $("pharmacy").value.trim(), pharmacist = $("pharmacist").value.trim();
+  for (const [id, value, message] of [["pharmacy", pharmacy, "Enter the name of the pharmacy. It is printed on the handout."],
+                                      ["pharmacist", pharmacist, "Enter your name. It is printed on the handout."]]) {
+    if (value) continue;
+    $(id).setAttribute("aria-invalid", "true");
+    $(id).focus();
+    note.hidden = false;
+    note.textContent = t(message);
+    return;
+  }
+  let estimate;
+  if (!info) try { estimate = readEstimate(); } catch (missing) {
+    note.hidden = false;
+    note.textContent = t(missing.message);
+    return;
+  }
+  button.disabled = true;
+  note.hidden = true;
+  let answer, error;
+  try {
+    const response = await fetch(info ? "/api/info-sheet" : "/api/handout", { method: "POST",
+      body: JSON.stringify({ patient: withApprovals(result.patient), langs, estimate, pharmacist, pharmacy,
+        patient_name: $("patient-name").value.trim(),
+        birth_date: $("print-birth").checked ? dateValue($("birth")) : null }) });
+    answer = await response.json();
+    error = answer.error;
+  } catch { error = "No connection to the server. Start UI/server.py and try again."; }
+  button.disabled = false;
+  // For the pharmacist only, never printed (e.g. a source is missing)
+  const lines = error ? [t(error)] : answer.warnings;
+  note.hidden = !lines.length;
+  note.textContent = lines.join("\n");
+  if (error) return;
+  const frame = $("print-frame");
+  frame.onload = () => { frame.onload = null; frame.contentWindow.focus(); frame.contentWindow.print(); };
+  frame.srcdoc = answer.html;
+}
+
+// --- Health questionnaire: chronic diseases and special groups (Core/RiskQuestionnaire.py) ---
+// Rule based, from Data/vaccinationrecommendation.md. Preliminary: the pharmacist confirms every vaccination
+const RISK_ANSWERS = [["yes", "Yes"], ["no", "No"], ["unsure", "Not sure"]];
+const RISK_REVIEW = {
+  general_unsure: "Not sure whether there is a chronic disease or medical risk factor",
+  category_unsure: "Not sure: {}",
+  no_condition_chosen: "Yes, but no condition chosen: {}",
+  other_in_category: "Another condition, not on the list: {}",
+  not_answered: "Not answered: {}",
+  other_conditions: "Other illnesses or conditions mentioned: {}",
+};
+// A yes to one of these opens the questionnaire
+const RISK_TRIGGERS = ["Chronic condition (influenza list)", "Chronic condition (COVID-19 list)"];
+let risk = null, riskResult = null, riskRun = 0, riskStep = 0;
+
+function resetRisk() {
+  risk = { general: null, categories: {}, other: "" };
+  riskResult = null;
+  riskRun++;   // an answer on its way belongs to the previous person
+  riskStep = 0;
+  $("risk-other").value = "";
+  if ($("risk-dialog").open) $("risk-dialog").close();
+  showRisk();
+  showRiskResult();
+}
+
+function riskChoice(id, current, name, onPick) {
+  return el("div", { className: "choice" }, ...RISK_ANSWERS.map(([value, text]) => {
+    const button = el("button", { type: "button", id: `risk-${id}-${value}`, onclick: () => onPick(value) }, t(text));
+    button.setAttribute("aria-pressed", current === value);
+    button.setAttribute("aria-label", `${name}: ${t(text)}`);
+    return button;
+  }));
+}
+
+const riskFlag = () => el("p", { className: "risk-flag wide" }, t("Marked for the pharmacist to check."));
+
+// What one choice means: examples, what it includes, who belongs to it
+function riskHints(option) {
+  return [
+    option.examples.length ? ` (${t("e.g. {}", option.examples.map(x => t(x)).join(", "))})` : "",
+    option.includes.length ? ` (${t("including {}", option.includes.map(x => t(x)).join(", "))})` : "",
+    ...option.conditions.map(c => el("span", { className: "small" }, ` – ${t(c)}`)),
+  ];
+}
+
+function setRisk(id, changes) {
+  risk.categories[id] = { items: [], other: false, ...risk.categories[id], ...changes };
+  riskChanged();
+}
+
+// Opened by a yes to a chronic condition: that already answers the first question
+function openRisk() {
+  if (!setup.risk_questionnaire) return;
+  if (risk.general === null) { risk.general = "yes"; riskStep = 1; }
+  if (!$("risk-dialog").open) $("risk-dialog").showModal();
+  riskChanged();
+}
+
+function riskCategory(category, question) {
+  const state = risk.categories[category.id] || { items: [], other: false };
+  const name = t(category.label);
+  const single = category.options.length === 1;
+  const block = el("div", { className: "risk-q" },
+    el("div", {}, el("div", { className: "title" }, name), el("div", { className: "ask" }, t(question)),
+      el("ul", { className: "small" }, ...category.options.map(o => el("li", {}, t(o.label), ...riskHints(o))))),
+    riskChoice(category.id, state.answer, name, value => {
+      setRisk(category.id, { answer: value });
+      if (value !== "yes" || single) riskGo(1);   // a choice among several conditions waits for Next
+    }));
+  if (state.answer === "unsure") block.append(riskFlag());
+  if (state.answer === "yes" && !single) {
+    const tick = (id, checked, text, onChange, ...hints) => el("label", { className: "tick" },
+      el("input", { type: "checkbox", id, checked, onchange: onChange }), el("span", {}, text, ...hints));
+    block.append(el("fieldset", { className: "options wide", id: `risk-options-${category.id}` },
+      el("legend", {}, t("Which of these? (choose all that apply)")),
+      ...category.options.map((o, i) => tick(`risk-opt-${category.id}-${i}`, o.items.every(id => state.items.includes(id)),
+        t(o.label), event => setRisk(category.id, { items: event.target.checked
+          ? [...new Set([...state.items, ...o.items])] : state.items.filter(id => !o.items.includes(id)) }),
+        ...riskHints(o))),
+      tick(`risk-opt-${category.id}-other`, state.other, t("Something else in this area (not on the list)"),
+        event => setRisk(category.id, { other: event.target.checked }))));
+  }
+  return block;
+}
+
+// The walk-through: the general question, the disease categories (only after yes or not sure),
+// the special groups, other conditions, then the result
+function riskSteps() {
+  const q = setup.risk_questionnaire;
+  const chronic = risk.general === "yes" || risk.general === "unsure" ? q.chronic : [];
+  return [{ kind: "general" },
+    ...chronic.map(category => ({ kind: "category", category, question: "Do you have an illness in this area?" })),
+    ...q.special.map(category => ({ kind: "category", category, special: true,
+                                    question: "Does this apply to the person being vaccinated?" })),
+    { kind: "other" }, { kind: "result" }];
+}
+const riskAnswered = step => step.kind === "general" ? risk.general !== null
+  : step.kind === "category" ? Boolean(risk.categories[step.category.id]?.answer) : true;
+
+function riskGo(by) {
+  const steps = riskSteps();
+  riskStep = Math.max(0, Math.min(steps.length - 1, riskStep + by));
+  showRisk(true);
+  if (steps[riskStep].kind === "result") checkRisk();
+}
+
+// Shows the current step. moved: a new step, so the focus goes to its first control
+function showRisk(moved = false) {
+  const q = setup.risk_questionnaire;
+  if (!risk) return;
+  if (!q) {   // a server started before the questionnaire existed
+    $("risk-questions").replaceChildren(el("p", { className: "conflict", role: "alert" },
+      t("The health questions are not loaded. Restart UI/server.py and reload the page.")));
+    return;
+  }
+  const focused = document.activeElement?.id;
+  const steps = riskSteps();
+  riskStep = Math.min(riskStep, steps.length - 1);
+  const step = steps[riskStep], questions = steps.length - 1;   // the result is not a question
+  const blocks = [];
+  if (step.kind === "general") blocks.push(el("div", { className: "risk-q" },
+    el("div", { className: "title" }, t("Do you have a chronic disease or a known medical risk factor?")),
+    riskChoice("general", risk.general, t("Chronic disease or medical risk factor"),
+      value => { risk.general = value; riskChanged(); riskGo(1); }),
+    risk.general === "unsure" ? riskFlag() : null));
+  if (step.kind === "category") {
+    if (step.special) blocks.push(el("p", { className: "risk-group" }, t("Pregnancy and other special groups")));
+    blocks.push(riskCategory(step.category, step.question));
+  }
+  $("risk-questions").replaceChildren(...blocks);
+  $("risk-questions").hidden = !blocks.length;
+  $("risk-other-area").hidden = step.kind !== "other";
+  $("risk-result").hidden = step.kind !== "result";
+  label($("risk-progress"), step.kind === "result" ? "Result" : "");
+  if (step.kind !== "result") $("risk-progress").textContent = t("Question {} of {}", riskStep + 1, questions);
+  $("risk-bar").style.width = `${Math.round(100 * Math.min(riskStep, questions) / questions)}%`;
+  $("risk-back").hidden = riskStep === 0;
+  $("risk-next").hidden = step.kind === "result";
+  $("risk-next").disabled = !riskAnswered(step);
+  label($("risk-next"), step.kind === "other" ? "Show the result" : "Next");
+  if (!moved && focused && $(focused)) $(focused).focus();
+  else if ($("risk-dialog").open) (step.kind === "other" ? $("risk-other")
+    : $("risk-questions").querySelector("button[aria-pressed=true]") || $("risk-questions").querySelector("button")
+      || $("risk-back"))?.focus();
+}
+
+// Answers changed: an earlier result no longer counts
+function riskChanged() {
+  riskResult = null;
+  riskRun++;
+  showRisk();
+  showRiskResult();
+}
+
+async function checkRisk() {
+  const run = ++riskRun;
+  const categories = Object.fromEntries(Object.entries(risk.categories).map(([id, s]) =>
+    [id, { answer: s.answer, items: s.answer === "yes" ? s.items : [], other: s.answer === "yes" && s.other }]));
+  let answer, error;
+  try {
+    const response = await fetch("/api/risk-check", { method: "POST",
+      body: JSON.stringify({ general: risk.general, categories, other_conditions: risk.other }) });
+    answer = await response.json();
+    error = answer.error;
+  } catch { error = "No connection to the server. Start UI/server.py and try again."; }
+  if (run !== riskRun) return;   // answers changed meanwhile
+  riskResult = error ? { error } : answer;
+  showRiskResult();
+}
+
+function showRiskResult() {
+  const box = $("risk-result");
+  if (!riskResult) return box.replaceChildren();
+  if (riskResult.error) return box.replaceChildren(el("p", { className: "conflict", role: "alert" }, t(riskResult.error)));
+  const { recommendations, review, source } = riskResult;
+  const item = (head, body) => [el("dt", {}, t(head)), el("dd", {}, body)];
+  const card = rec => el("article", { className: "risk-rec" },
+    el("h4", {}, t(rec.vaccine)),
+    el("dl", {},
+      ...item("Protects against", t(rec.protects)),
+      ...item("Why it may be recommended", el("ul", {}, ...rec.reasons.map(r =>
+        el("li", {}, `${t(r.condition)} (${t(r.category)})`, r.effect ? ` – ${t(r.effect)}` : "")))),
+      ...item("Conditions and restrictions", rec.conditions.length
+        ? el("ul", {}, ...rec.conditions.map(c => el("li", {}, `${t(c.condition)}: ${t(c.text)}`)))
+        : t("None named in the recommendations."))));
+  fill(box,
+    el("h3", {}, t("Possibly recommended vaccinations (preliminary)")),
+    el("p", { className: "conflict" }, t("Not a medical decision. The pharmacist checks the answers and confirms every vaccination.")),
+    review.length ? el("div", { className: "risk-review" }, el("strong", {}, t("For the pharmacist to check")),
+      el("ul", {}, ...review.map(r => el("li", {},
+        t(RISK_REVIEW[r.kind], r.kind === "other_conditions" ? r.text : t(r.category || "")))))) : null,
+    recommendations.length ? el("div", { className: "risk-recs" }, ...recommendations.map(card))
+      : el("p", { className: "small" }, t("The answers match none of the risk groups in the recommendations.")),
+    source ? el("p", { className: "small" }, t("Source: {}", t(source))) : null);
+}
+
+$("risk-other").oninput = () => { risk.other = $("risk-other").value; riskResult = null; riskRun++; };
+$("risk-next").onclick = () => riskGo(1);
+$("risk-back").onclick = () => riskGo(-1);
+$("risk-close").onclick = () => $("risk-dialog").close();
+$("risk-open").onclick = openRisk;
+
+dateField($("birth"));
+for (const button of $("language").children) button.onclick = () => setLanguage(button.lang);
+$("pdf").onclick = () => saveHandout();
+$("info-pdf").onclick = () => saveHandout(true);
+$("open-prices").onclick = () => { showPriceList(); $("price-dialog").showModal(); };
+$("close-prices").onclick = () => $("price-dialog").close();
+$("price-dialog").onclose = () => $("open-prices").focus();
+$("service-fee").oninput = () => {
+  store("serviceFee", $("service-fee").value.trim());
+  $("service-fee").toggleAttribute("aria-invalid", Boolean($("service-fee").value.trim()) && !isMoney($("service-fee").value));
+  if (result) showEstimate();
+};
+$("price-import").addEventListener("change", importPrices);
+$("price-import-clear").onclick = () => {
+  localStorage.removeItem("importedPrices");
+  $("price-import-status").textContent = "";
+  choosePriceFile();
+};
+// The pharmacy and the pharmacist's own name stay in this browser for the next patients;
+// "New patient" keeps them
+// Edited in the handout or in the "Pharmacy" dialog: both show the same value
+for (const id of ["pharmacy", "pharmacist"]) {
+  const setting = $(`set-${id}`);
+  $(id).value = setting.value = localStorage.getItem(id) || "";
+  for (const field of [$(id), setting]) field.oninput = () => {
+    $(id).removeAttribute("aria-invalid");
+    $(id).value = setting.value = field.value;
+    localStorage.setItem(id, field.value);
+  };
+}
+// The pharmacy's canton: chosen for every new person, still changeable in the form
+$("set-canton").onchange = () => {
+  localStorage.setItem("pharmacyCanton", $("set-canton").value);
+  if (!$("canton").value) { $("canton").value = $("set-canton").value; changed(); }
+};
+$("open-pharmacy").onclick = () => $("pharmacy-dialog").showModal();
+$("close-pharmacy").onclick = () => $("pharmacy-dialog").close();
+$("pharmacy-dialog").onclose = () => $("open-pharmacy").focus();
+$("reset").onclick = () => { reset(); $("canton").focus(); };
+$("add-dose").onclick = () => { addDose(); changed(); };
+$("scan-files").addEventListener("change", pickPhotos);
+$("scan-start").onclick = readPhotos;
+$("record-yes").onclick = () => { hasRecord = true; showRecord(); changed(); };
+$("record-no").onclick = () => { hasRecord = false; showRecord(); changed(); };
+$("intake").addEventListener("change", changed);
+$("intake").addEventListener("input", ready);
+$("intake").onsubmit = event => {
+  event.preventDefault();
+  if (complete()) return run();
+  showMissing = true;
+  const [first] = markMissing();
+  first.scrollIntoView({ block: "center", behavior: "smooth" });
+  (first.matches("input, select") ? first : first.querySelector("button, input")).focus({ preventScroll: true });
+};
+
+// --- Assistant (UI/chat.py): answers only from the rule database and the rule engine ---
+let chatMessages = [], chatRun = 0, chatEnded = false, chatNotices = new Set();
+// Copilot context: the vaccine and products the conversation is about ({vaccine, products, person}), so the
+// pharmacist need not repeat them. Belongs to one person: dropped with a new person or another birth date
+let chatContext = null;
+const chatPersonKey = () => complete() ? `${checkData().canton}|${checkData().birth_date}` : null;
+
+// samePerson: the Clear button. The share tick stays, so a new question about the same customer is possible
+function resetChat(samePerson = false) {
+  chatMessages = [];
+  chatRun++;   // a running answer belongs to the previous person
+  chatEnded = false;
+  chatNotices = new Set();
+  chatContext = null;
+  $("chat").classList.remove("wide");
+  $("chat-log").replaceChildren($("chat-log").firstElementChild);
+  if (!samePerson) $("chat-share").checked = false;
+  for (const id of ["chat-send", "chat-input", "chat-share"]) $(id).disabled = false;
+}
+
+// After a referral to a doctor no more questions in this conversation: Clear (or "New person") starts a new one
+function endChat() {
+  chatEnded = true;
+  for (const id of ["chat-send", "chat-input", "chat-share"]) $(id).disabled = true;
+  $("chat-log").append(el("div", { className: "chat-ended", role: "alert" },
+    t("This conversation has ended: a doctor must be consulted. Click “Clear” to ask a new question.")));
+  $("chat-log").scrollTop = $("chat-log").scrollHeight;
+}
+
+// Markdown of the answers -> DOM nodes (never innerHTML): **bold**, *italic*, `code`, [links](https://…),
+// "- " and "1. " lists, headings shown as bold paragraphs
+function inlineMarkdown(text) {
+  const pattern = /\*\*(.+?)\*\*|__(.+?)__|\*(?![\s*])(.+?)\*|(?<!\w)_(?![\s_])(.+?)_(?!\w)|`([^`]+)`|\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const nodes = [];
+  let last = 0, match;
+  while ((match = pattern.exec(text))) {
+    if (match.index > last) nodes.push(text.slice(last, match.index));
+    const [, bold, bold2, italic, italic2, code, linkText, url] = match;
+    if (bold || bold2) nodes.push(el("strong", {}, ...inlineMarkdown(bold || bold2)));
+    else if (italic || italic2) nodes.push(el("em", {}, ...inlineMarkdown(italic || italic2)));
+    else if (code) nodes.push(el("code", {}, code));
+    else nodes.push(el("a", { href: url, target: "_blank", rel: "noopener" }, linkText));
+    last = pattern.lastIndex;
+  }
+  nodes.push(text.slice(last));
+  return nodes;
+}
+
+function renderMarkdown(text) {
+  const fragment = document.createDocumentFragment();
+  let list = null, paragraph = [];
+  const flush = () => {
+    if (paragraph.length) fragment.append(el("p", {}, ...inlineMarkdown(paragraph.join("\n"))));
+    paragraph = [];
+  };
+  for (const raw of text.split("\n")) {
+    const line = raw.trimEnd();
+    const item = line.match(/^\s*(?:[-*•+]|(\d+)[.)])\s+(.*)$/);
+    const heading = line.match(/^\s*#{1,6}\s+(.*)$/);
+    if (item) {
+      flush();
+      const tag = item[1] ? "OL" : "UL";
+      if (list?.tagName !== tag) fragment.append(list = el(tag.toLowerCase()));
+      list.append(el("li", {}, ...inlineMarkdown(item[2])));
+      continue;
+    }
+    list = null;
+    if (heading) { flush(); fragment.append(el("p", {}, el("strong", {}, ...inlineMarkdown(heading[1])))); }
+    else if (!line.trim() || /^\s*([-*_])\1{2,}\s*$/.test(line)) flush();
+    else paragraph.push(line);
+  }
+  flush();
+  return fragment;
+}
+
+// Shows a streamed answer smoothly, also when the API sends it in big pieces.
+// An unclosed ** of a half-written answer is closed for the moment, so the bold part shows as bold
+function chatTyper(node) {
+  let target = "", length = 0, timer = null, finished = null;
+  const draw = () => {
+    let text = target.slice(0, length);
+    if ((text.match(/\*\*/g) || []).length % 2) text += "**";
+    node.replaceChildren(renderMarkdown(text));
+    $("chat-log").scrollTop = $("chat-log").scrollHeight;
+  };
+  const step = () => {
+    length = Math.min(target.length, length + Math.max(2, Math.ceil((target.length - length) / 10)));
+    draw();
+    timer = length < target.length ? setTimeout(step, 20) : null;
+    if (!timer && finished) finished();
+  };
+  return {
+    set(text) {
+      let same = 0;   // the model may start over (e.g. a plain text answer followed by the answer tool)
+      while (same < Math.min(length, text.length) && text[same] === target[same]) same++;
+      target = text;
+      length = same;
+      if (!timer) timer = setTimeout(step, 0);
+    },
+    done: () => new Promise(resolve => { if (timer) finished = resolve; else resolve(); }),
+    stop() { clearTimeout(timer); timer = null; },
+  };
+}
+
+const CHAT_STATUS = {
+  reference_lists: "Looking up the reference lists …",
+  pharmacy_rules: "Checking the cantonal rules …",
+  vaccine_in_all_cantons: "Checking the cantonal rules …",
+  insurance_coverage: "Checking insurance coverage …",
+  schedule_rules: "Checking the vaccination plan …",
+  doctor_order_rules: "Checking when a doctor's order is needed …",
+  coadministration_rules: "Checking the rules for several vaccines at once …",
+  products: "Looking up the vaccine products …",
+  vaccine_information: "Looking up the patient information …",
+  check_person: "Running the rule engine …",
+  check_current_person: "Running the rule engine …",
+  assess_vaccination: "Assessing eligibility …",
+  compare_vaccine_products: "Comparing the vaccine products …",
+  sl_reimbursement: "Looking up the BAG Spezialitätenliste …",
+};
+
+// How the form's person is protected, shown once per conversation before the first answer that uses them
+function chatPrivacyNote(kind, before) {
+  if (chatNotices.has(kind)) return;
+  chatNotices.add(kind);
+  const text = "The person's details (date of birth, age, vaccination record, allergies, risk groups) are replaced by placeholders before your question is sent to the language model. The model never sees the values: they are filled in only on your screen. This app stores nothing: the conversation is deleted when you clear it, start a new person or close the page.";
+  before.before(el("div", { className: "chat-note", role: "note" }, el("strong", {}, t("Data protection:")), " ", t(text)));
+}
+
+// Personal details typed into a question (the server's patterns, UI/chat.py PRIVACY): such a question is not sent
+const PRIVACY_KINDS = {
+  birth_date: "date of birth or other date", age: "age", name: "name", address: "address", sex: "sex",
+  id: "AHV number", contact: "e-mail or phone number",
+};
+let privacyPatterns = null, personNames = null;
+// As in UI/chat.py: a known first name or surname written with a capital (Anna, ANNA) is a name, also without a title
+function nameIn(text) {
+  personNames ??= new Set(setup.names || []);
+  const capitalize = word => word[0] + word.slice(1).toLowerCase();
+  // not after a saint's title: "fuoco di Sant'Antonio" is shingles
+  const words = text.match(/(?<!Sant')(?<!Sant’)(?<!San )(?<!Santa )(?<!Saint-)(?<!Sainte-)(?<!St\. )(?<!Sankt )(?<!\p{L})\p{L}+/gu);
+  return (words || []).some(word => personNames.has(word)
+    || (word.length > 2 && word === word.toUpperCase() && word !== word.toLowerCase() && personNames.has(capitalize(word))));
+}
+function personalIn(text) {
+  privacyPatterns ??= (setup.privacy || []).map(p => ({ kind: p.kind, regex: new RegExp(p.pattern, p.ignore_case ? "iu" : "u") }));
+  const kinds = new Set(privacyPatterns.filter(p => p.regex.test(text)).map(p => p.kind));
+  if (nameIn(text)) kinds.add("name");
+  return [...kinds];
+}
+
+function chatBlocked(kinds) {
+  $("chat-blocked")?.remove();
+  const found = kinds.map(kind => t(PRIVACY_KINDS[kind] || kind)).join(", ");
+  const note = el("div", { className: "chat-note blocked", role: "alert", id: "chat-blocked" },
+    el("strong", {}, t("Not sent:")), " ",
+    t("your question contains personal details ({}). Remove them and ask in general terms, e.g. “from 65: …”. To check the person entered in the form, tick the box below: their details are then replaced by placeholders.", found));
+  $("chat-log").append(note);
+  $("chat-log").scrollTop = $("chat-log").scrollHeight;
+}
+
+function chatBubble(role, text, extra = "") {
+  const node = el("div", { className: `msg ${role} ${extra}` }, text);
+  $("chat-log").append(node);
+  $("chat-log").scrollTop = $("chat-log").scrollHeight;
+  return node;
+}
+
+// Where the answer comes from: the documents the tools returned
+function chatBasis(answer) {
+  if (!answer.medical && !answer.tools.length) return el("div", { className: "basis" }, t("No database lookup"));
+  const items = answer.sources.map(s => el("li", {},
+    s.url ? el("a", { href: s.url, target: "_blank", rel: "noopener" }, s.title) : s.title,
+    s.version ? ` (${s.version})` : ""));
+  return el("div", { className: "basis" }, t("Based on:"), " ",
+    items.length ? el("ul", {}, ...items) : [...new Set(answer.tools)].join(", "));
+}
+
+// Reads the reply of /api/chat line by line; onEvent gets {privacy}, {status} and {partial: answer so far}
+async function chatReply(response, onEvent) {
+  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) throw new Error("incomplete answer");
+    const lines = (buffer + value).split("\n");
+    buffer = lines.pop();
+    for (const line of lines) {
+      const data = JSON.parse(line);
+      if ("done" in data || "error" in data) return data.done || data;
+      onEvent(data);
+    }
+  }
+}
+
+async function sendChat(event) {
+  event.preventDefault();
+  const question = $("chat-input").value.trim();
+  if (!question || $("chat-send").disabled || chatEnded) return;
+  // Personal details never leave the page: the question stays in the box to be rewritten
+  const personal = personalIn(question);
+  if (personal.length) { chatBlocked(personal); $("chat-input").focus(); return; }
+  $("chat-blocked")?.remove();
+  const run = chatRun;
+  $("chat-input").value = "";
+  chatMessages.push({ role: "user", content: question });
+  chatBubble("user", question);
+  const bubble = chatBubble("bot", t("Looking it up …"), "waiting");
+  const typer = chatTyper(bubble);
+  $("chat-send").disabled = true;
+  let answer, error;
+  try {
+    const response = await fetch("/api/chat", { method: "POST", body: JSON.stringify({
+      messages: chatMessages, language,
+      person: $("chat-share").checked && complete() ? checkData() : null,
+      // Another person in the form: the context of the previous one is not used
+      context: chatContext && chatContext.person === chatPersonKey()
+        ? { vaccine: chatContext.vaccine, products: chatContext.products } : null,
+    }) });
+    answer = await chatReply(response, data => {
+      if (run !== chatRun) return;
+      if (data.privacy) chatPrivacyNote(data.privacy, bubble);
+      if (data.status) {   // a tool runs: what the model wrote so far was not the answer
+        typer.set("");
+        typer.stop();
+        bubble.className = "msg bot waiting";
+        bubble.textContent = t(CHAT_STATUS[data.status] || "Looking it up …");
+      }
+      if ("partial" in data) {
+        bubble.className = "msg bot md";
+        typer.set(data.partial);
+      }
+    });
+    error = answer.error;
+  } catch { error = "No connection to the server. Start UI/server.py and try again."; }
+  if (run !== chatRun) return;   // cleared meanwhile
+  if (!error) await Promise.race([typer.done(), new Promise(resolve => setTimeout(resolve, 3000))]);
+  typer.stop();
+  if (run !== chatRun) return;
+  $("chat-send").disabled = false;
+  if (error) {
+    bubble.remove();
+    chatMessages.pop();   // ask again
+    chatBubble("bot", t(error), "failed");
+    return;
+  }
+  // A refused request to save personal details is left out of the conversation: it is not sent again
+  if (answer.forget) chatMessages.pop();
+  // The model gets its own words back: aliases such as {dateOfBirth}, not the person's values
+  else chatMessages.push({ role: "assistant", content: answer.history || answer.text, ...(answer.ended ? { ended: true } : {}) });
+  if (answer.context && (answer.context.vaccine || answer.context.products?.length))
+    chatContext = { ...answer.context, person: chatPersonKey() };
+  bubble.className = `msg bot md ${answer.medical ? "" : "plain-answer"} ${answer.contraindication ? "contra" : ""} ${answer.ended ? "doctor" : ""}`;
+  bubble.replaceChildren(
+    ...(answer.contraindication ? [el("div", { className: "flag" }, t("Contraindication"))] : []),
+    ...(answer.ended ? [el("div", { className: "flag" }, t("Refer to a doctor"))] : []),
+    renderMarkdown(answer.text), ...copilotCards(answer.cards || []), chatBasis(answer));
+  if (answer.cards?.length) $("chat").classList.add("wide");
+  $("chat-log").scrollTop = $("chat-log").scrollHeight;
+  if (answer.ended) endChat();
+  else $("chat-input").focus();
+}
+
+// --- Copilot cards: eligibility, product comparison, SL reimbursement (data of UI/copilot.py) ---
+const CP_CLASS = { ELIGIBLE: "Eligible based on available information", ELIGIBLE_WITH_PRECAUTIONS: "Eligible with precautions",
+                   CONTRAINDICATED: "Contraindicated", INSUFFICIENT_INFORMATION: "Insufficient information" };
+const CP_SUIT = { suitable: "Suitable", verify: "Needs verification", unsuitable: "Unsuitable" };
+const CP_PERMISSION = { YES: "Yes, the pharmacy may give it", NO_DOCTOR_NEEDED: "No: a doctor is needed",
+                        UNKNOWN: "Not decided: open question", null: "Nothing to give now" };
+const CP_LIMIT = { met: "Met on recorded information", not_met: "Not met", verify: "To verify", general: "General conditions" };
+const cpDate = iso => iso ? day(String(iso).slice(0, 10)) : "–";
+const cpChf = value => typeof value === "number" ? `CHF ${value.toFixed(2)}` : "–";
+const cpList = items => items?.length ? el("ul", {}, ...items.map(item => el("li", {}, typeof item === "string" ? item : item))) : null;
+const cpLink = (url, text) => url ? el("a", { href: url, target: "_blank", rel: "noopener" }, text) : text;
+function cpTable(head, rows) {
+  return el("div", { className: "cp-table-wrap" }, el("table", { className: "cp-table" },
+    el("thead", {}, el("tr", {}, ...head.map(h => el("th", {}, t(h))))),
+    el("tbody", {}, ...rows.map(cells => el("tr", {}, ...cells.map(c => c instanceof Node ? el("td", {}, c)
+      : el("td", { className: typeof c === "object" && c?.num ? "num" : "" }, typeof c === "object" && c ? c.text : (c ?? "–"))))))));
+}
+
+function cpAssessment(d) {
+  const e = d.eligibility;
+  const dims = el("dl", { className: "cp-dims" },
+    el("dt", {}, t("Recommendation")), el("dd", {}, d.recommendation.map(r => `${r.component}: ${r.reason}`).join("; ") || "–"),
+    el("dt", {}, t("Pharmacy")), el("dd", {}, d.pharmacy_permission.map(p => t(CP_PERMISSION[p.pharmacy_allowed] || p.pharmacy_allowed)
+      + (p.doctor_reasons?.length ? ` (${p.doctor_reasons.join("; ")})` : "")).join("; ") || "–"),
+    el("dt", {}, t("Insurance (KLV)")), el("dd", {}, d.insurance_klv.map(i => i.insurance_status).join("; ") || "–"));
+  return el("div", { className: "cp-card" }, el("h3", {}, t("Eligibility")),
+    el("p", {}, el("span", { className: `cp-badge ${e.class}` }, t(CP_CLASS[e.class]))),
+    cpList(e.reasons), dims,
+    d.follow_up_questions.length ? el("div", { className: "cp-ask" }, el("strong", {}, t("Please answer in the form:")), cpList(d.follow_up_questions)) : null,
+    d.conflicts?.length ? el("div", { className: "cp-conflict" }, el("strong", {}, t("Conflicting information:")), cpList(d.conflicts)) : null,
+    el("details", {}, el("summary", {}, t("Always verify before vaccinating")), cpList(d.always_verify)),
+    el("p", { className: "cp-src" }, t("Professional verification is required before administration.")));
+}
+
+function cpProducts(d) {
+  const fact = (r, key) => r.facts[key]?.value ?? t("not stated");
+  const rows = d.products.map(r => [
+    el("strong", {}, r.product),
+    r.suitability ? el("span", { className: `cp-badge ${r.suitability}` }, t(CP_SUIT[r.suitability])) : "–",
+    fact(r, "dose_class"), fact(r, "technology"), fact(r, "min_age_months"), fact(r, "adjuvanted"),
+    r.composition ? (r.allergens_found.length ? r.allergens_found.join(", ") : t("none of the recorded allergies listed")) : t("no composition data"),
+    { text: cpChf(r.price_from_chf), num: true }]);
+  const cards = d.products.map(r => el("details", {},
+    el("summary", {}, `${r.product}${r.manufacturer ? ` · ${r.manufacturer}` : ""}${r.suitability ? ` · ${t(CP_SUIT[r.suitability])}` : ""}`),
+    cpList(r.reasons),
+    cpList(Object.values(r.facts).map(f => el("span", {}, el("strong", {}, `${t(f.label)}: `), String(f.value), " ",
+      el("span", { className: "cp-src", title: f.quote || "" }, `[${f.source}]`)))),
+    r.not_stated.length ? el("p", {}, t("Not stated in the verified sources:"), " ", r.not_stated.join(", ")) : null,
+    el("p", {}, el("strong", {}, t("Composition (allergy database):")), " ",
+      r.composition ? r.composition.join(", ") || "–" : t("no data – not the same as allergen-free")),
+    r.composition_source?.formulation ? el("p", { className: "cp-src" }, r.composition_source.formulation) : null,
+    cpList(r.notes),
+    el("p", { className: "cp-src" }, ...r.sources.flatMap(s => [cpLink(s.url, `${s.id}: ${s.title}`), ` (${s.version}) `]))));
+  return el("div", { className: "cp-card" }, el("h3", {}, t("Vaccine products")),
+    d.key_differences.length ? el("div", {}, el("strong", {}, t("Key differences:")),
+      cpList(d.key_differences.map(k => el("span", {}, el("strong", {}, `${t(k.topic)}: `), k.text)))) : null,
+    d.recommendation ? el("p", {}, el("strong", {}, t("Source-based preference:")), " ",
+      `${d.recommendation.products.join(", ")} – ${d.recommendation.reason} `, cpLink(d.recommendation.source.url, `[${d.recommendation.source.title}]`),
+      el("br"), el("span", { className: "cp-src" }, d.recommendation.note)) : null,
+    cpTable(["Product", "Suitability", "Dose", "Technology", "Approved from", "Adjuvant", "Person's allergens", "SL price"], rows),
+    ...cards);
+}
+
+function cpReimbursement(d) {
+  const s = d.source;
+  const rows = d.products.map(p => {
+    if (!p.found) return [el("strong", {}, p.product), p.note, "–", "–", "–", "–", cpLink(p.official_link, t("BAG SL"))];
+    const pack = p.packs[0];
+    return [el("strong", {}, p.product), pack.pack, { text: cpChf(pack.public_price_chf), num: true },
+      pack.sl_status || t("not stated"), p.limitation_summary,
+      `${cpDate(pack.listed_from)} – ${pack.listed_until ? cpDate(pack.listed_until) : t("open")}`,
+      cpLink(p.official_link, t("BAG SL"))];
+  });
+  const cards = d.products.filter(p => p.found).map(p => el("details", {}, el("summary", {}, `${p.product} – ${cpChf(p.single_dose_price_chf)}`),
+    cpTable(["Pack", "Price", "Price valid from", "Status", "Cost share", "Reimbursed until", "GTIN"],
+      p.packs.map(k => [k.pack + (k.partial_pack ? ` (${t("partial pack")})` : ""), { text: cpChf(k.public_price_chf), num: true },
+        cpDate(k.price_valid_from), `${k.sl_status || "–"} / ${k.listing_status || "–"}`,
+        k.cost_share_percent != null ? `${k.cost_share_percent} %` : "–", cpDate(k.reimbursement_until), k.gtin || "–"])),
+    ...p.packs[0].limitations.filter(l => l.kind !== "pack").map(l => el("div", { className: l.kind === "specific" ? "cp-ask" : "" },
+      el("strong", {}, `${t("Limitation")} ${l.id}${l.valid_until ? ` (${cpDate(l.valid_from)} – ${cpDate(l.valid_until)})` : ""}: `),
+      l.check ? el("span", {}, el("strong", {}, t(CP_LIMIT[l.check.result] || l.check.result)), ` – ${l.check.text}`) : null,
+      el("p", { className: "cp-src" }, l.text || t("no text")))),
+    p.packs[0].holder ? el("p", { className: "cp-src" }, `${t("Authorisation holder")}: ${p.packs[0].holder} · ${t("Dossier")} ${p.packs[0].dossier || "–"}`) : null));
+  return el("div", { className: "cp-card" }, el("h3", {}, t("BAG Spezialitätenliste")),
+    el("p", { className: "cp-src" }, cpLink(s.url, s.title), ` · ${t("release")} ${cpDate(s.release)} · ${t("retrieved")} ${cpDate(s.retrieved)}`),
+    ...s.warnings.map(w => el("p", { className: "cp-warn" }, w)),
+    cpTable(["Product", "Pack", "Public price", "SL status", "Limitation", "Listed", "Source"], rows),
+    ...cards,
+    d.insurance_klv ? el("p", {}, el("strong", {}, t("Insurance (KLV) for this vaccination:")), " ", d.insurance_klv.map(i => i.insurance_status).join("; ")) : null,
+    cpList(d.cost_notes));
+}
+
+function copilotCards(cards) {
+  const draw = { assessment: cpAssessment, products: cpProducts, reimbursement: cpReimbursement };
+  return cards.filter(c => draw[c.type]).map(c => {
+    try { return draw[c.type](c.data); }
+    catch { return el("div", { className: "cp-card cp-warn" }, t("This table could not be shown.")); }
+  });
+}
+
+$("chat-open").onclick = () => { $("chat").hidden = false; $("chat-open").hidden = true; $("chat-input").focus(); };
+$("chat-close").onclick = () => { $("chat").hidden = true; $("chat-open").hidden = false; $("chat-open").focus(); };
+$("chat-clear").onclick = () => { resetChat(true); $("chat-input").focus(); };
+$("chat-form").onsubmit = sendChat;
+$("chat-input").onkeydown = event => {
+  if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); $("chat-form").requestSubmit(); }
+};
+
+// --- Pamii: the assistant's mascot. Only looks: it reads the chat's state, never changes it ---
+const PAMII_COLORS = { o: "#0e3a5c", b: "#2f7de1", l: "#8cc2ff", s: "#0b2540", t: "#17b3a3", w: "#ffffff",
+                       g: "#d3e4f1", h: "#bfeee8", k: "#2a5c8a" };
+const PAMII_HEAD = [
+  "......oooooooo......", "....oolbbbbbbboo....", "...olbbbbbbbbbbbo...", "..obbbbbbbbbbbbbbo..",
+  "..obssssssssssssbo..", ".obssssssssssssssbo.", "tobssssssssssssssbot", "tobssssssssssssssbot",
+  "tobssssssssssssssbot", ".obssssssssssssssbo.", "..obssssssssssssbo..", "...obbbbbbbbbbbbo...",
+];
+const PAMII_BODY = [
+  "......oooooooo......", ".....oowwbbwwoo.....", "....owwwwbbwwwwo....", "...owwwwwgwwwwwwo...",
+  "...owwwwwgwwwwwwo...", "...owwwwwgwwwwwwo...", "...owwwwwgwwwwwwo...", "...ogwwwwwwwwwwgo...",
+  "...oooooooooooooo...", ".....okko..okko.....", ".....oooo..oooo.....",
+];
+const PAMII_CROSS = [[13, 15], [12, 16], [13, 16], [14, 16], [13, 17]];
+const PAMII_ARM_L = ["..oo", ".owo", "owwo", "owwo", "owwo", "ohho", ".oo."];
+const PAMII_ARM_R = ["oo..", "owo.", "owwo", "owwo", "owwo", "ohho", ".oo."];
+// [x, y, width, height, colour]
+const PAMII_FACE = {
+  "eyes-open": [[6, 5, 2, 3], [12, 5, 2, 3], [6, 5, 1, 1, "#fff"], [12, 5, 1, 1, "#fff"]],
+  "eyes-blink": [[6, 7, 2, 1], [12, 7, 2, 1]],
+  "eyes-happy": [[5, 7], [6, 6], [7, 6], [8, 7], [11, 7], [12, 6], [13, 6], [14, 7]],
+  "eyes-think": [[7, 5, 2, 2], [13, 5, 2, 2]],
+  "mouth-smile": [[8, 9], [11, 9], [9, 10, 2, 1]],
+  "mouth-open": [[8, 9, 4, 1], [9, 10, 2, 1]],
+  "mouth-flat": [[9, 10, 2, 1]],
+  "cheeks": [[4, 9, 1, 1, "#2bd4c4"], [15, 9, 1, 1, "#2bd4c4"]],
+};
+
+function svgNode(tag, attrs = {}, ...children) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+// 0.02 more than a pixel: no hairline gaps between neighbours
+const pamiiPixel = (x, y, fill, w = 1, h = 1) => svgNode("rect", { x, y, width: w + .02, height: h + .02, fill });
+const pamiiSprite = (grid, ox, oy) => grid.flatMap((row, y) =>
+  [...row].flatMap((key, x) => key === "." ? [] : [pamiiPixel(ox + x, oy + y, PAMII_COLORS[key])]));
+const pamiiFace = name => svgNode("g", { class: `f ${name}` },
+  ...PAMII_FACE[name].map(([x, y, w = 1, h = 1, fill = "#6ff7ee"]) => pamiiPixel(x, y, fill, w, h)));
+
+// The head only, not animated: next to the chat title and every answer
+function pamiiAvatar() {
+  return svgNode("svg", { viewBox: "0 0 20 13", class: "pamii-avatar",
+    "shape-rendering": "crispEdges", "aria-hidden": "true", focusable: "false" },
+    ...pamiiSprite(PAMII_HEAD, 0, 0), pamiiFace("eyes-open"), pamiiFace("mouth-smile"));
+}
+
+// The whole Pamii. Draw order: body, cross, arms in front of the body, head, face
+function pamiiMascot() {
+  return svgNode("svg", { viewBox: "0 0 24 28", class: "pamii", "data-face": "idle",
+    "shape-rendering": "crispEdges", "aria-hidden": "true", focusable: "false" },
+    svgNode("ellipse", { class: "shadow", cx: 12, cy: 26.6, rx: 6.5, ry: 1.1, fill: "#0e3a5c", opacity: ".18" }),
+    svgNode("g", { class: "bob" }, svgNode("g", { transform: "translate(2,2)" },
+      svgNode("g", { class: "body" }, ...pamiiSprite(PAMII_BODY, 0, 12),
+        ...PAMII_CROSS.map(([x, y]) => pamiiPixel(x, y, PAMII_COLORS.t))),
+      svgNode("g", { class: "arm-l" }, ...pamiiSprite(PAMII_ARM_L, 1, 14)),
+      svgNode("g", { class: "arm-r" }, ...pamiiSprite(PAMII_ARM_R, 15, 14)),
+      svgNode("g", { class: "head" }, ...pamiiSprite(PAMII_HEAD, 0, 0),
+        ...["eyes-open", "eyes-blink", "eyes-happy", "eyes-think", "mouth-smile", "mouth-open", "mouth-flat", "cheeks"].map(pamiiFace)))),
+    svgNode("g", { class: "think" },
+      svgNode("rect", { x: 19, y: 3, width: 1.4, height: 1.4, fill: PAMII_COLORS.t }),
+      svgNode("rect", { x: 21, y: 1.2, width: 1.4, height: 1.4, fill: PAMII_COLORS.t }),
+      svgNode("rect", { x: 23, y: -0.6, width: 1, height: 1, fill: PAMII_COLORS.t })));
+}
+
+// Puts Pamii into the open button. The button keeps its own click handler: Pamii hops, then it runs
+function pamiiButton(button) {
+  const svg = pamiiMascot();
+  button.prepend(svg);
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timers = {};
+  let pending = false, opening = false;
+  // A one-off animation (wave, hop) starts again from its beginning
+  const replay = (name, ms) => {
+    svg.classList.remove(name);
+    void svg.getBoundingClientRect();
+    svg.classList.add(name);
+    clearTimeout(timers[name]);
+    timers[name] = setTimeout(() => svg.classList.remove(name), ms);
+  };
+  const face = (name, ms) => {
+    svg.dataset.face = name;
+    clearTimeout(timers.face);
+    if (ms) timers.face = setTimeout(() => { svg.dataset.face = pending ? "think" : "idle"; }, ms);
+  };
+  const blink = () => setTimeout(() => {
+    if (svg.dataset.face === "idle") {
+      const once = () => { svg.dataset.blink = ""; setTimeout(() => delete svg.dataset.blink, 140); };
+      once();
+      if (Math.random() < .25) setTimeout(once, 300);
+    }
+    blink();
+  }, 2800 + Math.random() * 3500);
+  blink();
+
+  const open = button.onclick;
+  button.onclick = event => {
+    if (opening) return;
+    if (still()) { face("happy", 1100); open.call(button, event); return; }
+    opening = true;
+    replay("hop", 600);
+    replay("wave", 1100);
+    face("happy", 1100);
+    setTimeout(() => { opening = false; open.call(button, event); }, 600);
+  };
+  button.addEventListener("pointerenter", event => { if (event.pointerType !== "touch") replay("wave", 1100); });
+  button.addEventListener("focus", () => { if (button.matches(":focus-visible")) replay("wave", 1100); });
+
+  // A question is pending while Send is off but the box is not (an ended conversation turns both off)
+  const watch = () => {
+    const now = $("chat-send").disabled && !$("chat-input").disabled;
+    if (now === pending) return;
+    pending = now;
+    if (pending) { face("think"); return; }
+    const last = [...$("chat-log").querySelectorAll(".msg.bot")].pop();
+    if (!last || last.classList.contains("failed") || last.classList.contains("waiting")) { face("idle"); return; }
+    face("happy", 1300);
+    if ($("chat").hidden && !still()) replay("hop", 600);
+  };
+  const observer = new MutationObserver(watch);
+  for (const id of ["chat-send", "chat-input"]) observer.observe($(id), { attributes: true, attributeFilter: ["disabled"] });
+}
+
+pamiiButton($("chat-open"));
+$("chat-title").prepend(pamiiAvatar());
+$("chat-log").style.setProperty("--pamii-avatar",
+  `url("data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(pamiiAvatar()))}")`);
+
+fetch("/api/setup").then(response => response.json()).then(data => {
+  setup = data;
+  $("canton").append(label(el("option", { value: "" }), "Choose a canton"),
+    ...setup.cantons.map(c => el("option", { value: c.code }, `${c.name} (${c.code})`)));
+  $("set-canton").append(label(el("option", { value: "" }), "Choose a canton"),
+    ...setup.cantons.map(c => el("option", { value: c.code }, `${c.name} (${c.code})`)));
+  $("set-canton").value = localStorage.getItem("pharmacyCanton") || "";
+  $("allergies").append(...setup.allergies.map(item => el("label", { className: "tick" },
+    el("input", { type: "checkbox", value: item.code }), label(el("span"), item.name))));
+  $("vaccines").append(...setup.vaccines.map(name => el("label", { className: "tick" },
+    el("input", { type: "checkbox", value: name, defaultChecked: !OPTIONAL_VACCINES.includes(name) }), label(el("span"), name))));
+  reset();
+  setLanguage(language);
+  loadPrices();
+  $("chat-open").hidden = !setup.chat;
+}).catch(() => { $("error").hidden = false; $("error").textContent = "No connection to the server. Start UI/server.py and try again."; });
+</script>
+</body>
+</html>

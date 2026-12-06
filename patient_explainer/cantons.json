@@ -1,0 +1,31 @@
+{
+  "_comment": "Canton names for the patient sheet. The engine sends only the code, so no free text reaches the patient.",
+  "cantons": {
+    "AG": {"de": "Aargau", "fr": "Argovie", "en": "Aargau", "it": "Argovia"},
+    "AI": {"de": "Appenzell Innerrhoden", "fr": "Appenzell Rhodes-Intérieures", "en": "Appenzell Innerrhoden", "it": "Appenzello Interno"},
+    "AR": {"de": "Appenzell Ausserrhoden", "fr": "Appenzell Rhodes-Extérieures", "en": "Appenzell Ausserrhoden", "it": "Appenzello Esterno"},
+    "BE": {"de": "Bern", "fr": "Berne", "en": "Bern", "it": "Berna"},
+    "BL": {"de": "Basel-Landschaft", "fr": "Bâle-Campagne", "en": "Basel-Landschaft", "it": "Basilea Campagna"},
+    "BS": {"de": "Basel-Stadt", "fr": "Bâle-Ville", "en": "Basel-Stadt", "it": "Basilea Città"},
+    "FR": {"de": "Freiburg", "fr": "Fribourg", "en": "Fribourg", "it": "Friburgo"},
+    "GE": {"de": "Genf", "fr": "Genève", "en": "Geneva", "it": "Ginevra"},
+    "GL": {"de": "Glarus", "fr": "Glaris", "en": "Glarus", "it": "Glarona"},
+    "GR": {"de": "Graubünden", "fr": "Grisons", "en": "Graubünden", "it": "Grigioni"},
+    "JU": {"de": "Jura", "fr": "Jura", "en": "Jura", "it": "Giura"},
+    "LU": {"de": "Luzern", "fr": "Lucerne", "en": "Lucerne", "it": "Lucerna"},
+    "NE": {"de": "Neuenburg", "fr": "Neuchâtel", "en": "Neuchâtel", "it": "Neuchâtel"},
+    "NW": {"de": "Nidwalden", "fr": "Nidwald", "en": "Nidwalden", "it": "Nidvaldo"},
+    "OW": {"de": "Obwalden", "fr": "Obwald", "en": "Obwalden", "it": "Obvaldo"},
+    "SG": {"de": "St. Gallen", "fr": "Saint-Gall", "en": "St. Gallen", "it": "San Gallo"},
+    "SH": {"de": "Schaffhausen", "fr": "Schaffhouse", "en": "Schaffhausen", "it": "Sciaffusa"},
+    "SO": {"de": "Solothurn", "fr": "Soleure", "en": "Solothurn", "it": "Soletta"},
+    "SZ": {"de": "Schwyz", "fr": "Schwytz", "en": "Schwyz", "it": "Svitto"},
+    "TG": {"de": "Thurgau", "fr": "Thurgovie", "en": "Thurgau", "it": "Turgovia"},
+    "TI": {"de": "Tessin", "fr": "Tessin", "en": "Ticino", "it": "Ticino"},
+    "UR": {"de": "Uri", "fr": "Uri", "en": "Uri", "it": "Uri"},
+    "VD": {"de": "Waadt", "fr": "Vaud", "en": "Vaud", "it": "Vaud"},
+    "VS": {"de": "Wallis", "fr": "Valais", "en": "Valais", "it": "Vallese"},
+    "ZG": {"de": "Zug", "fr": "Zoug", "en": "Zug", "it": "Zugo"},
+    "ZH": {"de": "Zürich", "fr": "Zurich", "en": "Zurich", "it": "Zurigo"}
+  }
+}

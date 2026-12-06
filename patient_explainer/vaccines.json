@@ -1,0 +1,420 @@
+{
+  "_comment": "Generic (non-brand) vaccine names, one-line descriptions and side effects for the patient explainer. Descriptions and side effects were checked against the Infovac pages in 'infovac' (approved source L01, German and French pages read on 2026-12-05; the 'updated' dates are the ones shown on the pages). Re-check when Infovac updates a page. Never put product or brand names here (requirement R7).",
+  "_source": {
+    "id": "L01",
+    "doc": "Infovac – Swiss vaccination information",
+    "url": "https://www.infovac.ch"
+  },
+  "vaccines": {
+    "influenza": {
+      "verified": true,
+      "name": {
+        "de": "Grippe (Influenza)",
+        "fr": "Grippe (influenza)",
+        "en": "Flu (influenza)",
+        "it": "Influenza"
+      },
+      "about": {
+        "de": "Eine Virusinfektion der Atemwege. Sie kann vor allem bei älteren Menschen schwer verlaufen.",
+        "fr": "Une infection virale des voies respiratoires. Elle peut être grave, surtout chez les personnes âgées.",
+        "en": "A viral infection of the airways. It can be serious, especially in older people.",
+        "it": "Un'infezione virale delle vie respiratorie. Può essere grave, soprattutto nelle persone anziane."
+      },
+      "side_effects": {
+        "de": "Häufig eine leichte Reaktion an der Einstichstelle (bei 10 bis 40 von 100 Personen), bis zu zwei Tage lang. Manchmal leichtes Fieber, Kopf-, Muskel- oder Gelenkschmerzen (5 bis 10 von 100). Schwere allergische Reaktionen sind sehr selten (weniger als 1 von 10 000).",
+        "fr": "Souvent une légère réaction au point d'injection (chez 10 à 40 personnes sur 100), jusqu'à deux jours. Parfois une légère fièvre, des maux de tête, des douleurs musculaires ou articulaires (5 à 10 sur 100). Les réactions allergiques graves sont très rares (moins de 1 sur 10 000).",
+        "en": "Often a mild reaction where the injection was given (10 to 40 in 100 people), for up to two days. Sometimes mild fever, headache, aching muscles or joints (5 to 10 in 100). Severe allergic reactions are very rare (fewer than 1 in 10,000).",
+        "it": "Spesso una lieve reazione nel punto dell'iniezione (in 10-40 persone su 100), fino a due giorni. A volte febbre leggera, mal di testa, dolori muscolari o articolari (5-10 su 100). Le reazioni allergiche gravi sono molto rare (meno di 1 su 10 000)."
+      },
+      "disease_risk": {
+        "de": "Die Grippe kann zu einer Lungenentzündung führen, Herz- oder Lungenkrankheiten verschlimmern und einen Spitalaufenthalt nötig machen. Das Risiko ist am höchsten für Menschen ab 65 Jahren, Schwangere und Menschen mit einer chronischen Krankheit. In der Schweiz führt die Grippe jeden Winter zu mehreren tausend Spitalaufenthalten.",
+        "fr": "La grippe peut entraîner une pneumonie, aggraver une maladie du cœur ou des poumons et rendre une hospitalisation nécessaire. Le risque est le plus élevé pour les personnes de 65 ans et plus, les femmes enceintes et les personnes atteintes d'une maladie chronique. En Suisse, la grippe entraîne chaque hiver plusieurs milliers d'hospitalisations.",
+        "en": "Flu can lead to pneumonia, worsen heart or lung disease and make a hospital stay necessary. The risk is highest for people aged 65 and over, pregnant women and people with a chronic illness. In Switzerland, flu leads to several thousand hospital stays every winter.",
+        "it": "L'influenza può causare una polmonite, peggiorare malattie del cuore o dei polmoni e rendere necessario un ricovero in ospedale. Il rischio è più alto per le persone dai 65 anni, le donne incinte e le persone con una malattia cronica. In Svizzera l'influenza causa ogni inverno diverse migliaia di ricoveri."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/grippe",
+        "de_updated": "2026-10-06",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/grippe",
+        "fr_updated": "2026-10-06"
+      }
+    },
+    "covid19": {
+      "verified": true,
+      "name": {
+        "de": "COVID-19",
+        "fr": "COVID-19",
+        "en": "COVID-19",
+        "it": "COVID-19"
+      },
+      "about": {
+        "de": "Eine Krankheit durch das Coronavirus SARS-CoV-2. Die Impfung soll vor einem schweren Verlauf schützen.",
+        "fr": "Une maladie provoquée par le coronavirus SARS-CoV-2. Le vaccin doit protéger contre une forme grave.",
+        "en": "A disease caused by the coronavirus SARS-CoV-2. The vaccine is meant to protect against a severe course.",
+        "it": "Una malattia causata dal coronavirus SARS-CoV-2. Il vaccino deve proteggere da un decorso grave."
+      },
+      "side_effects": {
+        "de": "In den Tagen nach der Impfung möglich: Schmerzen, Rötung oder Schwellung an der Einstichstelle, Kopfschmerzen, Müdigkeit, Muskel- oder Gelenkschmerzen, Schüttelfrost oder Fieber. Schwere allergische Reaktionen wurden bei einem der Impfstoffe bei etwa 1 von 100 000 Personen beobachtet.",
+        "fr": "Possibles dans les jours qui suivent : douleur, rougeur ou gonflement au point d'injection, maux de tête, fatigue, douleurs musculaires ou articulaires, frissons ou fièvre. Des réactions allergiques graves ont été observées chez environ 1 personne sur 100 000 avec l'un des vaccins.",
+        "en": "Possible in the days after: pain, redness or swelling where the injection was given, headache, tiredness, aching muscles or joints, chills or fever. Severe allergic reactions were seen in about 1 in 100,000 people with one of the vaccines.",
+        "it": "Possibili nei giorni successivi: dolore, arrossamento o gonfiore nel punto dell'iniezione, mal di testa, stanchezza, dolori muscolari o articolari, brividi o febbre. Reazioni allergiche gravi sono state osservate in circa 1 persona su 100 000 con uno dei vaccini."
+      },
+      "disease_risk": {
+        "de": "Bei den meisten Menschen verläuft COVID-19 mild. Bei Menschen ab 65 Jahren und Menschen mit bestimmten chronischen Krankheiten kann es zu einer Lungenentzündung, einem Spitalaufenthalt oder zum Tod führen. Beschwerden können Wochen oder Monate andauern (Long COVID).",
+        "fr": "Chez la plupart des gens, le COVID-19 est bénin. Chez les personnes de 65 ans et plus et celles atteintes de certaines maladies chroniques, il peut entraîner une pneumonie, une hospitalisation ou le décès. Les symptômes peuvent durer des semaines ou des mois (COVID long).",
+        "en": "For most people COVID-19 is mild. In people aged 65 and over and people with certain chronic illnesses it can lead to pneumonia, a hospital stay or death. Symptoms can last for weeks or months (long COVID).",
+        "it": "Nella maggior parte delle persone il COVID-19 ha un decorso lieve. Nelle persone dai 65 anni e in quelle con determinate malattie croniche può causare una polmonite, un ricovero in ospedale o la morte. I disturbi possono durare settimane o mesi (long COVID)."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/coronavirus-covid-19",
+        "de_updated": "2026-10-27",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/coronavirus-covid-19",
+        "fr_updated": "2026-10-27"
+      }
+    },
+    "tbe": {
+      "verified": true,
+      "name": {
+        "de": "Zeckenenzephalitis (FSME)",
+        "fr": "Encéphalite à tiques (FSME)",
+        "en": "Tick-borne encephalitis (TBE)",
+        "it": "Encefalite da zecche (FSME)"
+      },
+      "about": {
+        "de": "Eine Virusinfektion, die durch Zeckenstiche übertragen wird. Sie kann Hirnhäute und Gehirn entzünden.",
+        "fr": "Une infection virale transmise par les piqûres de tiques. Elle peut provoquer une inflammation des méninges et du cerveau.",
+        "en": "A viral infection passed on by tick bites. It can cause inflammation of the brain and its lining.",
+        "it": "Un'infezione virale trasmessa dalle punture di zecca. Può infiammare le meningi e il cervello."
+      },
+      "side_effects": {
+        "de": "Wird im Allgemeinen gut vertragen. Etwa 1 von 3 Personen hat Rötung, eine kleine Schwellung oder Schmerzen an der Einstichstelle. Möglich sind Kopfschmerzen, Müdigkeit und Muskelschmerzen. Fieber ist selten. Schwere allergische Reaktionen: 1 bis 2 pro 1 Million Dosen.",
+        "fr": "En général bien toléré. Environ 1 personne sur 3 a une rougeur, un léger gonflement ou une douleur au point d'injection. Maux de tête, fatigue et douleurs musculaires sont possibles. La fièvre est rare. Réactions allergiques graves : 1 à 2 pour 1 million de doses.",
+        "en": "Usually well tolerated. About 1 in 3 people get redness, slight swelling or pain where the injection was given. Headache, tiredness and aching muscles are possible. Fever is rare. Severe allergic reactions: 1 to 2 in 1 million doses.",
+        "it": "In genere ben tollerato. Circa 1 persona su 3 ha arrossamento, un leggero gonfiore o dolore nel punto dell'iniezione. Sono possibili mal di testa, stanchezza e dolori muscolari. La febbre è rara. Reazioni allergiche gravi: 1-2 per 1 milione di dosi."
+      },
+      "disease_risk": {
+        "de": "Die meisten Ansteckungen verlaufen ohne oder mit leichten Beschwerden. Entzünden sich Hirnhäute oder Gehirn, ist ein Spitalaufenthalt nötig, und es können bleibende Schäden wie Lähmungen, Kopfschmerzen oder Konzentrationsstörungen zurückbleiben. Gegen das Virus selbst gibt es kein Medikament. In der Schweiz besteht das Risiko fast im ganzen Land.",
+        "fr": "La plupart des infections ne provoquent pas de symptômes ou seulement des symptômes légers. Si les méninges ou le cerveau s'enflamment, une hospitalisation est nécessaire et des séquelles durables comme des paralysies, des maux de tête ou des troubles de la concentration peuvent rester. Il n'existe pas de médicament contre le virus lui-même. En Suisse, le risque existe dans presque tout le pays.",
+        "en": "Most infections cause no or only mild symptoms. If the brain or its lining becomes inflamed, a hospital stay is needed, and lasting problems such as paralysis, headaches or difficulty concentrating can remain. There is no medicine against the virus itself. In Switzerland, the risk exists in almost the whole country.",
+        "it": "La maggior parte delle infezioni non causa disturbi o solo disturbi lievi. Se le meningi o il cervello si infiammano, è necessario un ricovero in ospedale e possono restare danni permanenti come paralisi, mal di testa o difficoltà di concentrazione. Non esiste un medicamento contro il virus stesso. In Svizzera il rischio esiste in quasi tutto il Paese."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/zeckenencephalitis-fsme",
+        "de_updated": "2026-08-22",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/meningo-encephalite-a-tiques",
+        "fr_updated": "2026-08-22"
+      }
+    },
+    "shingles": {
+      "verified": true,
+      "name": {
+        "de": "Gürtelrose (Herpes zoster)",
+        "fr": "Zona (herpès zoster)",
+        "en": "Shingles (herpes zoster)",
+        "it": "Fuoco di Sant'Antonio (herpes zoster)"
+      },
+      "about": {
+        "de": "Ein schmerzhafter Hautausschlag. Er entsteht, wenn das Windpocken-Virus im Körper wieder aktiv wird.",
+        "fr": "Une éruption cutanée douloureuse. Elle apparaît quand le virus de la varicelle se réactive dans le corps.",
+        "en": "A painful skin rash. It appears when the chickenpox virus becomes active again in the body.",
+        "it": "Un'eruzione cutanea dolorosa. Compare quando il virus della varicella si riattiva nel corpo."
+      },
+      "side_effects": {
+        "de": "Reaktionen sind häufiger als bei den meisten Impfstoffen; die Impfung ist aber sehr sicher. An der Einstichstelle: Schmerzen (83 von 100), Rötung (29 von 100), Schwellung (15 von 100). Müdigkeit (48 von 100), Muskelschmerzen (41 von 100), Kopfschmerzen (37 von 100), Fieber (17 von 100).",
+        "fr": "Les réactions sont plus fréquentes qu'avec la plupart des vaccins, mais le vaccin est très sûr. Au point d'injection : douleur (83 sur 100), rougeur (29 sur 100), gonflement (15 sur 100). Fatigue (48 sur 100), douleurs musculaires (41 sur 100), maux de tête (37 sur 100), fièvre (17 sur 100).",
+        "en": "Reactions are more frequent than with most vaccines, but the vaccine is very safe. Where the injection was given: pain (83 in 100), redness (29 in 100), swelling (15 in 100). Tiredness (48 in 100), aching muscles (41 in 100), headache (37 in 100), fever (17 in 100).",
+        "it": "Le reazioni sono più frequenti che con la maggior parte dei vaccini, ma il vaccino è molto sicuro. Nel punto dell'iniezione: dolore (83 su 100), arrossamento (29 su 100), gonfiore (15 su 100). Stanchezza (48 su 100), dolori muscolari (41 su 100), mal di testa (37 su 100), febbre (17 su 100)."
+      },
+      "disease_risk": {
+        "de": "Etwa 1 von 3 Menschen erkrankt im Lauf des Lebens an Gürtelrose, mit zunehmendem Alter häufiger. Bei älteren Menschen können die Nervenschmerzen nach dem Abheilen des Ausschlags Monate oder Jahre andauern. Eine Gürtelrose am Auge kann das Sehvermögen schädigen.",
+        "fr": "Environ 1 personne sur 3 a un zona au cours de sa vie, plus souvent avec l'âge. Chez les personnes âgées, les douleurs nerveuses peuvent durer des mois ou des années après la guérison de l'éruption. Un zona près de l'œil peut abîmer la vue.",
+        "en": "About 1 in 3 people get shingles during their life, more often with age. In older people the nerve pain can last for months or years after the rash has healed. Shingles near the eye can harm the eyesight.",
+        "it": "Circa 1 persona su 3 si ammala di fuoco di Sant'Antonio nel corso della vita, più spesso con l'età. Nelle persone anziane i dolori ai nervi possono durare mesi o anni dopo la guarigione dell'eruzione. Vicino all'occhio può danneggiare la vista."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/guertelrose-herpes-zoster",
+        "de_updated": "2026-08-22",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/zona-herpes-zoster",
+        "fr_updated": "2026-10-31"
+      }
+    },
+    "dt": {
+      "verified": true,
+      "name": {
+        "de": "Diphtherie und Starrkrampf (Tetanus)",
+        "fr": "Diphtérie et tétanos",
+        "en": "Diphtheria and tetanus",
+        "it": "Difterite e tetano"
+      },
+      "about": {
+        "de": "Schwere bakterielle Erkrankungen. Der Schutz muss mit Auffrischimpfungen erhalten werden.",
+        "fr": "Des maladies bactériennes graves. La protection doit être maintenue par des rappels.",
+        "en": "Serious bacterial diseases. Protection has to be kept up with booster doses.",
+        "it": "Malattie batteriche gravi. La protezione va mantenuta con dosi di richiamo."
+      },
+      "side_effects": {
+        "de": "Am häufigsten eine Entzündung an der Einstichstelle (Rötung, Schmerzen). 5 bis 15 von 100 Personen haben eine vorübergehende Reaktion an der Einstichstelle oder Fieber, meist unter 39 °C. Schwere Reaktionen sind äusserst selten (weniger als 1 von 1 Million).",
+        "fr": "Le plus souvent une inflammation au point d'injection (rougeur, douleur). 5 à 15 personnes sur 100 ont une réaction passagère au point d'injection ou de la fièvre, en général inférieure à 39 °C. Les réactions graves sont extrêmement rares (moins de 1 sur 1 million).",
+        "en": "Most often an inflammation where the injection was given (redness, pain). 5 to 15 in 100 people get a short reaction where the injection was given or fever, usually below 39 °C. Severe reactions are extremely rare (fewer than 1 in 1 million).",
+        "it": "Più spesso un'infiammazione nel punto dell'iniezione (arrossamento, dolore). 5-15 persone su 100 hanno una reazione passeggera nel punto dell'iniezione o febbre, di solito sotto i 39 °C. Le reazioni gravi sono estremamente rare (meno di 1 su 1 milione)."
+      },
+      "disease_risk": {
+        "de": "Tetanusbakterien leben in der Erde und können über kleine Wunden in den Körper gelangen. Tetanus verursacht schmerzhafte Muskelkrämpfe und kann trotz Intensivpflege tödlich sein. Diphtherie ist in der Schweiz selten, kommt aber noch vor. Sie kann die Atemwege verschliessen und das Herz schädigen. Ohne Auffrischimpfungen nimmt der Schutz mit den Jahren ab.",
+        "fr": "Les bactéries du tétanos vivent dans la terre et peuvent entrer dans le corps par de petites plaies. Le tétanos provoque des contractures musculaires douloureuses et peut être mortel malgré les soins intensifs. La diphtérie est rare en Suisse, mais existe encore. Elle peut obstruer les voies respiratoires et endommager le cœur. Sans rappels, la protection diminue au fil des ans.",
+        "en": "Tetanus bacteria live in soil and can enter the body through small wounds. Tetanus causes painful muscle cramps and can be fatal even with intensive care. Diphtheria is rare in Switzerland but still occurs. It can block the airways and damage the heart. Without booster doses, the protection decreases over the years.",
+        "it": "I batteri del tetano vivono nella terra e possono entrare nel corpo attraverso piccole ferite. Il tetano provoca dolorosi crampi muscolari e può essere mortale nonostante le cure intensive. La difterite è rara in Svizzera, ma è ancora presente. Può ostruire le vie respiratorie e danneggiare il cuore. Senza richiami, la protezione diminuisce con gli anni."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/tetanus",
+        "de_updated": "2026-11-02",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/tetanos",
+        "fr_updated": "2026-11-02"
+      }
+    },
+    "dtp": {
+      "verified": true,
+      "name": {
+        "de": "Diphtherie, Starrkrampf (Tetanus) und Keuchhusten (Pertussis)",
+        "fr": "Diphtérie, tétanos et coqueluche",
+        "en": "Diphtheria, tetanus and whooping cough (pertussis)",
+        "it": "Difterite, tetano e pertosse"
+      },
+      "about": {
+        "de": "Schwere bakterielle Erkrankungen. Der Schutz muss mit Auffrischimpfungen erhalten werden.",
+        "fr": "Des maladies bactériennes graves. La protection doit être maintenue par des rappels.",
+        "en": "Serious bacterial diseases. Protection has to be kept up with booster doses.",
+        "it": "Malattie batteriche gravi. La protezione va mantenuta con dosi di richiamo."
+      },
+      "side_effects": {
+        "de": "Am häufigsten eine Entzündung an der Einstichstelle (Rötung, Schmerzen). 5 bis 15 von 100 Personen haben eine vorübergehende Reaktion an der Einstichstelle oder Fieber, meist unter 39 °C. Schwere Reaktionen sind äusserst selten (weniger als 1 von 1 Million).",
+        "fr": "Le plus souvent une inflammation au point d'injection (rougeur, douleur). 5 à 15 personnes sur 100 ont une réaction passagère au point d'injection ou de la fièvre, en général inférieure à 39 °C. Les réactions graves sont extrêmement rares (moins de 1 sur 1 million).",
+        "en": "Most often an inflammation where the injection was given (redness, pain). 5 to 15 in 100 people get a short reaction where the injection was given or fever, usually below 39 °C. Severe reactions are extremely rare (fewer than 1 in 1 million).",
+        "it": "Più spesso un'infiammazione nel punto dell'iniezione (arrossamento, dolore). 5-15 persone su 100 hanno una reazione passeggera nel punto dell'iniezione o febbre, di solito sotto i 39 °C. Le reazioni gravi sono estremamente rare (meno di 1 su 1 milione)."
+      },
+      "disease_risk": {
+        "de": "Tetanusbakterien leben in der Erde und können über kleine Wunden in den Körper gelangen. Tetanus verursacht schmerzhafte Muskelkrämpfe und kann trotz Intensivpflege tödlich sein. Diphtherie ist in der Schweiz selten, kommt aber noch vor. Sie kann die Atemwege verschliessen und das Herz schädigen. Keuchhusten verursacht Hustenanfälle, die wochenlang dauern können. Für Säuglinge kann er lebensgefährlich sein; sie werden oft von Erwachsenen in ihrer Umgebung angesteckt. Ohne Auffrischimpfungen nimmt der Schutz mit den Jahren ab.",
+        "fr": "Les bactéries du tétanos vivent dans la terre et peuvent entrer dans le corps par de petites plaies. Le tétanos provoque des contractures musculaires douloureuses et peut être mortel malgré les soins intensifs. La diphtérie est rare en Suisse, mais existe encore. Elle peut obstruer les voies respiratoires et endommager le cœur. La coqueluche provoque des quintes de toux qui peuvent durer des semaines. Pour les nourrissons, elle peut mettre la vie en danger ; ils sont souvent contaminés par des adultes de leur entourage. Sans rappels, la protection diminue au fil des ans.",
+        "en": "Tetanus bacteria live in soil and can enter the body through small wounds. Tetanus causes painful muscle cramps and can be fatal even with intensive care. Diphtheria is rare in Switzerland but still occurs. It can block the airways and damage the heart. Whooping cough causes coughing fits that can last for weeks. For babies it can be life-threatening; they are often infected by adults around them. Without booster doses, the protection decreases over the years.",
+        "it": "I batteri del tetano vivono nella terra e possono entrare nel corpo attraverso piccole ferite. Il tetano provoca dolorosi crampi muscolari e può essere mortale nonostante le cure intensive. La difterite è rara in Svizzera, ma è ancora presente. Può ostruire le vie respiratorie e danneggiare il cuore. La pertosse provoca attacchi di tosse che possono durare settimane. Per i lattanti può essere pericolosa per la vita; spesso vengono contagiati dagli adulti che li circondano. Senza richiami, la protezione diminuisce con gli anni."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/keuchhusten-pertussis",
+        "de_updated": "2026-11-02",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/coqueluche",
+        "fr_updated": "2026-11-02"
+      }
+    },
+    "pneumococcal": {
+      "verified": true,
+      "name": {
+        "de": "Pneumokokken",
+        "fr": "Pneumocoques",
+        "en": "Pneumococcal disease",
+        "it": "Pneumococco"
+      },
+      "about": {
+        "de": "Bakterien, die zum Beispiel eine Lungenentzündung oder eine Hirnhautentzündung verursachen können.",
+        "fr": "Des bactéries qui peuvent provoquer par exemple une pneumonie ou une méningite.",
+        "en": "Bacteria that can cause, for example, pneumonia or meningitis.",
+        "it": "Batteri che possono causare, per esempio, una polmonite o una meningite."
+      },
+      "side_effects": {
+        "de": "Möglich sind Rötung, Schwellung oder Schmerzen an der Einstichstelle und Fieber. Schwere Nebenwirkungen sind äusserst selten (1 von 100 000 bis 1 von 1 Million).",
+        "fr": "Rougeur, gonflement ou douleur au point d'injection et fièvre sont possibles. Les effets secondaires graves sont extrêmement rares (1 sur 100 000 à 1 sur 1 million).",
+        "en": "Redness, swelling or pain where the injection was given, and fever, are possible. Serious side effects are extremely rare (1 in 100,000 to 1 in 1 million).",
+        "it": "Sono possibili arrossamento, gonfiore o dolore nel punto dell'iniezione e febbre. Gli effetti collaterali gravi sono estremamente rari (da 1 su 100 000 a 1 su 1 milione)."
+      },
+      "disease_risk": {
+        "de": "Pneumokokken sind Bakterien, die eine Lungenentzündung, eine Blutvergiftung (Sepsis) und eine Hirnhautentzündung verursachen können. Das Risiko für einen schweren Verlauf ist ab 65 Jahren und bei bestimmten chronischen Krankheiten höher.",
+        "fr": "Les pneumocoques sont des bactéries qui peuvent provoquer une pneumonie, une septicémie et une méningite. Le risque de forme grave est plus élevé à partir de 65 ans et en cas de certaines maladies chroniques.",
+        "en": "Pneumococci are bacteria that can cause pneumonia, blood poisoning (sepsis) and meningitis. The risk of a severe illness is higher from age 65 and with certain chronic illnesses.",
+        "it": "Gli pneumococchi sono batteri che possono causare polmonite, setticemia (sepsi) e meningite. Il rischio di un decorso grave è più alto dai 65 anni e con determinate malattie croniche."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/pneumokokken",
+        "de_updated": "2026-08-22",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/pneumocoques",
+        "fr_updated": "2026-08-22"
+      }
+    },
+    "pertussis": {
+      "verified": true,
+      "name": {
+        "de": "Keuchhusten (Pertussis)",
+        "fr": "Coqueluche",
+        "en": "Whooping cough (pertussis)",
+        "it": "Pertosse"
+      },
+      "about": {
+        "de": "Eine bakterielle Infektion der Atemwege mit langen Hustenanfällen. Sie ist besonders für Säuglinge gefährlich.",
+        "fr": "Une infection bactérienne des voies respiratoires avec de longues quintes de toux. Elle est particulièrement dangereuse pour les nourrissons.",
+        "en": "A bacterial infection of the airways with long coughing fits. It is especially dangerous for babies.",
+        "it": "Un'infezione batterica delle vie respiratorie con lunghi attacchi di tosse. È particolarmente pericolosa per i neonati."
+      },
+      "side_effects": {
+        "de": "Am häufigsten eine Entzündung an der Einstichstelle (Rötung, Schmerzen). 5 bis 15 von 100 Personen haben eine vorübergehende Reaktion an der Einstichstelle oder Fieber, meist unter 39 °C. Schwere Reaktionen sind äusserst selten (weniger als 1 von 1 Million).",
+        "fr": "Le plus souvent une inflammation au point d'injection (rougeur, douleur). 5 à 15 personnes sur 100 ont une réaction passagère au point d'injection ou de la fièvre, en général inférieure à 39 °C. Les réactions graves sont extrêmement rares (moins de 1 sur 1 million).",
+        "en": "Most often an inflammation where the injection was given (redness, pain). 5 to 15 in 100 people get a short reaction where the injection was given or fever, usually below 39 °C. Severe reactions are extremely rare (fewer than 1 in 1 million).",
+        "it": "Più spesso un'infiammazione nel punto dell'iniezione (arrossamento, dolore). 5-15 persone su 100 hanno una reazione passeggera nel punto dell'iniezione o febbre, di solito sotto i 39 °C. Le reazioni gravi sono estremamente rare (meno di 1 su 1 milione)."
+      },
+      "disease_risk": {
+        "de": "Keuchhusten verursacht Hustenanfälle, die wochenlang dauern können. Für Säuglinge kann er lebensgefährlich sein; sie werden oft von Erwachsenen in ihrer Umgebung angesteckt. Ohne Auffrischimpfungen nimmt der Schutz mit den Jahren ab.",
+        "fr": "La coqueluche provoque des quintes de toux qui peuvent durer des semaines. Pour les nourrissons, elle peut mettre la vie en danger ; ils sont souvent contaminés par des adultes de leur entourage. Sans rappels, la protection diminue au fil des ans.",
+        "en": "Whooping cough causes coughing fits that can last for weeks. For babies it can be life-threatening; they are often infected by adults around them. Without booster doses, the protection decreases over the years.",
+        "it": "La pertosse provoca attacchi di tosse che possono durare settimane. Per i lattanti può essere pericolosa per la vita; spesso vengono contagiati dagli adulti che li circondano. Senza richiami, la protezione diminuisce con gli anni."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/keuchhusten-pertussis",
+        "de_updated": "2026-11-02",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/coqueluche",
+        "fr_updated": "2026-11-02"
+      }
+    },
+    "polio": {
+      "verified": true,
+      "name": {
+        "de": "Kinderlähmung (Poliomyelitis)",
+        "fr": "Poliomyélite",
+        "en": "Polio (poliomyelitis)",
+        "it": "Poliomielite"
+      },
+      "about": {
+        "de": "Eine Infektion mit dem Poliovirus. Etwa 1 von 100 Infizierten erkrankt mit schweren, oft bleibenden Lähmungen.",
+        "fr": "Une infection par le poliovirus. Environ 1 personne infectée sur 100 développe une paralysie grave, souvent irréversible.",
+        "en": "An infection with the poliovirus. About 1 in 100 infected people get a severe, often permanent paralysis.",
+        "it": "Un'infezione da poliovirus. Circa 1 persona infetta su 100 sviluppa una paralisi grave, spesso permanente."
+      },
+      "side_effects": {
+        "de": "Bei Erwachsenen sehr gut verträglich: Nebenwirkungen sind sehr selten und harmlos (Entzündung an der Einstichstelle).",
+        "fr": "Chez l'adulte très bien toléré : les effets secondaires sont très rares et bénins (inflammation au point d'injection).",
+        "en": "Very well tolerated in adults: side effects are very rare and harmless (inflammation where the injection was given).",
+        "it": "Negli adulti molto ben tollerato: gli effetti collaterali sono molto rari e innocui (infiammazione nel punto dell'iniezione)."
+      },
+      "disease_risk": {
+        "de": "Kinderlähmung (Polio) kann bleibende Lähmungen verursachen. Die Schweiz ist poliofrei, das Virus kommt aber in einigen Ländern noch vor und kann eingeschleppt werden, zum Beispiel bei Reisen.",
+        "fr": "La poliomyélite peut provoquer des paralysies durables. La Suisse est exempte de polio, mais le virus circule encore dans certains pays et peut être importé, par exemple lors de voyages.",
+        "en": "Polio can cause lasting paralysis. Switzerland is free of polio, but the virus still circulates in some countries and can be brought in, for example when travelling.",
+        "it": "La poliomielite può causare paralisi permanenti. La Svizzera è libera dalla polio, ma il virus circola ancora in alcuni Paesi e può essere importato, per esempio durante i viaggi."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/kinderlaehmung-poliomyelitis",
+        "de_updated": "2026-11-02",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/poliomyelite",
+        "fr_updated": "2026-11-02"
+      }
+    },
+    "menacwy": {
+      "verified": true,
+      "name": {
+        "de": "Meningokokken (Gruppen A, C, W, Y)",
+        "fr": "Méningocoques (groupes A, C, W, Y)",
+        "en": "Meningococcal disease (groups A, C, W, Y)",
+        "it": "Meningococco (gruppi A, C, W, Y)"
+      },
+      "about": {
+        "de": "Bakterien, die eine Hirnhautentzündung oder eine Blutvergiftung verursachen können. Die Krankheit kann sehr schnell lebensgefährlich werden.",
+        "fr": "Des bactéries qui peuvent provoquer une méningite ou une septicémie. La maladie peut très vite mettre la vie en danger.",
+        "en": "Bacteria that can cause meningitis or blood poisoning. The illness can become life-threatening very quickly.",
+        "it": "Batteri che possono causare una meningite o una setticemia. La malattia può diventare molto rapidamente pericolosa per la vita."
+      },
+      "side_effects": {
+        "de": "Häufig Schwellung, Schmerzen oder Rötung an der Einstichstelle; Jugendliche haben oft Kopf- oder Muskelschmerzen. Schwere Nebenwirkungen sind äusserst selten (1 von 100 000 bis 1 von 1 Million).",
+        "fr": "Souvent gonflement, douleur ou rougeur au point d'injection ; les adolescents ont souvent des maux de tête ou des douleurs musculaires. Les effets secondaires graves sont extrêmement rares (1 sur 100 000 à 1 sur 1 million).",
+        "en": "Often swelling, pain or redness where the injection was given; adolescents often have headache or aching muscles. Serious side effects are extremely rare (1 in 100,000 to 1 in 1 million).",
+        "it": "Spesso gonfiore, dolore o arrossamento nel punto dell'iniezione; gli adolescenti hanno spesso mal di testa o dolori muscolari. Gli effetti collaterali gravi sono estremamente rari (da 1 su 100 000 a 1 su 1 milione)."
+      },
+      "disease_risk": {
+        "de": "Meningokokken sind Bakterien, die eine Hirnhautentzündung und eine Blutvergiftung (Sepsis) verursachen können. Die Krankheit ist selten, kann aber innerhalb weniger Stunden lebensgefährlich werden. Etwa 1 von 10 Erkrankten stirbt, und einige behalten bleibende Schäden wie Hörverlust oder den Verlust einer Gliedmasse.",
+        "fr": "Les méningocoques sont des bactéries qui peuvent provoquer une méningite et une septicémie. La maladie est rare, mais elle peut mettre la vie en danger en quelques heures. Environ 1 malade sur 10 en meurt, et certains gardent des séquelles durables comme une perte d'audition ou la perte d'un membre.",
+        "en": "Meningococci are bacteria that can cause meningitis and blood poisoning (sepsis). The illness is rare, but it can become life-threatening within hours. About 1 in 10 people who fall ill die, and some keep lasting damage such as hearing loss or the loss of a limb.",
+        "it": "I meningococchi sono batteri che possono causare meningite e setticemia (sepsi). La malattia è rara, ma può diventare pericolosa per la vita in poche ore. Circa 1 malato su 10 muore, e alcuni restano con danni permanenti come la perdita dell'udito o di un arto."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/meningokokken",
+        "de_updated": "2026-11-05",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/meningocoques",
+        "fr_updated": "2026-11-05"
+      }
+    },
+    "menb": {
+      "verified": true,
+      "name": {
+        "de": "Meningokokken (Gruppe B)",
+        "fr": "Méningocoques (groupe B)",
+        "en": "Meningococcal disease (group B)",
+        "it": "Meningococco (gruppo B)"
+      },
+      "about": {
+        "de": "Bakterien, die eine Hirnhautentzündung oder eine Blutvergiftung verursachen können. Die Krankheit kann sehr schnell lebensgefährlich werden.",
+        "fr": "Des bactéries qui peuvent provoquer une méningite ou une septicémie. La maladie peut très vite mettre la vie en danger.",
+        "en": "Bacteria that can cause meningitis or blood poisoning. The illness can become life-threatening very quickly.",
+        "it": "Batteri che possono causare una meningite o una setticemia. La malattia può diventare molto rapidamente pericolosa per la vita."
+      },
+      "side_effects": {
+        "de": "Bei Jugendlichen und Erwachsenen möglich: Fieber, Unwohlsein oder Reaktionen an der Einstichstelle.",
+        "fr": "Possibles chez les adolescents et les adultes : fièvre, malaise ou réactions au point d'injection.",
+        "en": "Possible in adolescents and adults: fever, feeling unwell or reactions where the injection was given.",
+        "it": "Possibili negli adolescenti e negli adulti: febbre, malessere o reazioni nel punto dell'iniezione."
+      },
+      "disease_risk": {
+        "de": "Meningokokken sind Bakterien, die eine Hirnhautentzündung und eine Blutvergiftung (Sepsis) verursachen können. Die Krankheit ist selten, kann aber innerhalb weniger Stunden lebensgefährlich werden. Etwa 1 von 10 Erkrankten stirbt, und einige behalten bleibende Schäden wie Hörverlust oder den Verlust einer Gliedmasse.",
+        "fr": "Les méningocoques sont des bactéries qui peuvent provoquer une méningite et une septicémie. La maladie est rare, mais elle peut mettre la vie en danger en quelques heures. Environ 1 malade sur 10 en meurt, et certains gardent des séquelles durables comme une perte d'audition ou la perte d'un membre.",
+        "en": "Meningococci are bacteria that can cause meningitis and blood poisoning (sepsis). The illness is rare, but it can become life-threatening within hours. About 1 in 10 people who fall ill die, and some keep lasting damage such as hearing loss or the loss of a limb.",
+        "it": "I meningococchi sono batteri che possono causare meningite e setticemia (sepsi). La malattia è rara, ma può diventare pericolosa per la vita in poche ore. Circa 1 malato su 10 muore, e alcuni restano con danni permanenti come la perdita dell'udito o di un arto."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/meningokokken",
+        "de_updated": "2026-11-05",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/meningocoques",
+        "fr_updated": "2026-11-05"
+      }
+    },
+    "rsv": {
+      "verified": true,
+      "name": {
+        "de": "RS-Virus (RSV)",
+        "fr": "Virus respiratoire syncytial (VRS)",
+        "en": "Respiratory syncytial virus (RSV)",
+        "it": "Virus respiratorio sinciziale (RSV)"
+      },
+      "about": {
+        "de": "Eine Virusinfektion der Atemwege. Sie kann vor allem bei Säuglingen und älteren Menschen schwer verlaufen.",
+        "fr": "Une infection virale des voies respiratoires. Elle peut être grave, surtout chez les nourrissons et les personnes âgées.",
+        "en": "A viral infection of the airways. It can be serious, especially in babies and older people.",
+        "it": "Un'infezione virale delle vie respiratorie. Può essere grave, soprattutto nei neonati e nelle persone anziane."
+      },
+      "side_effects": {
+        "de": "Häufig Schmerzen an der Einstichstelle, Müdigkeit, Kopf-, Muskel- oder Gelenkschmerzen. Wie oft, hängt vom Impfstoff ab (etwa 1 bis 6 von 10 Personen).",
+        "fr": "Souvent douleur au point d'injection, fatigue, maux de tête, douleurs musculaires ou articulaires. La fréquence dépend du vaccin (environ 1 à 6 personnes sur 10).",
+        "en": "Often pain where the injection was given, tiredness, headache, aching muscles or joints. How often depends on the vaccine (about 1 to 6 in 10 people).",
+        "it": "Spesso dolore nel punto dell'iniezione, stanchezza, mal di testa, dolori muscolari o articolari. La frequenza dipende dal vaccino (circa 1-6 persone su 10)."
+      },
+      "disease_risk": {
+        "de": "RSV verursacht meist eine Erkältung. Bei älteren Menschen und Menschen mit Herz- oder Lungenkrankheiten kann es zu einer Lungenentzündung führen, die bestehende Krankheit verschlimmern und einen Spitalaufenthalt nötig machen. Das Risiko steigt mit dem Alter.",
+        "fr": "Le VRS provoque le plus souvent un rhume. Chez les personnes âgées et celles atteintes d'une maladie du cœur ou des poumons, il peut entraîner une pneumonie, aggraver la maladie existante et rendre une hospitalisation nécessaire. Le risque augmente avec l'âge.",
+        "en": "RSV usually causes a cold. In older people and people with heart or lung disease it can lead to pneumonia, worsen the existing illness and make a hospital stay necessary. The risk increases with age.",
+        "it": "L'RSV causa di solito un raffreddore. Nelle persone anziane e in quelle con malattie del cuore o dei polmoni può causare una polmonite, peggiorare la malattia esistente e rendere necessario un ricovero in ospedale. Il rischio aumenta con l'età."
+      },
+      "disease_risk_verified": false,
+      "infovac": {
+        "de": "https://www.infovac.ch/de/impfunge/nach-krankheiten-geordnet/respiratorisches-synzytial-virus-rsv",
+        "de_updated": "2026-11-02",
+        "fr": "https://www.infovac.ch/fr/les-vaccins/par-maladie/virus-respiratoire-syncytial-vrs",
+        "fr_updated": "2026-11-02"
+      }
+    }
+  },
+  "_checked": "2026-12-05",
+  "_comment_disease_risk": "'disease_risk' (possible consequences of the disease, for the information sheet on vaccinations that were possible but not given) was written from Infovac and FOPH patient pages but is not yet checked line by line: set 'disease_risk_verified' to true per vaccine after checking. Facts only, never advice."
+}

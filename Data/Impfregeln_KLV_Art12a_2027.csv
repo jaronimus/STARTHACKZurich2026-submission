@@ -1,0 +1,173 @@
+﻿id,section,vaccine,rule_type,applies_to,rule_or_schedule,page
+1,1,All vaccines,General rule,Preventive vaccinations,Art. 12a KLV exhaustively lists the reimbursable vaccinations; this document exhaustively lists their indications and schedules and states additional specific conditions,2
+2,1,All vaccines,General rule,Vaccination counselling,Art. 12a para. 2 KLV governs coverage of counselling for the listed vaccinations,2
+3,1,All vaccines,General rule,Occupational and travel indications,Excluded from coverage (Art. 12a para. 3 KLV),2
+4,1,All vaccines,General rule,Vaccine product,"Must be on the Spezialitaetenliste (SL) for the age group and indication, and SL limitations must be met (Art. 12a para. 5 KLV)",2
+5,1,All vaccines,General rule,Who vaccinates,"Covered only if performed or ordered by a doctor, or performed by a pharmacist under Art. 26 KVG and Art. 4a para. 1 let. e and para. 1bis KLV",2
+6,1,All vaccines,General rule,Legal status of this document,"Binding only on indications, schedules and specific conditions; other statements are for readability. Coverage is assessed under the legislation (KVG, KVV, KLV)",2
+7,2,All vaccines,General rule,Coverage condition 1,The vaccination is listed in Art. 12a KLV with the applicable conditions,2
+8,2,All vaccines,General rule,Coverage condition 2,The vaccine is on the SL (exception: Mpox vaccine); SL limitations also apply; Swissmedic approval for the indication is required for SL listing,2
+9,2,All vaccines,General rule,Inclusion in Art. 12a KLV,Requires a vaccination recommendation by the EKIF and the BAG,2
+10,2,All vaccines,General rule,Cost sharing (since 1 Jan 2026),Vaccinations and related counselling are exempt from the deductible (Franchise); the co-payment (Selbstbehalt) is unchanged,2
+11,2,All vaccines,General rule,Military or accident insurance,Takes precedence where it is liable,2
+12,2,All vaccines,General rule,Other vaccines or indications,Not covered outside Art. 12a KLV,2
+13,3,All vaccines,Definition,Vaccination for all persons or at a certain age,Protection against possible severe disease for everyone from a certain age or in a certain age group,3
+14,3,All vaccines,Definition,Primary immunisation,"Number of doses, at set intervals, needed for protection and first immunological memory",3
+15,3,All vaccines,Definition,Booster,Doses that extend protection by reactivating immunological memory,3
+16,3,All vaccines,Definition,Catch-up vaccination,Makes up late or incomplete vaccinations using special schedules,3
+17,3,All vaccines,Definition,Vaccination of persons at increased risk,Protection against severe disease in defined risk situations (existing conditions and/or higher transmission or exposure risk),3
+18,3,All vaccines,Definition,Vaccination schedule,"Number of doses, frequency, interval, age or group",3
+19,3,All vaccines,Definition (age),Age 4-7 years,From the 4th birthday to the day before the 8th birthday,3
+20,3,All vaccines,Definition (age),Up to 4 years,Up to the day before the 5th birthday,3
+21,3,All vaccines,Definition (age),From 65 years,From the 65th birthday,3
+22,3,All vaccines,Definition (age),From 6 months,From the age of 6 months,3
+23,3,All vaccines,Definition (age),Age 1-6 months,From age 1 month to one day before age 7 months,3
+24,4.1,Diphtheria and tetanus,Note,All indications,Observe any limitations in the Spezialitaetenliste,4
+25,4.1,Diphtheria and tetanus,All persons / age-based,Infants: primary immunisation,3 doses (2+1 schedule),4
+26,4.1,Diphtheria and tetanus,All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): primary immunisation,4 doses (3+1 schedule),4
+27,4.1,Diphtheria and tetanus,All persons / age-based,Age 4-7 years: booster,1 dose,4
+28,4.1,Diphtheria and tetanus,All persons / age-based,Age 11-15 years: booster,1 dose,4
+29,4.1,Diphtheria and tetanus,All persons / age-based,Age 16-24 years: booster,1 dose every 10 years (after last dose),4
+30,4.1,Diphtheria and tetanus,All persons / age-based,Age 25 years: booster,1 dose,4
+31,4.1,Diphtheria and tetanus,All persons / age-based,Age 25-64 years: booster,1 dose every 20 years (after last dose); for immunodeficiency see high-risk row,4
+32,4.1,Diphtheria and tetanus,All persons / age-based,From 65 years: booster,1 dose every 10 years (after last dose),4
+33,4.1,Diphtheria and tetanus,All persons / age-based,"Catch-up: unvaccinated, incompletely or late vaccinated, or unknown status","Depends on age, age at first dose, number of previous doses and interval since last dose",4
+34,4.1,Diphtheria and tetanus,Increased risk,Age 25-64 years with immunodeficiency: booster,1 dose every 10 years (after last dose),4
+35,4.1,Diphtheria and tetanus,Increased risk,"Individually increased risk, e.g. after exposure to a diphtheria case",1 dose on medical order,4
+36,4.1,Diphtheria and tetanus,Increased risk,Tetanus prophylaxis for injuries: booster as clinically indicated,1 dose on medical order,4
+37,4.2,Pertussis,Specific limitation,All indications,"No coverage for indirect protection of other persons (family, work)",5
+38,4.2,Pertussis,Note,All indications,No coverage for occupational indications,5
+39,4.2,Pertussis,Note,All indications,Observe any limitations in the Spezialitaetenliste,5
+40,4.2,Pertussis,All persons / age-based,Infants: primary immunisation,3 doses (2+1 schedule),5
+41,4.2,Pertussis,All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): primary immunisation,4 doses (3+1 schedule),5
+42,4.2,Pertussis,All persons / age-based,Infants under 5 months in group care: primary immunisation,"3 doses (2+1) or 4 doses (3+1), depending on individual risk",5
+43,4.2,Pertussis,All persons / age-based,Age 4-7 years: booster,1 dose,5
+44,4.2,Pertussis,All persons / age-based,Age 11-15 years: booster,1 dose,5
+45,4.2,Pertussis,All persons / age-based,Age 25 years: booster,1 dose,5
+46,4.2,Pertussis,All persons / age-based,"Pregnant persons, for transplacental protection of the newborn",1 dose in every pregnancy,5
+47,4.2,Pertussis,All persons / age-based,Catch-up: unvaccinated or incompletely vaccinated up to 25 years,Depends on age and previous doses,5
+48,4.3,Poliomyelitis,Note,All indications,Observe any limitations in the Spezialitaetenliste,5
+49,4.3,Poliomyelitis,All persons / age-based,Infants: primary immunisation,3 doses (2+1 schedule),5
+50,4.3,Poliomyelitis,All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): primary immunisation,4 doses (3+1 schedule),5
+51,4.3,Poliomyelitis,All persons / age-based,Age 4-7 years: booster,1 dose,5
+52,4.3,Poliomyelitis,All persons / age-based,"Catch-up: unvaccinated or incompletely vaccinated, any age",Depends on age and number of previous doses,5
+53,4.4,"Measles, mumps, rubella",Note,All indications,Observe any limitations in the Spezialitaetenliste,6
+54,4.4,"Measles, mumps, rubella",All persons / age-based,Infants from 9 months: primary immunisation,2 doses,6
+55,4.4,"Measles, mumps, rubella",All persons / age-based,Infants from 6 months exposed to a measles case or local outbreak: primary immunisation,"3 doses: 1 dose at age 6-8 months, further doses from 9 months",6
+56,4.4,"Measles, mumps, rubella",All persons / age-based,Catch-up: all unvaccinated or incompletely vaccinated persons born after 1963,1 or 2 doses depending on status,6
+57,4.5,Haemophilus influenzae type b (Hib),Note,All indications,Observe any limitations in the Spezialitaetenliste,6
+58,4.5,Haemophilus influenzae type b (Hib),All persons / age-based,Infants: primary immunisation,3 doses (2+1 schedule),6
+59,4.5,Haemophilus influenzae type b (Hib),All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g),4 doses (3+1 schedule),6
+60,4.5,Haemophilus influenzae type b (Hib),All persons / age-based,Catch-up: children up to 4 years,Start at 3-11 months: 3 doses; at 12-14 months: 2 doses; at 15-59 months: 1 dose,6
+61,4.6,Influenza,Note,All indications,Observe any limitations in the Spezialitaetenliste,6
+62,4.6,Influenza,All persons / age-based,From 65 years,1 dose annually for the influenza season; high-dose vaccine only as per SL,6
+63,4.6,Influenza,Increased risk,"Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): from age 6 months, first two influenza seasons after birth",2 doses for the first season; 1 dose for the second season,7
+64,4.6,Influenza,Increased risk,Pregnant persons and persons who gave birth in the last 4 weeks,1 dose for the annual season,7
+65,4.6,Influenza,Increased risk,Residents and patients of nursing homes and facilities for people with chronic illnesses,"Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+66,4.6,Influenza,Increased risk,"From 6 months, cardiovascular: heart failure; chronic heart disease; congenital heart malformation","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+67,4.6,Influenza,Increased risk,"From 6 months, lung: chronic obstructive pulmonary disease; severe asthma with prolonged or frequent steroid treatment; bronchiectasis due to antibody deficiency; chronic lung disease (e.g. pulmonary fibrosis, emphysema, bronchial asthma)","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+68,4.6,Influenza,Increased risk,"From 6 months, liver: chronic liver disease; liver cirrhosis","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+69,4.6,Influenza,Increased risk,"From 6 months, spleen: asplenia or splenic dysfunction (including haemoglobinopathies)","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+70,4.6,Influenza,Increased risk,"From 6 months, kidney: chronic renal insufficiency; haemodialysis; nephrotic syndrome","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+71,4.6,Influenza,Increased risk,"From 6 months, neuromuscular: neurological disease (e.g. Parkinson's, cerebrovascular disease); musculoskeletal disease affecting heart, lung or kidney function","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7
+72,4.6,Influenza,Increased risk,"From 6 months, metabolic: diabetes affecting heart, lung or kidney function; obesity with BMI >=40","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",7-8
+73,4.6,Influenza,Increased risk,"From 6 months, neoplasms: lymphoma, leukaemia, myeloma; solid malignant tumour under active cytotoxic chemotherapy","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",8
+74,4.6,Influenza,Increased risk,"From 6 months, transplants: solid organ transplant candidates; solid organ transplant recipients; blood stem cell transplant recipients","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",8
+75,4.6,Influenza,Increased risk,"From 6 months, immune disorders: autoimmune disease requiring immunosuppression; immunosuppressive medication (incl. long-term systemic corticosteroids and radiotherapy); HIV infection; immunodeficiency in cancer; congenital immunodeficiency, common variable immunodeficiency, classical or alternative complement pathway deficiency, mannose-binding lectin deficiency, deficient polysaccharide response","Age 6 months to 8 years: 2 doses at first-ever influenza vaccination, then 1 dose to cover the second influenza season. From 9 years and adults: 1 dose per annual season",8
+76,4.7,Hepatitis B,Note,All indications,No coverage for travel indications,8
+77,4.7,Hepatitis B,Note,All indications,No coverage for occupational indications,8
+78,4.7,Hepatitis B,Note,All indications,Observe any limitations in the Spezialitaetenliste,8
+79,4.7,Hepatitis B,All persons / age-based,Infants: primary immunisation,3 doses (2+1 schedule),8
+80,4.7,Hepatitis B,All persons / age-based,Newborns of HBsAg-positive mothers: primary immunisation,"4 doses: at birth (with hepatitis B immunoglobulin), at 1 month, at about 2 months and about 12 months",8
+81,4.7,Hepatitis B,All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): primary immunisation,4 doses (3+1 schedule),8
+82,4.7,Hepatitis B,All persons / age-based,Catch-up: start at age 3-11 months,3 doses,8
+83,4.7,Hepatitis B,All persons / age-based,Catch-up: unvaccinated persons aged 11-15 years,"Depending on vaccine (adult or child): 2 doses 4-6 months apart, or 3 doses at an interval of 1 or 2 months and 8 months after the first dose",9
+84,4.7,Hepatitis B,Increased risk,Chronic liver disease; liver cirrhosis; haemophilia; intravenous drug use; frequently changing sexual partners; seeing a doctor for a sexually transmitted infection; men who have sex with men; close contact with HBsAg-positive persons; persons in custody; persons with intellectual disabilities in residential homes; persons from countries with intermediate to high prevalence (HBsAg >=5%); immunodeficiency; autoimmune disease requiring immunosuppression; immunosuppressive medication (incl. long-term systemic corticosteroids and radiotherapy); HIV infection,Age 1-10: 3 doses. Age 11-15: 3 doses monovalent vaccine or 2 doses monovalent adult vaccine. From 16: 3 doses,9
+85,4.7,Hepatitis B,Increased risk,Haemodialysis,"3 doses (monovalent dialysis dose 40 ug); if unavailable, 4 double doses of monovalent vaccine (4 x 2x20 ug)",9
+86,4.7,Hepatitis B,Increased risk,Solid organ transplant candidates and recipients,"2 or 3 doses, or according to antibody titre 12 months after transplant",9
+87,4.8,Pneumococci,Specific limitation,Persons at increased risk,Covered only for children up to 5 years and persons from 18 years,10
+88,4.8,Pneumococci,Specific limitation,All indications,Covered only with a pneumococcal conjugate vaccine (PCV),10
+89,4.8,Pneumococci,Specific limitation,Infant primary immunisation,No coverage of a 4-dose (3+1) schedule except for premature infants (<32 0/7 weeks or <1500 g),10
+90,4.8,Pneumococci,Note,All indications,Observe any limitations in the Spezialitaetenliste,10
+91,4.8,Pneumococci,All persons / age-based,Infants: primary immunisation,3 doses PCV (2+1 schedule),10
+92,4.8,Pneumococci,All persons / age-based,Premature infants (<32 0/7 weeks of gestation or birth weight <1500 g): primary immunisation,4 doses PCV (3+1 schedule),10
+93,4.8,Pneumococci,All persons / age-based,Catch-up up to 4 years,Start at 3-11 months: 3 doses; at 12-23 months: 2 doses; at 24-59 months: 1 dose,10
+94,4.8,Pneumococci,All persons / age-based,From 65 years,1 dose once of an adult PCV with the highest possible valency,10
+95,4.8,Pneumococci,All persons / age-based,Additional dose: from 65 years and vaccinated with a 13- or 15-valent PCV between 1 Jan 2023 and 31 Dec 2025,1 dose once of the available PCV with the highest coverage of invasive pneumococcal disease caused by relevant serotypes,10
+96,4.8,Pneumococci,Increased risk,Blood stem cell transplant: up to 5 years and from 18 years,3 doses from 3 months after transplant + 1 dose after 12 months (4 doses total),10
+97,4.8,Pneumococci,Increased risk,Solid organ transplant candidates and recipients: up to 5 years and from 18 years,"2 doses total: 1 before transplant (once on waiting list) + 1 about 12 months after; or, if none before transplant, 1 dose each about 6 and 12 months after",10-11
+98,4.8,Pneumococci,Increased risk,"Up to 5 years and from 18 years with: heart failure NYHA III/IV or higher; COPD GOLD stage 3 or higher; severe asthma with prolonged or frequent oral steroids; bronchiectasis with antibody deficiency; liver cirrhosis; anatomical or functional asplenia (incl. sickle cell anaemia); renal insufficiency stage 3 or higher (GFR <60 ml/min); nephrotic syndrome; diabetes affecting heart, lung or kidney function; coeliac disease; maintenance therapy for lymphoma, leukaemia, myeloma; solid malignant tumour under active cytotoxic chemotherapy; autoimmune disease requiring immunosuppression, before treatment starts; immunosuppressive medication (incl. long-term systemic corticosteroids and radiotherapy); HIV infection; congenital immunodeficiency, common variable immunodeficiency, classical or alternative complement pathway deficiency, mannose-binding lectin deficiency, deficient polysaccharide response; cochlear implant (in place or planned); skull base fracture, skull malformation, cerebrospinal fluid fistula","If PCV-unvaccinated, by age at start: 2-6 months: 4 doses; 7-11 months: 3 doses; 12-23 months: 2 doses; from 2 years: 1 dose. HIV with CD4 <15% or <200/ul: if needed, 1 more dose after immune recovery (2 doses total)",11
+99,4.9,"Meningococci A, C, W, Y",Note,All indications,No coverage for travel indications,12
+100,4.9,"Meningococci A, C, W, Y",Note,All indications,No coverage for occupational indications,12
+101,4.9,"Meningococci A, C, W, Y",Note,All indications,Observe any limitations in the Spezialitaetenliste,12
+102,4.9,"Meningococci A, C, W, Y",All persons / age-based,Children 12-18 months,1 or 2 doses depending on vaccine,12
+103,4.9,"Meningococci A, C, W, Y",All persons / age-based,Catch-up up to 4 years,Up to 24 months: 1 or 2 doses depending on vaccine; from 24 months: 1 dose,12
+104,4.9,"Meningococci A, C, W, Y",All persons / age-based,Adolescents 11-19 years,1 dose,12
+105,4.9,"Meningococci A, C, W, Y",Increased risk,"From 2 months with: terminal complement deficiency; complement inhibitors (e.g. eculizumab, ravulizumab); alternative complement pathway defects; homozygous protein S and C deficiency; functional or anatomical asplenia; deficient polysaccharide response; mannose-binding lectin deficiency; previous invasive meningococcal disease if never vaccinated against meningococci",Start at 2-6 months: 4 doses; from 7 months: 2 doses; then booster every 5 years while risk persists,12
+106,4.9,"Meningococci A, C, W, Y",Post-exposure,"Close contact with a case of invasive disease, serogroup A, C, W or Y (single case, cluster or outbreak)",Start at 2-6 months: 4 doses; at 7-11 months: 2 doses; from 12 months: 1-2 doses depending on vaccine,12
+107,4.10,Meningococci B,Note,All indications,No coverage for travel indications,13
+108,4.10,Meningococci B,Note,All indications,No coverage for occupational indications,13
+109,4.10,Meningococci B,Note,All indications,Observe any limitations in the Spezialitaetenliste,13
+110,4.10,Meningococci B,All persons / age-based,Children 2-18 months: primary immunisation,3 doses,13
+111,4.10,Meningococci B,All persons / age-based,Catch-up up to 4 years,Start at 4-23 months: 3 doses; at 24-59 months: 2 doses,13
+112,4.10,Meningococci B,All persons / age-based,Adolescents 11-19 years,2 doses,13
+113,4.10,Meningococci B,Increased risk,"From 2 months with: terminal complement deficiency; complement inhibitors (e.g. eculizumab, ravulizumab); alternative complement pathway defects; homozygous protein S and C deficiency; functional or anatomical asplenia; deficient polysaccharide response; mannose-binding lectin deficiency; previous invasive meningococcal disease if never vaccinated against meningococci",Start at 2-23 months: 3 doses; from 24 months: 2 doses; then booster every 5 years while risk persists or recurs,13
+114,4.10,Meningococci B,Post-exposure,"Close contact with a case of invasive disease, serogroup B (single case, cluster or outbreak)",Start at 2-23 months: 3 doses; from 24 months: 2 doses,13
+115,4.11,Tick-borne encephalitis (FSME),Note,All indications,No coverage for occupational indications,14
+116,4.11,Tick-borne encephalitis (FSME),Note,All indications,Observe any limitations in the Spezialitaetenliste,14
+117,4.11,Tick-borne encephalitis (FSME),All persons / age-based,From 3 years (from 1 year if individually high tick exposure risk) living or staying temporarily in a risk area. Risk area: all Switzerland except canton Ticino; also indicated for people from Ticino staying temporarily in a risk area,"3 doses primary immunisation (possibly a 4th if immunodeficient), then booster every 10 years",14
+118,4.12,Varicella,Note,All indications,Observe any limitations in the Spezialitaetenliste,14
+119,4.12,Varicella,All persons / age-based,Infants,2 doses,14
+120,4.12,Varicella,All persons / age-based,Catch-up: unvaccinated or incompletely vaccinated up to 39 years with no history of varicella,Unvaccinated: 2 doses; incompletely vaccinated: 1 dose,14
+121,4.12,Varicella,Increased risk,"Catch-up: non-immune persons from 40 years with leukaemia, malignant tumour, before immunosuppressive treatment, before organ transplant, or with nephrotic syndrome",2 doses,14
+122,4.13,Human papillomavirus (HPV),Note,All indications,Observe any limitations in the Spezialitaetenliste,15
+123,4.13,Human papillomavirus (HPV),All persons / age-based,Age 11-14 years,2 doses of 9-valent vaccine,15
+124,4.13,Human papillomavirus (HPV),All persons / age-based,Age 11-14 years with immunodeficiency due to disease or medication,3 doses of 9-valent vaccine,15
+125,4.13,Human papillomavirus (HPV),All persons / age-based,Age 15-26 years,3 doses of 9-valent vaccine,15
+126,4.13,Human papillomavirus (HPV),All persons / age-based,Age 11-26 years with incomplete vaccination,The missing 1-2 doses,15
+127,4.14,Hepatitis A,Note,All indications,No coverage for travel indications,15
+128,4.14,Hepatitis A,Note,All indications,No coverage for occupational indications,15
+129,4.14,Hepatitis A,Note,All indications,Observe any limitations in the Spezialitaetenliste,15
+130,4.14,Hepatitis A,Increased risk,From 1 year with: chronic liver disease; liver cirrhosis; after liver transplant; intravenous drug use; men who have sex with men,2 doses,15
+131,4.14,Hepatitis A,Post-exposure,Post-exposure prophylaxis,Within 7 days after exposure (no dose number stated),15
+132,4.15,Rabies,Note,All indications,No coverage for travel indications,16
+133,4.15,Rabies,Note,All indications,No coverage for occupational indications,16
+134,4.15,Rabies,Note,All indications,Observe any limitations in the Spezialitaetenliste,16
+135,4.15,Rabies,Post-exposure,"After percutaneous (bites, scratches, licking of broken skin), mucosal or inhalation exposure to rabies virus, e.g. from land mammals in or from enzootic areas, or bats (any bite, even minor, and exposure in an enclosed room, e.g. waking to find a bat). Previously vaccinated (>=2 doses)","2 doses on days 0 and 3; serology on day 14; if titre <0.5 IU/ml, another dose on day 21, then further serology and doses until titre >=0.5 IU/ml",16
+136,4.15,Rabies,Post-exposure,"After percutaneous (bites, scratches, licking of broken skin), mucosal or inhalation exposure to rabies virus, e.g. from land mammals in or from enzootic areas, or bats (any bite, even minor, and exposure in an enclosed room, e.g. waking to find a bat). Unvaccinated, incompletely vaccinated (<2 doses) or unknown status","4 doses on days 0, 3, 7 and 14; human rabies immunoglobulin with the first dose or at the latest 7 days after; serology on day 21; if titre <0.5 IU/ml, another dose around day 28, then further serology and doses until titre >=0.5 IU/ml",16
+137,4.16,COVID-19,Note,All indications,Observe any limitations in the Spezialitaetenliste,17
+138,4.16,COVID-19,All persons / age-based,From 65 years,1 dose in autumn/winter,17
+139,4.16,COVID-19,Increased risk,Pregnant women,1 dose in every pregnancy from the 2nd trimester,17
+140,4.16,COVID-19,Increased risk,"From 16 years, cardiovascular: at least two cardiovascular risk factors (one being diabetes or arterial hypertension); previous stroke and/or symptomatic vasculopathy; hypertension with end-organ damage or treatment-resistant hypertension; pulmonary arterial hypertension; myocardial infarction (STEMI, NSTEMI) in the last 12 months or symptomatic chronic coronary syndrome despite therapy (regardless of prior revascularisation); heart failure with dyspnoea NYHA II-IV and NT-proBNP >125 pg/ml, or with cardiomyopathy of any cause; atrial fibrillation with CHA2DS2-VASc >=2; congenital heart disease per individual cardiologist assessment","1 dose in autumn/winter, regardless of previous doses or infections",17
+141,4.16,COVID-19,Increased risk,"From 16 years, lung and airways: COPD GOLD II-IV; emphysema; uncontrolled, especially severe, asthma; interstitial lung disease, pulmonary fibrosis; pulmonary vascular disease; active sarcoidosis; cystic fibrosis; chronic lung infections (atypical mycobacteriosis, bronchiectasis etc.); ventilated persons; diseases with severely reduced lung capacity","1 dose in autumn/winter, regardless of previous doses or infections",17-18
+142,4.16,COVID-19,Increased risk,"From 16 years, liver, kidney, metabolism: liver cirrhosis; chronic renal insufficiency (stage 3, GFR <60 ml/min); diabetes with late complications or HbA1c >=8%; obesity with BMI >=35 kg/m2","1 dose in autumn/winter, regardless of previous doses or infections",18
+143,4.16,COVID-19,Increased risk,"From 16 years, immune-weakening conditions: cancer under medical treatment (incl. lymphoma, leukaemia, multiple myeloma); blood stem cell or solid organ transplant recipients; transplant waiting list; severe immunosuppression (incl. HIV with CD4 <200/ul); neutropenia (<1000/ul) for >=1 week; lymphocytopenia (<200/ul); hereditary immune defects; immunosuppressive drugs (e.g. long-term glucocorticoids >20 mg/day prednisolone equivalent, monoclonal antibodies, cytostatics, biologics); AL amyloidosis; sickle cell disease (functional asplenia)","1 dose in autumn/winter, regardless of previous doses or infections",18
+144,4.16,COVID-19,Increased risk,"From 16 years, genetic variation: trisomy 21","1 dose in autumn/winter, regardless of previous doses or infections",18
+145,4.16,COVID-19,Increased risk,"Unvaccinated, 6 months to 15 years, with severe immunodeficiency","Primary immunisation with 3 doses, as prescribed by a doctor",18
+146,4.16,COVID-19,Increased risk,After blood stem cell transplant,Primary immunisation with 3 doses plus 1 booster; timing as prescribed by a doctor,18
+147,4.17,Herpes zoster,Specific limitation,All indications,Covered only with the adjuvanted subunit vaccine,19
+148,4.17,Herpes zoster,Note,All indications,Observe any limitations in the Spezialitaetenliste,19
+149,4.17,Herpes zoster,All persons / age-based,From 65 years,"2 doses, 2 months apart",19
+150,4.17,Herpes zoster,Increased risk,"From 50 years with current or future (especially cellular) immunodeficiency, e.g. HIV-positive; end-stage kidney disease or dialysis; biologics, azathioprine, low-dose methotrexate or low-dose corticosteroid maintenance; other conditions impairing immunity, e.g. rheumatoid arthritis, severe asthma/COPD, poorly controlled type 1 diabetes, other autoimmune diseases","2 doses, 2 months apart",19
+151,4.17,Herpes zoster,Increased risk,"From 18 years with current severe immunodeficiency or current/foreseeable strongly immunosuppressive treatment, e.g. before and/or during active cytotoxic cancer therapy; stem cell and organ transplant recipients; immune-mediated disease (e.g. rheumatoid arthritis, inflammatory bowel disease) treated with JAK inhibitors or intensive immunosuppression (e.g. combinations, high-dose corticosteroids); HIV with CD4 <200/ul or <15% of lymphocytes","2 doses, ideally within 6 months",19
+152,4.18,Mpox,Specific limitation,All indications,Insurance pays CHF 100 per vaccine dose,20
+153,4.18,Mpox,Note,All indications,Observe the Mpox vaccination financing leaflet (www.bag.admin.ch/de/mpox-affenpocken),20
+154,4.18,Mpox,Note,All indications,No coverage for travel indications,20
+155,4.18,Mpox,Note,All indications,No coverage for occupational indications,20
+156,4.18,Mpox,Increased risk,Pre-exposure: men who have sex with men and trans persons from 18 years with frequently changing sexual partners. High risk: meets HIV PrEP eligibility criteria (regardless of HIV status) and regularly attends sexual health clinics | no previous vaccination,2 doses MVA-BN on days 0 and 28,20
+157,4.18,Mpox,Increased risk,Pre-exposure: men who have sex with men and trans persons from 18 years with frequently changing sexual partners. High risk: meets HIV PrEP eligibility criteria (regardless of HIV status) and regularly attends sexual health clinics | previous non-MVA-BN smallpox vaccination,1 dose MVA-BN,20
+158,4.18,Mpox,Increased risk,"Pre-exposure: men who have sex with men and trans persons from 18 years with frequently changing sexual partners. High risk: meets HIV PrEP eligibility criteria (regardless of HIV status) and regularly attends sexual health clinics | immunosuppressed or immunocompromised, previous non-MVA-BN smallpox vaccination",2 doses MVA-BN 28 days apart,20
+159,4.18,Mpox,Increased risk,Pre-exposure: men who have sex with men and trans persons from 18 years with frequently changing sexual partners. High risk: meets HIV PrEP eligibility criteria (regardless of HIV status) and regularly attends sexual health clinics | one previous MVA-BN dose,1 dose MVA-BN,20
+160,4.18,Mpox,Increased risk,Pre-exposure: men who have sex with men and trans persons from 18 years with frequently changing sexual partners. High risk: meets HIV PrEP eligibility criteria (regardless of HIV status) and regularly attends sexual health clinics | ongoing exposure risk,Booster at least 2 years after the last MVA-BN dose,20
+161,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | no previous vaccination",1 dose (first dose by day 14 after exposure),20
+162,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | no previous vaccination, immunosuppressed or immunocompromised",2 doses 28 days apart (first dose by day 14 after exposure),20
+163,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | previous non-MVA-BN smallpox vaccination",1 dose (first dose by day 14 after exposure),20
+164,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | one previous MVA-BN dose",1 dose (first dose by day 14 after exposure),20
+165,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | one previous MVA-BN dose, immunosuppressed or immunocompromised",2 doses 28 days apart (first dose by day 14 after exposure),20
+166,4.18,Mpox,Post-exposure,"Post-exposure: from 18 years, never had Mpox, with direct close physical contact with a confirmed case; prolonged exposure at <1 m without protection/hygiene measures; direct contact with contaminated materials (e.g. clothing, bedding) of an infectious person; or household member (permanent or temporary) of a confirmed case | 2 MVA-BN doses more than 2 years ago",1 booster dose MVA-BN (first dose by day 14 after exposure),20
+167,4.19,Rotavirus,Note,All indications,Observe any limitations in the Spezialitaetenliste,21
+168,4.19,Rotavirus,All persons / age-based,Infants aged 6 to 23 weeks,2 doses,21
+169,4.20,RSV,Specific limitation,Adults,"No coverage regardless of age or risk factors, except pregnant persons at 32 0/7 to 36 0/7 weeks",21
+170,4.20,RSV,Note,All indications,Observe any limitations in the Spezialitaetenliste,21
+171,4.20,RSV,Note,Infants,Alternative: monoclonal antibody prophylaxis after birth (Art. 12b KLV),21
+172,4.20,RSV,All persons / age-based,"Pregnant persons at 32 0/7 up to and including 36 0/7 weeks, for newborns due October-March (RSV season)",1 dose (once),21

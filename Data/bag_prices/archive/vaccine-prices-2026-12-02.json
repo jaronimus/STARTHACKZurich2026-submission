@@ -1,0 +1,656 @@
+{
+ "schemaVersion": 1,
+ "source": "BAG Spezialitätenliste",
+ "sourceUrl": "https://epl.bag.admin.ch/static/sl/publication/fhir/foph-sl-publication-20261202-de.ndjson",
+ "releaseDate": "2026-12-02",
+ "downloadedAt": "2026-12-05T14:29:09+01:00",
+ "sha256": "a91e755bd1d3465c1645a8d8263f7dfd7c95e6aa69e6507b3605a7a9d2588a88",
+ "fileBytes": 94551824,
+ "j07Packs": 61,
+ "vaccines": {
+  "influenza": [
+   {
+    "name": "Efluelda TIV Inj Susp 2026/2027",
+    "names": {
+     "de": "Efluelda TIV Inj Susp 2026/2027",
+     "fr": "Efluelda TIV susp inj 2026/2027",
+     "it": "Efluelda TIV Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680698630050",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 40.85,
+    "exFactoryCHF": 23.24,
+    "priceValidFrom": "2026-10-01"
+   },
+   {
+    "name": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml",
+    "names": {
+     "de": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml",
+     "fr": "Fluarix susp inj av aig sép 2026/2027 ser pré 0.5 ml",
+     "it": "Fluarix Inj Susp m sep Nad 2026/2027 Fertspr 0.5 ml"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680700420037",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.6,
+    "exFactoryCHF": 9.37,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Influvac Inj Susp 2026/2027",
+    "names": {
+     "de": "Influvac Inj Susp 2026/2027",
+     "fr": "Influvac susp inj 2026/2027",
+     "it": "Influvac Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680699920037",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.85,
+    "exFactoryCHF": 9.58,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Vaxigrip Inj Susp 2026/2027",
+    "names": {
+     "de": "Vaxigrip Inj Susp 2026/2027",
+     "fr": "Vaxigrip susp inj 2026/2027",
+     "it": "Vaxigrip Inj Susp 2026/2027"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680700510059",
+    "atc": "J07BB02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 26.85,
+    "exFactoryCHF": 9.58,
+    "priceValidFrom": "2026-10-01"
+   }
+  ],
+  "covid19": [
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680708930019",
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 89.9,
+    "exFactoryCHF": 68.36,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "1 Stk",
+    "gtin": "7680708470010",
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 94.75,
+    "exFactoryCHF": 73.09,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 75.15,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BN01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 80.0,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+    "names": {
+     "de": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr",
+     "fr": "Comirnaty XFG disp inj 30 mcg/0.3 ml ser pré",
+     "it": "Comirnaty XFG Inj Disp 30 mcg/0.3 ml Fertspr"
+    },
+    "pack": "10 Stk",
+    "gtin": "7680708930026",
+    "atc": "J07BN01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 751.3,
+    "exFactoryCHF": 683.6,
+    "priceValidFrom": "2026-09-01"
+   },
+   {
+    "name": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+    "names": {
+     "de": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr",
+     "fr": "Spikevax XFG disp inj 50 mcg/0.5 ml ser pré",
+     "it": "Spikevax XFG Inj Disp 50 mcg/0.5 ml Fertspr"
+    },
+    "pack": "10 Stk",
+    "gtin": "7680708470027",
+    "atc": "J07BN01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 799.8,
+    "exFactoryCHF": 730.9,
+    "priceValidFrom": "2026-09-01"
+   }
+  ],
+  "tbe": [
+   {
+    "name": "Encepur N Inj Susp",
+    "names": {
+     "de": "Encepur N Inj Susp",
+     "fr": "Encepur N susp inj",
+     "it": "Encepur N Inj Susp"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006270015",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.8,
+    "exFactoryCHF": 27.0,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Encepur N Inj Susp Kind mit Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind mit Nadel",
+     "fr": "Encepur N susp inj enf avec aiguille",
+     "it": "Encepur N Inj Susp Kind mit Nadel"
+    },
+    "pack": "Fertspr 0.25 ml",
+    "gtin": "7680006280014",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.55,
+    "exFactoryCHF": 26.79,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "FSME Immun CC Inj Susp mit Nadel",
+    "names": {
+     "de": "FSME Immun CC Inj Susp mit Nadel",
+     "fr": "FSME Immun CC susp inj avec aiguille",
+     "it": "FSME Immun CC Inj Susp mit Nadel"
+    },
+    "pack": "0.5 ml",
+    "gtin": "7680004500039",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.8,
+    "exFactoryCHF": 27.0,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp mit Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp mit Nadel",
+     "fr": "FSME Immun Junior susp inj avec aiguille",
+     "it": "FSME Immun Junior Inj Susp mit Nadel"
+    },
+    "pack": "0.25 ml",
+    "gtin": "7680006830035",
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 45.55,
+    "exFactoryCHF": 26.79,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Encepur N Inj Susp Kind ohne Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind ohne Nadel",
+     "fr": "Encepur N susp inj enf sans aiguille",
+     "it": "Encepur N Inj Susp Kind ohne Nadel"
+    },
+    "pack": "Fertspr 0.25 ml (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 30.8,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2024-11-01"
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp ohne Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp ohne Nadel",
+     "fr": "FSME Immun Junior susp inj sans aiguille",
+     "it": "FSME Immun Junior Inj Susp ohne Nadel"
+    },
+    "pack": "Fertspr 0.25 ml (Teilpackung)",
+    "gtin": null,
+    "atc": "J07BA01",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 30.8,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2024-11-01"
+   },
+   {
+    "name": "Encepur N Inj Susp Kind ohne Nadel",
+    "names": {
+     "de": "Encepur N Inj Susp Kind ohne Nadel",
+     "fr": "Encepur N susp inj enf sans aiguille",
+     "it": "Encepur N Inj Susp Kind ohne Nadel"
+    },
+    "pack": "10 Fertspr 0.25 ml",
+    "gtin": "7680006280045",
+    "atc": "J07BA01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 307.75,
+    "exFactoryCHF": 267.9,
+    "priceValidFrom": "2024-11-01"
+   },
+   {
+    "name": "FSME Immun Junior Inj Susp ohne Nadel",
+    "names": {
+     "de": "FSME Immun Junior Inj Susp ohne Nadel",
+     "fr": "FSME Immun Junior susp inj sans aiguille",
+     "it": "FSME Immun Junior Inj Susp ohne Nadel"
+    },
+    "pack": "10 Fertspr 0.25 ml",
+    "gtin": "7680006830042",
+    "atc": "J07BA01",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 307.75,
+    "exFactoryCHF": 267.9,
+    "priceValidFrom": "2024-11-01"
+   }
+  ],
+  "shingles": [
+   {
+    "name": "Shingrix Trockensub c Solv (Susp)",
+    "names": {
+     "de": "Shingrix Trockensub c Solv (Susp)",
+     "fr": "Shingrix subst sèche c solv (susp)",
+     "it": "Shingrix Trockensub c Solv (Susp)"
+    },
+    "pack": "Durchstf 0.5 ml",
+    "gtin": "7680679870017",
+    "atc": "J07BK03",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 166.2,
+    "exFactoryCHF": 137.71,
+    "priceValidFrom": "2024-07-01"
+   }
+  ],
+  "dtpa": [
+   {
+    "name": "Adacel Inj Susp m Nadel",
+    "names": {
+     "de": "Adacel Inj Susp m Nadel",
+     "fr": "Adacel susp inj a aiguille",
+     "it": "Adacel Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680683170011",
+    "atc": "J07AJ52",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 36.75,
+    "exFactoryCHF": 18.7,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Adacel-Polio Inj Susp m Nadel",
+    "names": {
+     "de": "Adacel-Polio Inj Susp m Nadel",
+     "fr": "Adacel-Polio susp inj a aiguille",
+     "it": "Adacel-Polio Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680681100010",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 42.1,
+    "exFactoryCHF": 23.6,
+    "priceValidFrom": "2025-12-01"
+   },
+   {
+    "name": "Boostrix Inj Susp 0.5 ml",
+    "names": {
+     "de": "Boostrix Inj Susp 0.5 ml",
+     "fr": "Boostrix susp inj 0.5 ml",
+     "it": "Boostrix Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006370036",
+    "atc": "J07AJ52",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 35.25,
+    "exFactoryCHF": 17.3,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Boostrix Polio Inj Susp 0.5 ml",
+    "names": {
+     "de": "Boostrix Polio Inj Susp 0.5 ml",
+     "fr": "Boostrix Polio susp inj 0.5 ml",
+     "it": "Boostrix Polio Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006810037",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 41.3,
+    "exFactoryCHF": 22.86,
+    "priceValidFrom": "2025-12-01"
+   },
+   {
+    "name": "Infanrix DTPa-IPV Inj Susp 0.5 ml",
+    "names": {
+     "de": "Infanrix DTPa-IPV Inj Susp 0.5 ml",
+     "fr": "Infanrix DTPa-IPV susp inj 0.5 ml",
+     "it": "Infanrix DTPa-IPV Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680006380035",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 38.25,
+    "exFactoryCHF": 20.06,
+    "priceValidFrom": "2025-12-01"
+   },
+   {
+    "name": "Tetravac Inj Susp m Nadel",
+    "names": {
+     "de": "Tetravac Inj Susp m Nadel",
+     "fr": "Tetravac susp inj av aiguille",
+     "it": "Tetravac Inj Susp m Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006120037",
+    "atc": "J07CA02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 35.0,
+    "exFactoryCHF": 17.07,
+    "priceValidFrom": "2025-12-01"
+   }
+  ],
+  "dt": [
+   {
+    "name": "Revaxis Inj Susp m Nadel",
+    "names": {
+     "de": "Revaxis Inj Susp m Nadel",
+     "fr": "Revaxis susp inj a aiguille",
+     "it": "Revaxis Inj Susp m 1 Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680006460034",
+    "atc": "J07CA01",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 27.95,
+    "exFactoryCHF": 10.6,
+    "priceValidFrom": "2025-12-01"
+   }
+  ],
+  "pneumococcal": [
+   {
+    "name": "Capvaxive Inj Lös mit Nadel Fertspr",
+    "names": {
+     "de": "Capvaxive Inj Lös mit Nadel Fertspr",
+     "fr": "Capvaxive sol inj avec aiguille ser pré",
+     "it": "Capvaxive Inj Lös mit Nadel Fertspr"
+    },
+    "pack": "0.5 ml",
+    "gtin": "7680697810019",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 85.85,
+    "exFactoryCHF": 63.84,
+    "priceValidFrom": "2026-03-01"
+   },
+   {
+    "name": "Prevenar 13 Inj Susp mit Nadeln",
+    "names": {
+     "de": "Prevenar 13 Inj Susp mit Nadeln",
+     "fr": "Prevenar 13 susp inj av aiguilles",
+     "it": "Prevenar 13 Inj Susp mit Nadeln"
+    },
+    "pack": "Fertigspr 0.5 ml",
+    "gtin": "7680601290012",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 77.7,
+    "exFactoryCHF": 56.34,
+    "priceValidFrom": "2026-02-01"
+   },
+   {
+    "name": "Prevenar 20 Inj Susp mit Nadel",
+    "names": {
+     "de": "Prevenar 20 Inj Susp mit Nadel",
+     "fr": "Prevenar 20 susp inj av aiguilles",
+     "it": "Prevenar 20 Inj Susp mit Nadel"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680692220011",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 80.8,
+    "exFactoryCHF": 59.21,
+    "priceValidFrom": "2024-10-01"
+   },
+   {
+    "name": "Vaxneuvance Inj Susp",
+    "names": {
+     "de": "Vaxneuvance Inj Susp",
+     "fr": "Vaxneuvance susp inj",
+     "it": "Vaxneuvance Inj Susp"
+    },
+    "pack": "Fertspr 0.5 ml",
+    "gtin": "7680687520010",
+    "atc": "J07AL02",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 77.95,
+    "exFactoryCHF": 56.56,
+    "priceValidFrom": "2025-12-01"
+   },
+   {
+    "name": "Capvaxive Inj Lös mit Nadel Fertspr",
+    "names": {
+     "de": "Capvaxive Inj Lös mit Nadel Fertspr",
+     "fr": "Capvaxive sol inj avec aiguille ser pré",
+     "it": "Capvaxive Inj Lös mit Nadel Fertspr"
+    },
+    "pack": "10 x 0.5 ml",
+    "gtin": "7680697810026",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 710.7,
+    "exFactoryCHF": 638.4,
+    "priceValidFrom": "2026-08-01"
+   },
+   {
+    "name": "Prevenar 20 Inj Susp mit Nadel",
+    "names": {
+     "de": "Prevenar 20 Inj Susp mit Nadel",
+     "fr": "Prevenar 20 susp inj av aiguilles",
+     "it": "Prevenar 20 Inj Susp mit Nadel"
+    },
+    "pack": "10 Fertspr 0.5 ml",
+    "gtin": "7680692220028",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 660.35,
+    "exFactoryCHF": 592.1,
+    "priceValidFrom": "2024-10-01"
+   },
+   {
+    "name": "Vaxneuvance Inj Susp",
+    "names": {
+     "de": "Vaxneuvance Inj Susp",
+     "fr": "Vaxneuvance susp inj",
+     "it": "Vaxneuvance Inj Susp"
+    },
+    "pack": "10 Fertspr 0.5 ml",
+    "gtin": "7680687520027",
+    "atc": "J07AL02",
+    "doses": 10,
+    "partialPack": false,
+    "publicPriceCHF": 631.55,
+    "exFactoryCHF": 565.61,
+    "priceValidFrom": "2025-12-01"
+   }
+  ],
+  "menacwy": [
+   {
+    "name": "MenQuadfi Inj Lös",
+    "names": {
+     "de": "MenQuadfi Inj Lös",
+     "fr": "MenQuadfi sol inj",
+     "it": "MenQuadfi Inj Lös"
+    },
+    "pack": "Durchstf 0.5 ml",
+    "gtin": "7680682210015",
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 61.15,
+    "exFactoryCHF": 41.15,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 1 Stk",
+    "gtin": "7680625020015",
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 50.9,
+    "exFactoryCHF": 31.69,
+    "priceValidFrom": "2024-07-01"
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 1 Stk (Teilpackung)",
+    "gtin": null,
+    "atc": "J07AH08",
+    "doses": 1,
+    "partialPack": true,
+    "publicPriceCHF": 37.75,
+    "exFactoryCHF": null,
+    "priceValidFrom": "2025-01-01"
+   },
+   {
+    "name": "Menveo Trockensub c Solv",
+    "names": {
+     "de": "Menveo Trockensub c Solv",
+     "fr": "Menveo subst sèche c solv",
+     "it": "Menveo Trockensub c Solv"
+    },
+    "pack": "Durchstf 5 Stk",
+    "gtin": "7680625020022",
+    "atc": "J07AH08",
+    "doses": 5,
+    "partialPack": false,
+    "publicPriceCHF": 188.75,
+    "exFactoryCHF": 158.45,
+    "priceValidFrom": "2025-01-01"
+   }
+  ],
+  "menb": [
+   {
+    "name": "Bexsero Inj Susp 0.5 ml",
+    "names": {
+     "de": "Bexsero Inj Susp 0.5 ml",
+     "fr": "Bexsero susp inj 0.5 ml",
+     "it": "Bexsero Inj Susp 0.5 ml"
+    },
+    "pack": "Fertspr 1 Dos",
+    "gtin": "7680657300031",
+    "atc": "J07AH09",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 98.7,
+    "exFactoryCHF": 75.68,
+    "priceValidFrom": "2026-02-01"
+   }
+  ],
+  "rsv": [
+   {
+    "name": "Abrysvo Trockensub 120 mcg c Solv mit Nadel",
+    "names": {
+     "de": "Abrysvo Trockensub 120 mcg c Solv mit Nadel",
+     "fr": "Abrysvo subst sèche 120 mcg c solv avec aiguilles",
+     "it": "Abrysvo Trockensub 120 mcg c Solv mit Nadel"
+    },
+    "pack": "Fertspr 1 Stk",
+    "gtin": "7680696910017",
+    "atc": "J07BX05",
+    "doses": 1,
+    "partialPack": false,
+    "publicPriceCHF": 185.1,
+    "exFactoryCHF": 155.12,
+    "priceValidFrom": "2025-08-01"
+   }
+  ]
+ }
+}

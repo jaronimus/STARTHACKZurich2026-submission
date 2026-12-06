@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+Data/bag_prices/last-run.json
+Data/bag_prices/ALERT.json

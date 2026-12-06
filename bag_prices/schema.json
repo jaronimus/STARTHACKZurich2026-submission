@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vaccine-prices.schema.json",
+  "title": "vaccine-prices.json",
+  "description": "Vaccine prices from the BAG Spezialitätenliste, written by python -m bag_prices run. Product and price data only.",
+  "type": "object",
+  "required": ["schemaVersion", "source", "sourceUrl", "releaseDate", "downloadedAt", "sha256", "fileBytes", "j07Packs", "vaccines"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "source": {"type": "string", "description": "Cited on the price list and the patient sheet", "examples": ["BAG Spezialitätenliste"]},
+    "sourceUrl": {"type": "string", "description": "The downloaded SL FHIR file"},
+    "releaseDate": {"type": "string", "format": "date", "description": "SL release (from the file name), YYYY-MM-DD"},
+    "downloadedAt": {"type": "string", "format": "date-time"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Of the raw downloaded file"},
+    "fileBytes": {"type": "integer", "minimum": 0},
+    "j07Packs": {"type": "integer", "minimum": 0, "description": "All vaccine packs (ATC J07) in the release, also those not mapped; used for the ±30 % check"},
+    "vaccines": {
+      "type": "object",
+      "description": "Price group -> packs. Every group is present, empty when the SL has no product (the app then uses the pharmacy's own price). Order: single-dose packs first.",
+      "required": ["influenza", "covid19", "tbe", "shingles", "dtpa", "dt", "pneumococcal", "menacwy", "menb", "rsv"],
+      "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/pack"}}
+    }
+  },
+  "$defs": {
+    "pack": {
+      "type": "object",
+      "required": ["name", "names", "pack", "gtin", "atc", "doses", "partialPack", "publicPriceCHF", "exFactoryCHF", "priceValidFrom"],
+      "properties": {
+        "name": {"type": "string", "description": "German name, else French, else Italian"},
+        "names": {"type": "object", "properties": {"de": {"type": "string"}, "fr": {"type": "string"}, "it": {"type": "string"}}},
+        "pack": {"type": "string", "description": "Pack description without the product name"},
+        "gtin": {"type": ["string", "null"], "description": "null for partial packs (Teilpackung)"},
+        "atc": {"type": ["string", "null"]},
+        "doses": {"type": "integer", "minimum": 1, "description": "Doses in the pack, read from the pack description; the app offers only 1"},
+        "partialPack": {"type": "boolean"},
+        "publicPriceCHF": {"type": "number", "minimum": 0, "description": "Publikumspreis incl. VAT"},
+        "exFactoryCHF": {"type": ["number", "null"], "minimum": 0},
+        "priceValidFrom": {"type": ["string", "null"], "format": "date"},
+        "sl": {"type": "object", "description": "The SL entry of the pack, optional (older files have none). Keys without a value are left out",
+          "properties": {
+            "holder": {"type": "string", "description": "Authorisation holder"},
+            "dossier": {"type": "string", "description": "BAG dossier number"},
+            "status": {"type": "string", "examples": ["Reimbursed"]},
+            "statusDate": {"type": "string", "format": "date"},
+            "listingStatus": {"type": "string", "examples": ["Listed"]},
+            "listedFrom": {"type": "string", "format": "date"},
+            "listedUntil": {"type": "string", "format": "date"},
+            "firstListed": {"type": "string", "format": "date"},
+            "reimbursementUntil": {"type": "string", "format": "date"},
+            "costSharePercent": {"type": "integer", "description": "The SL's cost-share (Selbstbehalt) value"},
+            "limitations": {"type": "array", "items": {"type": "object", "properties": {
+              "id": {"type": "string"}, "code": {"type": "string"}, "status": {"type": "string"},
+              "validFrom": {"type": "string", "format": "date"}, "validUntil": {"type": "string", "format": "date"},
+              "reimbursementUntil": {"type": "string", "format": "date"},
+              "text": {"type": "string", "description": "The limitation as the SL publishes it (German)"}}}}
+          }}
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a parody casino; loud, gold and felt, clearly a joke
+   IDEA: the vaccination check run as a roulette table: every factor is a spin
+   PICTURE: one big roulette wheel, re-skinned for each round, with a lotto ticket filling up beside it
+   COLOUR and TYPE: felt green, roulette red and black, gold; Bungee marquee + DM Sans
+   LAYOUT: wheel left, ticket right; stacked under 860px */
+:root{color-scheme:dark;--felt:#0b5d3b;--felt2:#084a2f;--gold:#e8b931;--red:#c8102e;--blk:#141414;--ink:#fff8e6;--mut:#cfe3d6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 90% at 30% 20%,#11744b,var(--felt) 45%,var(--felt2));color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.mq{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:18px max(4vw,16px);border-bottom:4px double var(--gold);background:rgba(0,0,0,.25)}
+.mq h1{margin:0;font:400 clamp(40px,7vw,72px)/1 "Bungee",sans-serif;color:var(--gold);letter-spacing:.02em;text-shadow:0 3px 0 #7a5a00,0 0 18px rgba(232,185,49,.45)}
+.mq p{margin:4px 0 0;color:var(--mut);max-width:52ch}
+.warn{background:var(--red);color:#fff;font-weight:800;padding:8px 14px;border-radius:6px;border:2px solid #fff;transform:rotate(-2deg);max-width:300px;text-align:center;font-size:14px}
+</style>
+<header class="mq"><div><h1>Luck</h1><p>The pharmacy vaccination check, decided entirely by roulette. Every factor is one spin.</p></div>
+<div class="warn">PARODY. Not a medical tool. Never use it for a real decision.</div></header>
+<style>
+.tbl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px;max-width:1240px;margin:0 auto;padding:26px max(4vw,16px) 40px;align-items:start}
+@media(max-width:860px){.tbl{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:16px}
+.round{font:400 clamp(20px,3vw,28px)/1.1 "Bungee",sans-serif;color:var(--gold);text-align:center}
+.round small{display:block;font:600 15px "DM Sans",sans-serif;color:var(--mut);margin-top:6px}
+.wrap{position:relative;width:min(520px,100%);aspect-ratio:1}
+.wrap svg{position:absolute;inset:0;width:100%;height:100%}
+#wheel{transition:transform 3.2s cubic-bezier(.12,.7,.08,1);transform-box:fill-box;transform-origin:center}
+.ptr{position:absolute;left:50%;top:-6px;width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:34px solid var(--gold);transform:translateX(-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.6));z-index:2}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.spin{min-height:52px;padding:10px 30px;border:3px solid var(--gold);border-radius:999px;background:linear-gradient(#f5d36a,var(--gold) 55%,#b98a10);color:#2b1d00;font:400 20px "Bungee",sans-serif;cursor:pointer;box-shadow:0 5px 0 #7a5a00}
+.spin:active{transform:translateY(3px);box-shadow:0 2px 0 #7a5a00}
+.spin:disabled{opacity:.5;cursor:not-allowed}
+.ghost{min-height:52px;padding:10px 20px;border:2px solid var(--mut);border-radius:999px;background:transparent;cursor:pointer;font-weight:800}
+.last{min-height:28px;font-weight:800;font-size:20px;text-align:center}
+</style>
+<main class="tbl">
+<section class="wheelbox" aria-label="Roulette">
+<div class="round" id="round">Round 1 · Vaccine<small id="hint">Spin to find out which vaccine the patient gets.</small></div>
+<div class="wrap"><div class="ptr" aria-hidden="true"></div>
+<svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="108" fill="#5a3a12"/><circle r="104" fill="#3a2508"/><g id="wheel"></g><circle r="22" fill="url(#hub)" stroke="#7a5a00" stroke-width="2"/><defs><radialGradient id="hub"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#b98a10"/></radialGradient></defs></svg></div>
+<div class="last" id="last" aria-live="polite"></div>
+<div class="btns"><button class="spin" id="spin" type="button">Spin</button><button class="ghost" id="auto" type="button">Spin everything</button><button class="ghost" id="again" type="button">New game</button></div>
+</section>
+<style>
+.ticket{background:#fffaf0;color:#1b1b1b;border-radius:6px;padding:20px 22px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);position:relative;font-size:15px}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-10px;right:-10px;height:12px;background:radial-gradient(circle at 6px 6px,var(--felt) 5px,transparent 6px) 0 0/12px 12px repeat-x}
+.ticket::before{top:-6px}.ticket::after{bottom:-6px}
+.ticket h2{margin:0 0 2px;font:400 22px "Bungee",sans-serif;color:var(--red)}
+.ticket .no{color:#666;font-size:13px;margin:0 0 12px}
+.ticket ol{list-style:none;margin:0;padding:0;border-top:2px dashed #bbb}
+.ticket li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px dashed #ccc}
+.ticket li span:first-child{color:#555}
+.ticket li b{text-align:right}
+.ticket li.todo b{color:#bbb;font-weight:600}
+.res{margin-top:14px;padding:14px;border:3px solid #1b1b1b;text-align:center;font:400 22px/1.15 "Bungee",sans-serif}
+.res small{display:block;font:600 13px "DM Sans",sans-serif;color:#555;margin-top:6px}
+.res.win{background:var(--gold)}.res.lose{background:var(--red);color:#fff}.res.lose small{color:#ffe}.res.meh{background:#e6e6e6}
+.fine{margin-top:12px;font-size:12px;color:#666}
+</style>
+<aside class="ticket" aria-label="Lotto ticket">
+<h2>Lotto ticket</h2><p class="no" id="tno"></p>
+<ol id="tk"></ol>
+<div class="res meh" id="res">Waiting for luck…<small>Fill the ticket by spinning.</small></div>
+<p class="fine">This page decides nothing real. Real eligibility depends on the canton's rules, the product information and the pharmacist. Use the real check for that.</p>
+</aside>
+</main>
+<script>
+{
+const CANT=['AG','AI','AR','BE','BL','BS','FR','GE','GL','GR','JU','LU','NE','NW','OW','SG','SH','SO','SZ','TG','TI','UR','VD','VS','ZG','ZH'];
+const RED=[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+const ROUNDS=[
+ {k:'Vaccine',h:'Which vaccine does the patient get?',seg:['Influenza','COVID-19','TBE','Shingles','dTpa','Pneumo','Mening.','RSV']},
+ {k:'Canton',h:'Where are we? 26 cantons, one ball.',seg:CANT},
+ {k:'Age',h:'Age = the roulette number. 0 means a newborn.',seg:[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26].map(String),roulette:1},
+ {k:'Sex',h:'Female, male or other, the wheel knows.',seg:['Female','Male','Other','Female','Male','Other']},
+ {k:'Pregnant?',h:'Red = yes, black = no. Very scientific.',yn:1},
+ {k:'Allergic?',h:'Red = yes, black = no.',yn:1},
+ {k:'Healthy today?',h:'Red = yes, black = no.',yn:1},
+ {k:'Final verdict',h:'The house decides.',seg:['VACCINATE','DOCTOR','ASK THE CAT','VACCINATE','DOCTOR','SPIN AGAIN','VACCINATE','HOROSCOPE'],final:1}
+];
+const YN=Array.from({length:12},(_,i)=>i%2?'NO':'YES');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let r=0,rot=0,busy=false,res=[];
+const segs=R=>R.yn?YN:R.seg;
+function col(R,i,s){
+  if(R.roulette){const n=+s;return n===0?'#0a8f4e':RED.includes(n)?'#c8102e':'#141414'}
+  if(R.yn)return s==='YES'?'#c8102e':'#141414';
+  if(R.final)return({VACCINATE:'#0a8f4e',DOCTOR:'#c8102e'})[s]||(i%2?'#141414':'#7a3fa0');
+  return i%2?'#141414':'#c8102e';
+}
+function draw(){
+  const R=ROUNDS[r],S=segs(R),n=S.length,a=2*Math.PI/n,rr=100,fs=n>20?7:n>10?9:11;
+  let g='';
+  S.forEach((s,i)=>{
+    const a0=i*a-Math.PI/2,a1=a0+a,x0=rr*Math.cos(a0),y0=rr*Math.sin(a0),x1=rr*Math.cos(a1),y1=rr*Math.sin(a1);
+    g+=`<path d="M0 0L${x0.toFixed(2)} ${y0.toFixed(2)}A${rr} ${rr} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${col(R,i,s)}" stroke="#e8b931" stroke-width=".6"/>`;
+    const am=(i+.5)*a*180/Math.PI;
+    g+=`<text transform="rotate(${am.toFixed(2)}) translate(0 ${-(rr-6)}) rotate(90)" text-anchor="start" dominant-baseline="middle" fill="#fff8e6" font-family="DM Sans,sans-serif" font-weight="800" font-size="${fs}">${esc(s)}</text>`;
+  });
+  const w=$('wheel');w.style.transition='none';rot=rot%360;w.style.transform=`rotate(${rot}deg)`;w.innerHTML=g;void w.getBoundingClientRect();w.style.transition='';
+  $('round').innerHTML=`Round ${r+1} · ${esc(R.k)}<small>${esc(R.h)}</small>`;
+}
+function ticket(){
+  $('tk').innerHTML=ROUNDS.slice(0,-1).map((R,i)=>`<li class="${res[i]===undefined?'todo':''}"><span>${esc(R.k)}</span><b>${esc(res[i]??'—')}</b></li>`).join('');
+  const v=res[7],el=$('res');
+  if(v===undefined){el.className='res meh';el.innerHTML='Waiting for luck…<small>Fill the ticket by spinning.</small>';return}
+  const map={VACCINATE:['win','Jackpot! Vaccinate.','The wheel has spoken. A real pharmacist would still check the rules.'],DOCTOR:['lose','Refer to a doctor','Bad luck. Or good luck, honestly.'],'ASK THE CAT':['meh','Ask the cat','The cat is unavailable. Use the real check.'],HOROSCOPE:['meh','Read your horoscope','Mercury is in retrograde. Use the real check.'],'SPIN AGAIN':['meh','Spin again','The house wants another round.']};
+  const [c,t,s]=map[v];el.className='res '+c;el.innerHTML=`${esc(t)}<small>${esc(s)}</small>`;
+}
+function spin(){
+  return new Promise(ok=>{
+    if(busy||r>=ROUNDS.length)return ok();
+    busy=true;$('spin').disabled=true;
+    const R=ROUNDS[r],S=segs(R),n=S.length,i=Math.floor(Math.random()*n),seg=360/n;
+    const target=360-(i+.5)*seg+(Math.random()-.5)*seg*.6;
+    const cur=((rot%360)+360)%360;rot=rot-cur+360*(5+Math.floor(Math.random()*3))+target;
+    $('wheel').style.transform=`rotate(${rot}deg)`;$('last').textContent='';
+    const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(()=>{
+      const val=S[i];
+      res[r]=R.yn?(val==='YES'?'Yes':'No'):R.k==='Age'?val+' years':val;
+      $('last').textContent=`${R.k}: ${res[r]}`;
+      if(R.final&&val==='SPIN AGAIN'){res.length=7;r=7}else r++;
+      ticket();busy=false;
+      if(r<ROUNDS.length){setTimeout(()=>{draw();$('spin').disabled=false;ok()},fast?0:700)}
+      else{$('spin').disabled=true;$('spin').textContent='Game over';ok()}
+    },fast?50:3300);
+  });
+}
+async function auto(){$('auto').disabled=true;while(r<ROUNDS.length){await spin()}$('auto').disabled=false}
+function reset(){r=0;res=[];busy=false;$('spin').disabled=false;$('spin').textContent='Spin';$('last').textContent='';$('tno').textContent='Ticket no. '+Math.floor(100000+Math.random()*899999);draw();ticket()}
+$('spin').addEventListener('click',spin);$('auto').addEventListener('click',auto);$('again').addEventListener('click',reset);
+reset();
+}
+</script>
+</body></html>

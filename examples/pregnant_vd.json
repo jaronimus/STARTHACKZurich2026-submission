@@ -1,0 +1,20 @@
+{
+  "reference_date": "2026-12-05",
+  "results": [
+    {
+      "vaccine": "influenza", "status": "BOOSTER_DUE", "due": true,
+      "pharmacy_allowed": "NO_DOCTOR_NEEDED", "doctor_needed_flags": ["pregnancy"],
+      "sources": [{"doc": "Referenzdokument Prophylaktische Impfungen (KLV Art. 12a)", "version": "Version of 01.01.2027"}]
+    },
+    {
+      "vaccine": "dtp", "status": "BOOSTER_DUE", "due": true,
+      "pharmacy_allowed": "YES", "doctor_needed_flags": ["pregnancy"],
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"}]
+    },
+    {
+      "vaccine": "tbe", "status": "INFO_MISSING", "due": null,
+      "pharmacy_allowed": "UNKNOWN",
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"}]
+    }
+  ]
+}

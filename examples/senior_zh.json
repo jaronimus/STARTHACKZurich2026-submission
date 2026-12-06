@@ -1,0 +1,38 @@
+{
+  "reference_date": "2026-12-05",
+  "results": [
+    {
+      "vaccine": "influenza", "status": "BOOSTER_DUE", "due": true, "next_dose_date": "2026-12-05",
+      "pharmacy_allowed": "YES", "insurance": "COVERED", "doctor_needed_flags": [],
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026", "passage": "PLACEHOLDER"},
+                  {"doc": "Cantonal table (T01)", "version": "Freeze date 02.12.2026"}]
+    },
+    {
+      "vaccine": "covid19", "status": "UP_TO_DATE", "due": false, "next_dose_date": "2027-10-15",
+      "pharmacy_allowed": "YES", "insurance": "COVERED",
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"}]
+    },
+    {
+      "vaccine": "shingles", "status": "CATCH_UP_NEEDED", "due": true,
+      "pharmacy_allowed": "YES", "insurance": "COVERED",
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"},
+                  {"doc": "Referenzdokument Prophylaktische Impfungen (KLV Art. 12a)", "version": "Version of 01.01.2027"}]
+    },
+    {
+      "vaccine": "dtp", "status": "BOOSTER_DUE", "due": true, "next_dose_date": "2027-02-01",
+      "pharmacy_allowed": "UNKNOWN", "insurance": "UNKNOWN",
+      "sources": [{"doc": "Cantonal table (T01)", "version": "Freeze date 02.12.2026"},
+                  {"doc": "Erlaubte Impfungen in der Apotheke nach Kantonen (pharmaSuisse)", "version": "Stand 11.11.2026"}]
+    },
+    {
+      "vaccine": "pneumococcal", "status": "INFO_MISSING", "due": null,
+      "pharmacy_allowed": "UNKNOWN",
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"}]
+    },
+    {
+      "vaccine": "tbe", "status": "UP_TO_DATE", "due": false, "next_dose_date": "2031-04-01",
+      "pharmacy_allowed": "YES", "insurance": "COVERED",
+      "sources": [{"doc": "Schweizerischer Impfplan 2026 (BAG/EKIF)", "version": "Stand Februar 2026"}]
+    }
+  ]
+}

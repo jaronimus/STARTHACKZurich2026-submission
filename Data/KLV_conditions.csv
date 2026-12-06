@@ -1,0 +1,71 @@
+﻿id,min_age,max_age,risk_group
+25,,0,
+26,,0,Premature infant
+27,4,7,
+28,11,15,
+29,16,24,
+30,25,25,
+31,25,64,
+32,65,,
+33,,,
+34,25,64,Immunodeficiency
+35,,,"Increased diphtheria risk, e.g. after exposure"
+36,,,Injury needing tetanus prophylaxis
+40,,0,
+41,,0,Premature infant
+42,,0,Infant in group care
+43,4,7,
+44,11,15,
+45,25,25,
+46,,,Pregnant
+47,,25,
+49,,0,
+50,,0,Premature infant
+51,4,7,
+52,,,
+62,65,,
+63,,2,Premature infant
+64,,,Pregnant or gave birth in the last 4 weeks
+65,,,Lives in a care facility
+66,,,Chronic condition (influenza list)
+67,,,Chronic condition (influenza list)
+68,,,Chronic condition (influenza list)
+69,,,Chronic condition (influenza list)
+70,,,Chronic condition (influenza list)
+71,,,Chronic condition (influenza list)
+72,,,Chronic condition (influenza list)
+73,,,Chronic condition (influenza list)
+74,,,Chronic condition (influenza list)
+75,,,Chronic condition (influenza list)
+91,,0,
+92,,0,Premature infant
+93,,4,
+94,65,,
+95,65,,
+96,18,,Transplant (waiting list or received)
+97,18,,Transplant (waiting list or received)
+98,18,,Increased pneumococcal risk
+102,1,1,
+103,,4,
+104,11,19,
+105,,,Increased meningococcal risk
+106,,,"Close contact with a meningococcal A, C, W or Y case"
+110,,1,
+111,,4,
+112,11,19,
+113,,,Increased meningococcal risk
+114,,,Close contact with a meningococcal B case
+117,1,,Lives or stays in a TBE risk area
+138,65,,
+139,,,"Pregnant, 2nd or 3rd trimester"
+140,16,,Chronic condition (COVID-19 list)
+141,16,,Chronic condition (COVID-19 list)
+142,16,,Chronic condition (COVID-19 list)
+143,16,,Chronic condition (COVID-19 list)
+144,16,,Chronic condition (COVID-19 list)
+145,,15,Severe immunodeficiency
+146,,,After stem cell transplant
+149,65,,
+150,50,,Immunodeficiency
+151,18,,Severe immunodeficiency
+172,,,"Pregnant, weeks 32+0 to 36+0, due October-March"
