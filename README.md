@@ -135,5 +135,7 @@ the unclear and missed entries were filled in. Details:
 
 ## Team
 
-- BitBridger
-- caschluh
+- Melanie-Tianyi Bu
+- Jaron Althoff
+- Luka Schmid Canez
+- Henry Everhart  
